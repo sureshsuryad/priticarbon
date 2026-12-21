@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<p><span class="badge {{ project.status }}">{{ project.get_status_display }}</span> <span class="tag">{{ project.get_project_type_display }}</span></p>
+<h1>{{ project.name }}</h1>
+<p class="muted">Developer: {{ project.developer }} · {{ project.country }} · Methodology: {{ project.methodology }}</p>
+<p class="prose">{{ project.description|linebreaksbr }}</p>
+<section class="stats">
+  <div class="stat"><span class="num">{{ project.total_issued }}</span><span>tCO₂e issued</span></div>
+  <div class="stat"><span class="num">{{ project.total_retired }}</span><span>tCO₂e retired</span></div>
+</section>
+
+<h2>Credit batches</h2>
+{% if batches %}
+<table>
+  <tr><th>Serial</th><th>Vintage</th><th class="r">Quantity</th><th>Issued</th></tr>
+  {% for b in batches %}
+  <tr><td><code>{{ b.serial_prefix }}</code></td><td>{{ b.vintage }}</td><td class="r">{{ b.quantity }}</td><td>{{ b.issued_at|date:"Y-m-d" }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No credits issued yet.</p>{% endif %}
+
+{% if user.is_staff %}
+<section class="panel">
+  <h2>Registry administration</h2>
+  {% if project.status != "verified" %}
+  <form method="post" action="{% url 'project_set_status' project.pk 'verified' %}" class="inline">{% csrf_token %}<button class="btn">Verify project</button></form>
+  {% endif %}
+  {% if project.status != "rejected" %}
+  <form method="post" action="{% url 'project_set_status' project.pk 'rejected' %}" class="inline">{% csrf_token %}<button class="btn ghost">Reject</button></form>
+  {% endif %}
+  {% if project.is_verified %}
+  <h3>Issue credits</h3>
+  <form method="post" action="{% url 'project_issue' project.pk %}" class="row">{% csrf_token %}
+    {{ issue_form.as_p }}
+    <button class="btn">Issue</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

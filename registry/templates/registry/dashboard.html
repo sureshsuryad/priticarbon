@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>{{ account }}</h1>
+<p class="actions">
+  <a class="btn" href="{% url 'listing_create' %}">Sell credits</a>
+  <a class="btn" href="{% url 'transfer' %}">Transfer</a>
+  <a class="btn" href="{% url 'retire' %}">Retire</a>
+  <a class="btn ghost" href="{% url 'project_create' %}">Register a project</a>
+</p>
+<p class="muted">You have retired <strong>{{ total_retired }}</strong> tCO₂e in total.</p>
+
+<h2>Holdings</h2>
+{% if holdings %}
+<table>
+  <tr><th>Batch</th><th>Project</th><th>Vintage</th><th class="r">Balance</th><th class="r">Listed</th></tr>
+  {% for batch, balance, listed in holdings %}
+  <tr><td><code>{{ batch.serial_prefix }}</code></td>
+      <td><a href="{% url 'project_detail' batch.project_id %}">{{ batch.project.name }}</a></td>
+      <td>{{ batch.vintage }}</td><td class="r">{{ balance }}</td><td class="r">{{ listed }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">You don't hold any credits yet. <a href="{% url 'marketplace' %}">Buy some</a>.</p>{% endif %}
+
+<h2>Your listings</h2>
+{% if listings %}
+<table>
+  <tr><th>Batch</th><th class="r">Quantity</th><th class="r">Price / t</th><th></th></tr>
+  {% for l in listings %}
+  <tr><td><code>{{ l.batch.serial_prefix }}</code></td><td class="r">{{ l.quantity }}</td><td class="r">${{ l.price_per_tonne }}</td>
+      <td><form method="post" action="{% url 'listing_cancel' l.pk %}">{% csrf_token %}<button class="link">Cancel</button></form></td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No active listings.</p>{% endif %}
+
+<h2>Your projects</h2>
+{% if projects %}
+<table>
+  <tr><th>Name</th><th>Type</th><th>Status</th><th class="r">Issued</th></tr>
+  {% for p in projects %}
+  <tr><td><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></td><td>{{ p.get_project_type_display }}</td>
+      <td><span class="badge {{ p.status }}">{{ p.get_status_display }}</span></td><td class="r">{{ p.total_issued }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No projects registered.</p>{% endif %}
+
+<h2>Recent activity</h2>
+{% if activity %}
+<table>
+  <tr><th>Date</th><th>Type</th><th>Batch</th><th>From</th><th>To</th><th class="r">Qty</th></tr>
+  {% for e in activity %}
+  <tr><td>{{ e.created_at|date:"Y-m-d H:i" }}</td><td>{{ e.get_kind_display }}</td><td><code>{{ e.batch.serial_prefix }}</code></td>
+      <td>{{ e.from_account|default:"—" }}</td><td>{% if e.kind == "retire" %}<a href="{{ e.get_absolute_url }}">Retired</a>{% else %}{{ e.to_account|default:"—" }}{% endif %}</td>
+      <td class="r">{{ e.quantity }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No activity yet.</p>{% endif %}
+{% endblock %}
