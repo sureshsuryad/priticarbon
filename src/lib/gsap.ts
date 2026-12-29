@@ -16,3 +16,6 @@ export const DESKTOP_MOTION_OK = `(min-width: 64rem) and ${MOTION_OK}`;
 
 /** Soft catch-up, in seconds, for everything tied to the scrollbar. */
 export const SCRUB = 0.8;
+
+/** Wide screens, whatever the motion setting. */
+export const DESKTOP = "(min-width: 64rem)";

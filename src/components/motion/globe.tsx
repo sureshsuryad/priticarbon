@@ -2,7 +2,7 @@
 
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { DESKTOP_MOTION_OK } from "@/lib/gsap";
+import { DESKTOP, MOTION_OK } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { scroller } from "./smooth-scroll";
 
@@ -16,8 +16,8 @@ function canDraw3D() {
 }
 
 /**
- * The slowly turning Earth. It covers the photo in its parent, so the photo is what phones,
- * reduced motion and browsers without 3D get. It sits above the heading it is given. Loads as it comes near, and stops off screen.
+ * The slowly turning Earth. It covers the photo in its parent, so the photo is what phones and
+ * browsers without 3D get. With reduced motion it stays still until the visitor presses play. It sits above the heading it is given. Loads as it comes near, and stops off screen.
  */
 export function GlobeBackdrop({ headingId }: { headingId: string }) {
   const box = useRef<HTMLDivElement>(null);
@@ -25,10 +25,14 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [ring, setRing] = useState<{ x: number; y: number; r: number } | null>(null); // set once, when the globe opens
 
   useEffect(() => {
     const el = box.current!;
-    const allowed = window.matchMedia(DESKTOP_MOTION_OK);
+    const allowed = window.matchMedia(DESKTOP);
+    const motion = window.matchMedia(MOTION_OK);
+    const obeyMotion = () => setPaused(!motion.matches); // reduced motion: a still globe until they press play
     let near = false;
     let loading = false;
 
@@ -36,6 +40,7 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
       globe.current?.destroy();
       globe.current = null;
       setReady(false);
+      setRing(null);
     };
     const sync = async () => {
       if (!allowed.matches) return stop();
@@ -45,6 +50,7 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
         const { createGlobe } = await import("./globe-scene");
         if (el.isConnected && allowed.matches) {
           globe.current = createGlobe(el, document.getElementById(headingId)!, () => scroller.current?.velocity ?? 0);
+          obeyMotion();
           setReady(true);
         }
       } catch {
@@ -55,13 +61,18 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
 
     const nearby = new IntersectionObserver(([e]) => { near = e.isIntersecting; void sync(); }, { rootMargin: "100% 0px" });
     const visible = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    const seen = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
     nearby.observe(el);
     visible.observe(el);
+    seen.observe(el);
     allowed.addEventListener("change", sync);
+    motion.addEventListener("change", obeyMotion);
     return () => {
       nearby.disconnect();
       visible.disconnect();
+      seen.disconnect();
       allowed.removeEventListener("change", sync);
+      motion.removeEventListener("change", obeyMotion);
       globe.current?.destroy();
       globe.current = null;
     };
@@ -73,12 +84,25 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
     else globe.current?.pause();
   }, [ready, onScreen, paused]);
 
+  // The first time a good part of the globe is in view, a ring opens and the globe fades in behind it.
+  useEffect(() => {
+    if (ready && inView && globe.current) setRing((r) => r ?? globe.current!.outline());
+  }, [ready, inView]);
+
   return (
     <>
-      <div aria-hidden className={cn("absolute inset-0 -z-10 overflow-hidden transition-opacity duration-500", !ready && "opacity-0")}>
-        <div ref={box} className="absolute inset-0" />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 overflow-hidden bg-primary transition-opacity duration-500", !ready && "opacity-0")}>
+        <div className={cn("absolute inset-0 bg-primary motion-safe:transition-opacity motion-safe:delay-500 motion-safe:duration-[1200ms]", !ring && "opacity-0")}>
+          <div ref={box} className="absolute inset-0" />
+        </div>
         <div className="absolute inset-0 z-10 bg-gradient-to-b from-transparent via-primary/20 via-50% to-primary to-75%" />
         <div className="absolute inset-y-0 right-0 z-10 w-1/6 bg-gradient-to-r from-transparent to-primary" />
+        {ring && (
+          <div
+            className="ring-open absolute z-10 rounded-full border-[3px] border-accent-light"
+            style={{ left: ring.x - ring.r, top: ring.y - ring.r, width: ring.r * 2, height: ring.r * 2 }}
+          />
+        )}
       </div>
       {ready && (
         <button

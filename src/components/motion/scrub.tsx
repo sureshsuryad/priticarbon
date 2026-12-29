@@ -31,7 +31,7 @@ export function PhotoSwap({ children, className }: { children: ReactNode; classN
         const photos = gsap.utils.toArray<HTMLElement>("[data-photo]", ref.current);
         gsap.utils.toArray<HTMLElement>("[data-panel]", ref.current).forEach((panel, i) => {
           if (i === 0) return;
-          gsap.fromTo(photos[i], { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: panel, start: "top 85%", end: "top 40%", scrub: SCRUB } });
+          gsap.fromTo(photos[i], { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: panel, start: "top 60%", end: "top 40%", scrub: SCRUB } });
         });
       });
     },

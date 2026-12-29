@@ -11,7 +11,7 @@ export const scroller: { current: Lenis | null } = { current: null };
 export function SmoothScroll() {
   useEffect(() => {
     if (!window.matchMedia(MOTION_OK).matches) return;
-    const lenis = new Lenis({ lerp: 0.11, anchors: { offset: -88 }, autoRaf: false });
+    const lenis = new Lenis({ lerp: 0.085, anchors: { offset: -88 }, autoRaf: false });
     scroller.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

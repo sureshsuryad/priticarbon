@@ -99,6 +99,27 @@
   }
 }
 
+/* The carbon dot appearing on the hills, and the ring that opens into the globe. */
+@keyframes pc-pop {
+  from { transform: scale(0); }
+}
+@utility carbon-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pc-pop 0.7s var(--ease-out-expo) 1.4s both;
+  }
+}
+@keyframes pc-open {
+  from { transform: scale(0.08); }
+  70% { opacity: 1; }
+  to { opacity: 0; }
+}
+@utility ring-open {
+  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pc-open 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
 /* A pointer that can hover on a wide screen: photos may stay hidden until hover or focus. */
 @custom-variant reveal {
   @media (hover: hover) and (min-width: 64rem) { @slot; }

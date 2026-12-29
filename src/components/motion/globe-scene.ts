@@ -77,6 +77,17 @@ export function createGlobe(el: HTMLElement, heading: HTMLElement, velocity: () 
   const core = new THREE.Mesh(new THREE.SphereGeometry(RADIUS - 0.7, 48, 32), new THREE.MeshBasicMaterial({ color: FOREST }));
   effect.sphere.add(core, landDots(), marker, ring);
 
+  /** The globe's outline inside `el`, in pixels. */
+  const outline = () => {
+    const middle = effect.sphere.getWorldPosition(new THREE.Vector3());
+    const far = middle.distanceTo(effect.camera.position);
+    const real = RADIUS * effect.cont2.scale.x;
+    const side = new THREE.Vector3(1, 0, 0).applyQuaternion(effect.camera.quaternion).multiplyScalar(real / Math.sqrt(1 - (real / far) ** 2));
+    const edge = middle.clone().add(side).project(effect.camera);
+    middle.project(effect.camera);
+    return { x: ((middle.x + 1) / 2) * el.clientWidth, y: ((1 - middle.y) / 2) * el.clientHeight, r: ((edge.x - middle.x) / 2) * el.clientWidth };
+  };
+
   let spin = 0;
   const update = effect.onUpdate.bind(effect);
   effect.onUpdate = () => {
@@ -89,7 +100,13 @@ export function createGlobe(el: HTMLElement, heading: HTMLElement, velocity: () 
     ring.material.opacity = 1 - pulse;
   };
 
+  // The first picture, for a globe that starts paused. Vanta only fills in its background from the second.
+  effect.onUpdate();
+  effect.renderer.setClearColor(FOREST, 1);
+  effect.renderer.render(effect.scene, effect.camera);
+
   return {
+    outline,
     play() {
       cancelAnimationFrame(effect.req);
       effect.prevNow = 0; // do not jump ahead by the time spent paused

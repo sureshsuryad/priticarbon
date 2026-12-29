@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { HeroField } from "@/components/hero/hero-field";
 import { Container } from "@/components/layout/container";
+import { CarbonLine } from "@/components/motion/carbon-line";
 import { GlobeBackdrop } from "@/components/motion/globe";
 import { PhotoSwap } from "@/components/motion/scrub";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -99,10 +100,11 @@ const categories = [
 export default function HomePage() {
   return (
     <>
+      <CarbonLine />
       <HeroField />
 
       {/* Why we exist: the statement on white, with a tall photo on the right. */}
-      <section className="py-section">
+      <section data-carbon="why" className="py-section">
         <Container className="grid gap-x-8 gap-y-stack lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8 lg:pr-16">
             <h2 className="text-heading">
@@ -152,6 +154,9 @@ export default function HomePage() {
       </section>
 
       {/* Services: one full-width photo stays in place and changes while white panels scroll over it. */}
+      <Container className="pb-stack pt-section">
+        <h2 className="text-heading">Three areas of service</h2>
+      </Container>
       <PhotoSwap className="swap:grid">
         <div aria-hidden className="hidden swap:col-start-1 swap:row-start-1 swap:block">
           <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] overflow-hidden bg-primary">
@@ -162,15 +167,14 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="swap:relative swap:col-start-1 swap:row-start-1 swap:mx-auto swap:w-full swap:max-w-page swap:px-edge">
-          {services.map((s, i) => (
-            <article key={s.title} data-panel className="swap:flex swap:min-h-[calc(100svh-4.5rem)] swap:items-end swap:py-16">
-              <div className="relative h-72 sm:h-96 swap:hidden">
+        <div className="swap:relative swap:col-start-1 swap:row-start-1">
+          {services.map((s) => (
+            <article key={s.title} data-panel className="lg:relative lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-end lg:py-16">
+              <div className="relative h-72 sm:h-96 lg:absolute lg:inset-0 lg:h-auto swap:hidden">
                 <Photo photo={s.photo} sizes="100vw" />
               </div>
-              <div className="relative -mt-16 mr-edge bg-white sm:mr-16 swap:mr-0 swap:mt-0 swap:w-[38rem]">
-                {i === 0 && <h2 className="border-b border-primary/20 px-edge py-6 text-item sm:px-10">Three areas of service</h2>}
-                <div className="px-edge pb-16 pt-8 sm:px-10 sm:pt-10 swap:pb-10">
+              <div className="relative -mt-16 mr-edge bg-white sm:mr-16 lg:ml-bleed lg:mr-0 lg:mt-0 lg:w-[38rem]">
+                <div className="px-edge pb-16 pt-8 sm:px-10 sm:pt-10 lg:pb-10">
                   <h3 className="text-heading">
                     <Link href={s.href} className="group transition-colors hover:text-secondary">
                       {s.title} <ArrowRight aria-hidden className="inline size-[0.7em] text-secondary transition-transform duration-300 group-hover:translate-x-1" />
@@ -185,7 +189,7 @@ export default function HomePage() {
       </PhotoSwap>
 
       {/* The six stages of a credit: big words that grow heavier as the credit becomes real. On desktop a turning globe covers the photo. */}
-      <section className="on-dark bg-primary text-white">
+      <section data-carbon="india" className="on-dark bg-primary text-white">
         <div className="grid lg:grid-cols-[5fr_7fr]">
           <div className="relative isolate flex min-h-[30rem] flex-col justify-end px-edge pb-16 pt-32 lg:pb-section lg:pl-bleed lg:pr-12">
             <div aria-hidden className="absolute inset-0 -z-10">
@@ -199,14 +203,14 @@ export default function HomePage() {
             </p>
             <ButtonLink href="/carbon-markets" variant="secondary" size="lg" className="mt-8 self-start">Understand carbon markets</ButtonLink>
           </div>
-          <div className="px-edge py-16 lg:py-section lg:pl-16 lg:pr-bleed">
+          <div data-carbon="stages" className="px-edge py-16 lg:py-section lg:pl-16 lg:pr-bleed">
             <h3 className="font-sans text-item !font-normal !leading-normal !tracking-normal text-white">
               Every stage is distinct. Potential, validated, registered, verified, issued and retired mean different things.
             </h3>
             <ol className="mt-10">
               {stages.map((s) => (
                 <li key={s.name} className="grid gap-x-8 gap-y-1 border-t border-white/25 py-5 sm:grid-cols-[1.2fr_1fr] sm:items-center">
-                  <span className={cn("font-display text-[clamp(2.5rem,4.2vw,4rem)] leading-tight tracking-[-0.02em]", s.look)}>{s.name}</span>
+                  <span data-carbon={s.name === "Retired" ? "retired" : undefined} className={cn("font-display text-[clamp(2.5rem,4.2vw,4rem)] leading-tight tracking-[-0.02em]", s.look)}>{s.name}</span>
                   <span className="leading-6 text-white/80">{s.meaning}</span>
                 </li>
               ))}

@@ -27,7 +27,7 @@ export function CtaBand({ title, children, actions, image }: { title: string; ch
       <Container className="flex min-h-[34rem] flex-col justify-end pb-section pt-40 lg:min-h-[42rem]">
         <h2 className="max-w-3xl text-title text-white">{title}</h2>
         {children && <div className="mt-6 max-w-xl text-lead text-white/90">{children}</div>}
-        <div className="mt-10 flex flex-wrap gap-4">{actions}</div>
+        <div data-carbon-rest className="mt-10 flex flex-wrap gap-4">{actions}</div>
       </Container>
     </section>
   );
