@@ -4,7 +4,7 @@
 
 ## This site's own rules
 These win wherever they differ from the sections below.
-- This is v2, a separate copy of the PritiCarbon site with its own git history. The original is in `../priticarbon`: never edit it from here.
+- Work on a branch. Never push to `main`: it is the live site.
 - Keep only six motion moments: the carbon dot and line (`carbon-line.tsx`: hills, broken line, solid line, a circle at "Retired", then rest beside the closing buttons; only the stages part on phones), the hero photo settling, "Who we help" photos on hover or focus, the services photo that changes on scroll, the turning globe beside "India first, with a global view", and the process line drawing.
 - The globe is the only 3D on the site (Vanta on Three.js, desktop only). It loads as it comes near, stops off screen, starts still for reduced motion with a play button, and leaves the photo on phones and without WebGL. Keep `three` at 0.134.0: Vanta 0.5.24 needs it.
 - Lenis (`smooth-scroll.tsx`) is the one scroll source, in step with GSAP. Only the globe reacts to scroll speed.
