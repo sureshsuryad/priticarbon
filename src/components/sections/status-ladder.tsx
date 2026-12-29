@@ -1,12 +1,10 @@
 import { PROJECT_STATUSES, PROJECT_STATUS_LABELS, PROJECT_STATUS_MEANINGS } from "@/lib/constants";
 
-/** The project status ladder from the blueprint: each stage means something different. A line climbs it on scroll. */
+/** The project status ladder from the blueprint: each stage means something different. */
 export function StatusLadder() {
   return (
     <div className="relative">
-      <div aria-hidden className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-primary/15">
-        <div data-anim="progress" data-axis="y" className="h-full w-full bg-secondary" />
-      </div>
+      <div aria-hidden className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-primary/15" />
       <ol className="relative">
         {PROJECT_STATUSES.map((status, i) => (
           <li key={status} className="grid grid-cols-[2.75rem_1fr] items-start gap-x-5 gap-y-1 border-b border-primary/10 py-5 last:border-0 sm:grid-cols-[2.75rem_15rem_1fr]">

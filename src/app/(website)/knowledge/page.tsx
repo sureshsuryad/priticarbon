@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function KnowledgePage() {
   return (
     <>
-      <PageHero eyebrow="Knowledge Centre" title="Carbon markets, explained" intro="Plain-language explainers and market updates. Regulatory articles show when they were published and last reviewed, with links to official sources." breadcrumbs={[{ label: "Knowledge Centre" }]} />
+      <PageHero title="Carbon markets, explained" intro="Plain-language explainers and market updates. Regulatory articles show when they were published and last reviewed, with links to official sources." breadcrumbs={[{ label: "Knowledge Centre" }]} />
       <Section>
         <Suspense fallback={<ArticlesSkeleton count={6} />}>
           <LatestArticles limit={60} />

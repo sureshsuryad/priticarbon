@@ -3,6 +3,7 @@ import { BarChart3, FileText, Factory, Lightbulb, Target, Truck } from "lucide-r
 import { CorporateEnquiryForm } from "@/components/forms/corporate-form";
 import { CheckList, IconCard } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
@@ -16,10 +17,10 @@ export default function CorporatePage() {
   return (
     <>
       <PageHero
-        eyebrow="Corporate services"
+        image={photos.greenFactory}
         title="Understand your emissions and your carbon market options"
         intro="Customers, investors and regulators increasingly ask about emissions. We help you build a clear picture and decide what to do next."
-        breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Corporate Services" }]}
+        breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Corporate services" }]}
       >
         <ButtonLink href="#enquiry-form" size="lg">Discuss your requirements</ButtonLink>
       </PageHero>
@@ -27,7 +28,6 @@ export default function CorporatePage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
           <SectionHeading
-            eyebrow="Carbon management"
             title="Measure first, then reduce, then decide on credits"
             intro="Carbon credits can play a role, but they work best alongside a credible understanding of your own emissions and a plan to reduce them."
           />
@@ -43,7 +43,7 @@ export default function CorporatePage() {
       </Section>
 
       <Section tone="white">
-        <SectionHeading eyebrow="Scope 1, 2 and 3" title="Where emissions come from" />
+        <SectionHeading title="Where emissions come from" />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           <IconCard icon={Factory} title="Scope 1 — direct">
             Emissions from sources you own or control, such as fuel burned on site, company vehicles and industrial processes.
@@ -58,7 +58,7 @@ export default function CorporatePage() {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="How we can help" title="Areas of support" />
+        <SectionHeading title="Areas of support" />
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <IconCard icon={BarChart3} title="Emissions assessment">Organisational inventory and data collection approach.</IconCard>
           <IconCard icon={Target} title="Reduction opportunities">Prioritised options based on cost, feasibility and impact.</IconCard>

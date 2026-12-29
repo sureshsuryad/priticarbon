@@ -7,17 +7,17 @@ const columns = [
   {
     title: "Services",
     links: [
-      { label: "Corporate Services", href: "/services/corporate-carbon-consulting" },
-      { label: "Project Development", href: "/services/carbon-project-development" },
-      { label: "For Buyers", href: "/buyers" },
-      { label: "For Suppliers", href: "/suppliers" },
+      { label: "Corporate services", href: "/services/corporate-carbon-consulting" },
+      { label: "Project development", href: "/services/carbon-project-development" },
+      { label: "For buyers", href: "/buyers" },
+      { label: "For suppliers", href: "/suppliers" },
       { label: "Industries", href: "/industries" },
     ],
   },
   {
     title: "Learn",
     links: [
-      { label: "Carbon Markets", href: "/carbon-markets" },
+      { label: "Carbon markets", href: "/carbon-markets" },
       { label: "India", href: "/carbon-markets/india" },
       { label: "International", href: "/carbon-markets/international" },
       { label: "Knowledge Centre", href: "/knowledge" },
@@ -28,8 +28,8 @@ const columns = [
     links: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms of Use", href: "/terms" },
+      { label: "Privacy policy", href: "/privacy-policy" },
+      { label: "Terms of use", href: "/terms" },
     ],
   },
 ];
@@ -60,7 +60,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="font-sans text-xs font-semibold normal-case tracking-[0.2em] text-white/50 [font-stretch:100%]">{col.title.toUpperCase()}</h2>
+              <h2 className="text-lg text-white">{col.title}</h2>
               <ul className="mt-5 space-y-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
@@ -74,7 +74,7 @@ export function Footer() {
           ))}
         </div>
       </Container>
-      <p aria-hidden className="display pointer-events-none -mb-[2.5vw] select-none whitespace-nowrap text-center text-[16.5vw] leading-[0.8] text-white/[0.05]">
+      <p aria-hidden className="display pointer-events-none -mb-[2.5vw] select-none whitespace-nowrap text-center text-[16.5vw] leading-[0.95] text-white/[0.05]">
         PritiCarbon
       </p>
       <div className="relative border-t border-white/15">

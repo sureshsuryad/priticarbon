@@ -35,9 +35,9 @@ export function IconCard({
   );
   const classes = cn("group relative flex h-full flex-col border-t border-primary/20 pt-7 [.on-dark_&]:border-white/20", className);
   return href ? (
-    <Link href={href} data-card data-anim="batch" data-reveal className={classes}>{body}</Link>
+    <Link href={href} data-card className={classes}>{body}</Link>
   ) : (
-    <div data-card data-anim="batch" data-reveal className={classes}>{body}</div>
+    <div data-card className={classes}>{body}</div>
   );
 }
 

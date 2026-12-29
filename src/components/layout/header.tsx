@@ -37,7 +37,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-500",
+        "sticky top-0 z-40 border-b",
         // backdrop-blur would trap the fixed phone menu inside the header, so the open menu gets a solid bar instead.
         open
           ? "border-primary/10 bg-offwhite"
@@ -49,7 +49,7 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-white">
         Skip to content
       </a>
-      <Container className={cn("flex items-center justify-between gap-6 transition-[height] duration-500 ease-out-expo", scrolled && !open ? "h-14 lg:h-16" : "h-16 lg:h-[4.5rem]")}>
+      <Container className={cn("flex items-center justify-between gap-6", "h-16 lg:h-[4.5rem]")}>
         <Logo />
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -57,17 +57,17 @@ export function Header() {
               <li key={item.href} className="group relative">
                 <Link href={item.href} className="inline-flex min-h-11 items-center gap-1 px-3 text-[0.9375rem] font-medium text-ink/85 hover:text-primary">
                   <span className="link-draw">{item.label}</span>
-                  {item.children && <ChevronDown aria-hidden className="size-4 text-muted transition duration-300 group-hover:rotate-180" />}
+                  {item.children && <ChevronDown aria-hidden className="size-4 text-muted transition-transform duration-300 group-hover:rotate-180" />}
                 </Link>
                 {item.children && (
-                  <div className="invisible absolute left-0 top-full w-80 translate-y-2 pt-2 opacity-0 transition duration-300 ease-out-expo group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="invisible absolute left-0 top-full w-80 translate-y-2 pt-2 opacity-0 transition-[opacity,translate,visibility] duration-300 ease-out-expo group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <ul className="border border-primary/10 bg-white p-2 shadow-2xl shadow-primary/10">
                       {item.children.map((child) => (
                         <li key={child.href}>
-                          <Link href={child.href} className="group/item block px-3 py-2.5 transition-colors hover:bg-sage-soft">
+                          <Link href={child.href} className="group/item block px-3 py-2.5 hover:bg-sage-soft">
                             <span className="flex items-center justify-between text-sm font-semibold text-primary">
                               {child.label}
-                              <ArrowUpRight aria-hidden className="size-3.5 opacity-0 transition group-hover/item:opacity-100" />
+                              <ArrowUpRight aria-hidden className="size-3.5 opacity-0 transition-opacity group-hover/item:opacity-100" />
                             </span>
                             {child.description && <span className="block text-xs text-muted">{child.description}</span>}
                           </Link>
@@ -105,13 +105,9 @@ export function Header() {
         >
           <Container className="flex min-h-full flex-col py-8">
             <ul>
-              {mainNav.map((item, i) => (
-                <li
-                  key={item.href}
-                  className="border-b border-white/15 transition duration-700 ease-out-expo starting:translate-y-6 starting:opacity-0"
-                  style={{ transitionDelay: `${60 + i * 50}ms` }}
-                >
-                  <Link href={item.href} className="display flex min-h-14 items-center justify-between py-3 text-[2.4rem] text-white">
+              {mainNav.map((item) => (
+                <li key={item.href} className="border-b border-white/15">
+                  <Link href={item.href} className="display flex min-h-14 items-center justify-between py-3 text-[2rem] text-white">
                     {item.label}
                     <ArrowUpRight aria-hidden className="size-6 text-accent-light" />
                   </Link>

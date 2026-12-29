@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const control =
-  "block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/70 shadow-xs transition-colors focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/25 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/20 disabled:bg-offwhite";
+  "block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/70 shadow-xs focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/25 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/20 disabled:bg-offwhite";
 
 export function Field({
   id,

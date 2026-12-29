@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Notice } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { Section } from "@/components/sections/section";
 import { SourceList } from "@/components/sections/sources";
 import { ButtonLink } from "@/components/ui/button";
@@ -16,10 +17,10 @@ export default function IndiaPage() {
   return (
     <>
       <PageHero
-        eyebrow="Carbon markets · India"
+        image={photos.teaLeaves}
         title="India's Carbon Credit Trading Scheme"
         intro="India is building a domestic carbon market with separate compliance and offset mechanisms. This page is a plain-language overview; the official sources are linked below."
-        breadcrumbs={[{ label: "Carbon Markets", href: "/carbon-markets" }, { label: "India" }]}
+        breadcrumbs={[{ label: "Carbon markets", href: "/carbon-markets" }, { label: "India" }]}
       />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">

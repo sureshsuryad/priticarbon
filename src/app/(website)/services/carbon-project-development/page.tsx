@@ -3,6 +3,7 @@ import { Factory, Leaf, Recycle, Sprout, Sun, Trees, Waves, Zap } from "lucide-r
 import { ProjectEnquiryForm } from "@/components/forms/project-form";
 import { CheckList, Notice } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { StatusLadder } from "@/components/sections/status-ladder";
@@ -28,17 +29,17 @@ export default function ProjectDevelopmentPage() {
   return (
     <>
       <PageHero
-        eyebrow="Project development"
+        image={photos.mangroveRiver}
         title="Could your activity become a carbon project?"
         intro="A carbon project turns a measurable reduction or removal of greenhouse gases into credits — but only after it meets the rules of a specific programme and is independently checked."
-        breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Project Development" }]}
+        breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Project development" }]}
       >
         <ButtonLink href="#enquiry-form" size="lg">Submit a project enquiry</ButtonLink>
       </PageHero>
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
-          <SectionHeading eyebrow="The basics" title="What is a carbon project?" />
+          <SectionHeading title="What is a carbon project?" />
           <div className="space-y-4 text-lg leading-8 text-ink/90">
             <p>
               A carbon project is an activity that reduces or removes greenhouse-gas emissions compared with what would otherwise have happened. To generate credits, it must follow an approved methodology, be registered with a carbon programme, and have its results independently verified.
@@ -49,10 +50,10 @@ export default function ProjectDevelopmentPage() {
       </Section>
 
       <Section tone="white">
-        <SectionHeading eyebrow="Project types" title="Projects we are interested in evaluating" intro="Subject to the applicable methodology and eligibility requirements." />
+        <SectionHeading title="Projects we are interested in evaluating" intro="Subject to the applicable methodology and eligibility requirements." />
         <ul className="mt-14 grid gap-x-10 border-t border-primary/20 sm:grid-cols-2 lg:grid-cols-4">
           {types.map((t) => (
-            <li key={t.label} data-anim="batch" data-reveal className="border-b border-primary/20 py-6">
+            <li key={t.label} className="border-b border-primary/20 py-6">
               <t.icon aria-hidden className="size-5 text-secondary" />
               <p className="mt-4 font-display text-xl font-bold text-primary [font-stretch:86%]">{t.label}</p>
               <p className="mt-1 text-sm text-muted">{t.text}</p>
@@ -62,7 +63,7 @@ export default function ProjectDevelopmentPage() {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="Development stages" title="From idea to issued credits" />
+        <SectionHeading title="From idea to issued credits" />
         <ProcessTimeline
           className="mt-10"
           steps={[
@@ -85,7 +86,7 @@ export default function ProjectDevelopmentPage() {
 
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-2">
-          <SectionHeading eyebrow="Documentation" title="What information helps" intro="You don't need all of this to enquire. It helps us give you a more useful first assessment." />
+          <SectionHeading title="What information helps" intro="You don't need all of this to enquire. It helps us give you a more useful first assessment." />
           <CheckList
             items={[
               "Location, boundaries and maps of the project area or facility",

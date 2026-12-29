@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Globe2, Landmark } from "lucide-react";
 import { IconCard, Notice } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { SourceList } from "@/components/sections/sources";
 import { StatusLadder } from "@/components/sections/status-ladder";
@@ -25,10 +26,10 @@ export default function CarbonMarketsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Carbon markets"
+        image={photos.mistyTea}
         title="How carbon markets work"
         intro="An educational overview. Rules differ between markets and change over time, so not every project or credit can enter every market."
-        breadcrumbs={[{ label: "Carbon Markets" }]}
+        breadcrumbs={[{ label: "Carbon markets" }]}
       />
       <Section>
         <SectionHeading title="Two kinds of market" />
@@ -42,10 +43,10 @@ export default function CarbonMarketsPage() {
         </div>
       </Section>
       <Section tone="white">
-        <SectionHeading eyebrow="Lifecycle" title="From project to retired credit" intro="These are distinct steps. A project at one stage should never be described as if it had reached a later one." />
+        <SectionHeading title="From project to retired credit" intro="These are distinct steps. A project at one stage should never be described as if it had reached a later one." />
         <dl className="mt-14 grid gap-x-10 border-t border-primary/20 md:grid-cols-2 lg:grid-cols-3">
           {lifecycle.map((s, i) => (
-            <div key={s.term} data-anim="batch" data-reveal className="border-b border-primary/20 py-8">
+            <div key={s.term} className="border-b border-primary/20 py-8">
               <dt className="flex items-baseline gap-4 font-display text-2xl font-bold text-primary [font-stretch:84%]">
                 <span className="display tabular text-4xl text-secondary/40">{String(i + 1).padStart(2, "0")}</span>
                 {s.term}
@@ -58,7 +59,7 @@ export default function CarbonMarketsPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div className="space-y-6">
-            <SectionHeading eyebrow="Status" title="How we describe project status" intro="We use these statuses everywhere on this website and in our own records." />
+            <SectionHeading title="How we describe project status" intro="We use these statuses everywhere on this website and in our own records." />
             <Notice tone="warning">An estimated reduction is never the same as an issued credit.</Notice>
           </div>
           <StatusLadder />

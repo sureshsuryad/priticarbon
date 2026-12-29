@@ -22,7 +22,7 @@ type Size = keyof typeof sizes;
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-300 disabled:pointer-events-none disabled:opacity-60 whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium disabled:pointer-events-none disabled:opacity-60 whitespace-nowrap",
     `btn-${variant}`,
     variants[variant],
     variant !== "text" && sizes[size],

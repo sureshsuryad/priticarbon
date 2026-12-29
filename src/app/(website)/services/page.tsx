@@ -3,6 +3,7 @@ import { ClipboardCheck, Handshake, LineChart, ShoppingCart } from "lucide-react
 import { IconCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { Section } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
 
@@ -15,7 +16,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
+        image={photos.canopy}
         title="Practical support across the carbon market"
         intro="We are a startup-stage team focused on helping organisations understand where real carbon market opportunities exist — and where they don't."
         breadcrumbs={[{ label: "Services" }]}

@@ -21,7 +21,7 @@ const routes = [
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Get in touch" intro="For general questions and consultation requests. If your enquiry fits one of our specific forms, using it helps us respond faster." breadcrumbs={[{ label: "Contact" }]} />
+      <PageHero title="Get in touch" intro="For general questions and consultation requests. If your enquiry fits one of our specific forms, using it helps us respond faster." breadcrumbs={[{ label: "Contact" }]} />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <div className="space-y-8">

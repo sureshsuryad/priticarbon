@@ -3,6 +3,7 @@ import { Building, Factory, Flame, Hammer, Shirt, Sprout, Truck, Zap } from "luc
 import { IconCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { Section } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
 
@@ -26,7 +27,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Industries"
+        image={photos.pipes}
         title="Sectors we work with"
         intro="Carbon market questions look different in every sector. These are the areas where we expect to be most useful."
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Industries" }]}

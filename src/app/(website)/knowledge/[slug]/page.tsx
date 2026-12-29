@@ -35,10 +35,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
       <header className="on-dark grain relative isolate bg-primary text-white">
         <Container className="pb-14 pt-9 sm:pb-20 sm:pt-11">
           <Breadcrumbs tone="light" items={[{ label: "Knowledge Centre", href: "/knowledge" }, { label: article.title }]} />
-          <p className="mt-14 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent-light lg:mt-20">
-            <span aria-hidden className="h-px w-8 bg-current opacity-60" />
-            {article.category}
-          </p>
+          <p className="mt-14 font-semibold text-accent-light lg:mt-20">{article.category}</p>
           <h1 className="mt-5 max-w-5xl text-[clamp(2.3rem,5.5vw,5rem)] text-white">{article.title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-white/75">{article.summary}</p>
         </Container>

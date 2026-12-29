@@ -1,53 +1,37 @@
 import type { ReactNode } from "react";
-import { SplitWords } from "@/components/motion/split-words";
-import { Breadcrumbs } from "../ui/breadcrumbs";
+import { Photo } from "@/components/ui/photo";
+import type { PhotoSource } from "@/content/photos";
+import { cn } from "@/lib/utils";
 import { Container } from "../layout/container";
+import { Breadcrumbs } from "../ui/breadcrumbs";
 
-/** Inner-page header: a forest band with a big condensed title and the intro set to one side. */
+/** Inner-page header on paper. With a photo it splits in two; without one the title runs wide. */
 export function PageHero({
-  eyebrow,
   title,
   intro,
   breadcrumbs,
   children,
   image,
 }: {
-  eyebrow?: string;
   title: string;
   intro?: ReactNode;
   breadcrumbs?: { label: string; href?: string }[];
   children?: ReactNode;
-  /** Optional background photo (path in /public), shown faintly with parallax. */
-  image?: string;
+  image?: PhotoSource;
 }) {
   return (
-    <section className="on-dark grain relative isolate overflow-hidden bg-primary text-white">
+    <section className={cn("border-b border-primary/15", image && "grid lg:min-h-[34rem] lg:grid-cols-[1.35fr_1fr]")}>
+      <Container className={cn("pb-14 pt-9 sm:pb-20 sm:pt-11", image && "mx-0 flex flex-col lg:max-w-none lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-14")}>
+        {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+        <h1 className={cn("mt-12 max-w-5xl text-[clamp(2.4rem,5.2vw,4.75rem)]", image && "lg:mt-auto lg:pt-16")}>{title}</h1>
+        {intro && <div className="mt-6 max-w-2xl text-lg leading-8 text-muted">{intro}</div>}
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      </Container>
       {image && (
-        <div data-anim="parallax" data-speed="8" data-reveal aria-hidden className="absolute inset-0 -z-10 overflow-hidden opacity-25">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt="" className="h-full w-full scale-110 object-cover" />
+        <div className="relative min-h-64 sm:min-h-80">
+          <Photo photo={image} sizes="(min-width: 64rem) 43vw, 100vw" priority />
         </div>
       )}
-      <Container className="relative pb-14 pt-9 sm:pb-20 sm:pt-11">
-        {breadcrumbs && <Breadcrumbs items={breadcrumbs} tone="light" />}
-        <div className="mt-14 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-8">
-            {eyebrow && (
-              <p className="flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent-light">
-                <span aria-hidden className="h-px w-8 bg-current opacity-60" />
-                {eyebrow}
-              </p>
-            )}
-            <h1 data-anim="lines" data-reveal className="mt-5 text-[clamp(2.6rem,7vw,6.5rem)] text-white"><SplitWords text={title} /></h1>
-          </div>
-          {(intro || children) && (
-            <div data-anim="rise" data-reveal className="lg:col-span-4 lg:pb-2">
-              {intro && <div className="text-lg leading-8 text-white/80">{intro}</div>}
-              {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
-            </div>
-          )}
-        </div>
-      </Container>
     </section>
   );
 }

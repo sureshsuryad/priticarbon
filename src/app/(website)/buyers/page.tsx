@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BuyerEnquiryForm } from "@/components/forms/buyer-form";
 import { CheckList, Notice } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
@@ -15,16 +16,16 @@ export default function BuyersPage() {
   return (
     <>
       <PageHero
-        eyebrow="For buyers"
+        image={photos.windClouds}
         title="Find credit supply that matches your requirements"
         intro="Tell us exactly what you need. We use your requirements to search for suitable projects and suppliers — and we will tell you if we can't find a good match."
-        breadcrumbs={[{ label: "For Buyers" }]}
+        breadcrumbs={[{ label: "For buyers" }]}
       >
         <ButtonLink href="#enquiry-form" size="lg">Share your credit requirements</ButtonLink>
       </PageHero>
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
-          <SectionHeading eyebrow="Before you buy" title="What makes a credit suitable for you" />
+          <SectionHeading title="What makes a credit suitable for you" />
           <CheckList
             items={[
               "Programme or standard — compliance, CCTS offset mechanism or an international voluntary standard",
@@ -37,7 +38,7 @@ export default function BuyersPage() {
         </div>
       </Section>
       <Section tone="white">
-        <SectionHeading eyebrow="How it works" title="From requirement to shortlist" />
+        <SectionHeading title="From requirement to shortlist" />
         <ProcessTimeline
           className="mt-10"
           steps={[

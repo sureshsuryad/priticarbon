@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 // before launch. Replace every [bracketed] placeholder.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="[date]">
+    <LegalPage title="Privacy policy" updated="[date]">
       <p>
         This policy explains how {site.legalName} (&quot;{site.name}&quot;, &quot;we&quot;) collects and uses personal information through this website.
       </p>

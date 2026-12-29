@@ -1,22 +1,16 @@
-import { ArrowRight, ArrowUpRight, Leaf } from "lucide-react";
-import { SplitWords } from "@/components/motion/split-words";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { HeroField } from "@/components/hero/hero-field";
 import { Container } from "@/components/layout/container";
+import { PhotoSwap } from "@/components/motion/scrub";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ArticlesSkeleton, LatestArticles } from "@/components/sections/latest-articles";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
-import { Eyebrow, Section, SectionHeading } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
+import { Photo } from "@/components/ui/photo";
+import { photos } from "@/content/photos";
 import { cn } from "@/lib/utils";
-
-/** Photos are free-licence images from Unsplash, used as illustration — not PritiCarbon projects. */
-const heroPhoto = {
-  src: "/images/hero/green-hills-1200.jpg",
-  srcSet: "/images/hero/green-hills-1200.jpg 1200w, /images/hero/green-hills-2400.jpg 2400w",
-  credit: "Illustrative photo · Unsplash",
-};
 
 const audiences = [
   {
@@ -24,24 +18,28 @@ const audiences = [
     text: "Understand your emissions, the carbon markets that may affect you and where support could help.",
     href: "/services/corporate-carbon-consulting",
     cta: "Corporate services",
+    photo: photos.powerPlant,
   },
   {
     title: "Project developers",
     text: "Find out what it takes to turn a reduction or removal activity into a carbon project.",
     href: "/services/carbon-project-development",
     cta: "Submit a project enquiry",
+    photo: photos.terraces,
   },
   {
     title: "Credit buyers",
     text: "Tell us the credits you need — standard, vintage, volume — and we will look for matching supply.",
     href: "/buyers",
     cta: "Share your requirements",
+    photo: photos.windField,
   },
   {
     title: "Credit suppliers",
     text: "Present projects or available credits for private review by our team.",
     href: "/suppliers",
     cta: "Submit supply details",
+    photo: photos.solarRows,
   },
 ];
 
@@ -50,16 +48,19 @@ const services = [
     title: "Corporate carbon consulting",
     text: "Emissions assessment across Scope 1, 2 and 3, reduction opportunities, carbon market strategy and reporting support.",
     href: "/services/corporate-carbon-consulting",
+    photo: photos.offices,
   },
   {
     title: "Carbon project development",
     text: "Feasibility screening, documentation planning and guidance through validation, registration and verification with the relevant programme.",
     href: "/services/carbon-project-development",
+    photo: photos.mangroveRoots,
   },
   {
     title: "Buyer and supplier connections",
     text: "Understanding real buyer requirements and reviewing potential supply, to identify where the two may fit.",
     href: "/buyers",
+    photo: photos.riverBend,
   },
 ];
 
@@ -88,189 +89,180 @@ const categories = [
   "Other activities",
 ];
 
+const h2 = "text-[clamp(2.1rem,4.4vw,3.75rem)]";
+
 export default function HomePage() {
   return (
     <>
-      <HeroField photo={heroPhoto} />
+      <HeroField />
 
-      {/* Why we exist: the statement brightens word by word as it scrolls into view. */}
-      <section className="py-24 sm:py-32 lg:py-40">
-        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-y-12">
-          <Eyebrow className="lg:col-span-12">Why we exist</Eyebrow>
-          <p data-anim="words" data-reveal className="font-display text-[clamp(1.9rem,4.3vw,4rem)] font-bold leading-[1.06] tracking-[-0.01em] text-primary [font-stretch:80%] lg:col-span-11">
-            <SplitWords mask={false} text="Carbon markets can direct finance to real emission reductions — but they are complex, fast-changing and easy to misunderstand." />
-          </p>
-          <div data-anim="rise" data-reveal className="space-y-4 text-lg leading-8 text-muted lg:col-span-5 lg:col-start-7">
+      {/* Why we exist: a tall photo against the left edge, the statement beside it. */}
+      <section className="grid lg:grid-cols-[2fr_3fr]">
+        <div className="relative min-h-72 sm:min-h-96 lg:min-h-[44rem]">
+          <Photo photo={photos.paddy} sizes="(min-width: 64rem) 40vw, 100vw" />
+        </div>
+        <div className="flex flex-col justify-center px-5 py-16 sm:px-8 sm:py-24 lg:px-16 xl:pl-24 xl:pr-32">
+          <h2 className="text-[clamp(1.9rem,3.5vw,3.25rem)] !leading-[1.1]">
+            Carbon markets can direct finance to real emission reductions — but they are complex, fast-changing and easy to misunderstand.
+          </h2>
+          <div className="mt-10 max-w-xl space-y-4 text-lg leading-8 text-muted">
             <p>Companies struggle to know what applies to them, project owners don&apos;t know whether their activity qualifies, and buyers find it hard to locate suitable supply.</p>
             <p className="text-primary">Our mission is to help each of these groups understand their options clearly and act on genuine opportunities.</p>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* Who we help: one big row per journey. */}
-      <section className="pb-24 sm:pb-32">
+      {/* Who we help: full-width rows. The photo shows on hover or keyboard focus, and is always there on touch screens. */}
+      <section className="bg-white py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Who we help" title="Four journeys, one clear starting point" intro="Each group has a different problem, so each has its own page and its own enquiry form." />
-          <ol className="mt-14 border-t border-primary/20">
-            {audiences.map((a, i) => (
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className={h2}>Four journeys, one clear starting point</h2>
+            <p className="max-w-lg text-lg leading-8 text-muted">Each group has a different problem, so each has its own page and its own enquiry form.</p>
+          </div>
+          <ul className="mt-12 border-t border-primary/20">
+            {audiences.map((a) => (
               <li key={a.title}>
                 <Link
                   href={a.href}
-                  data-anim="batch"
-                  data-reveal
-                  className="group relative isolate grid gap-3 border-b border-primary/20 py-8 sm:py-10 lg:grid-cols-12 lg:items-center lg:gap-8"
+                  className="group relative grid grid-cols-[6.5rem_1fr] gap-x-5 border-b border-primary/20 py-7 hover:z-10 focus-visible:z-10 sm:grid-cols-[12rem_1fr] sm:gap-x-8 lg:min-h-40 lg:grid-cols-12 lg:items-center lg:gap-8"
                 >
-                  <span aria-hidden className="absolute -inset-x-3 inset-y-0 -z-10 origin-bottom scale-y-0 bg-accent-light transition-transform duration-500 ease-out-expo group-hover:scale-y-100 sm:-inset-x-5" />
-                  <span className="tabular text-sm text-muted lg:col-span-1">0{i + 1}</span>
-                  <span className="display text-[clamp(2.4rem,5.6vw,5.25rem)] text-primary transition-transform duration-500 ease-out-expo group-hover:translate-x-2 lg:col-span-5">{a.title}</span>
-                  <span className="max-w-md leading-7 text-muted transition-colors group-hover:text-primary lg:col-span-4">{a.text}</span>
-                  <span className="flex items-center gap-3 font-semibold text-primary lg:col-span-2 lg:justify-end">
-                    <span className="lg:sr-only">{a.cta}</span>
-                    <span className="flex size-12 items-center justify-center rounded-full border border-primary/25 transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                      <ArrowUpRight aria-hidden className="size-5" />
+                  <span
+                    aria-hidden
+                    className="relative row-span-3 block aspect-square overflow-hidden sm:aspect-[4/3] lg:order-last lg:col-span-3 lg:row-span-1 reveal:pointer-events-none reveal:absolute reveal:right-0 reveal:top-1/2 reveal:h-56 reveal:w-72 reveal:-translate-y-1/2 reveal:scale-95 reveal:opacity-0 reveal:transition-[opacity,scale] reveal:duration-500 reveal:ease-out-expo reveal:group-hover:scale-100 reveal:group-hover:opacity-100 reveal:group-focus-visible:scale-100 reveal:group-focus-visible:opacity-100"
+                  >
+                    <Photo photo={a.photo} sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 12rem, 6.5rem" />
+                  </span>
+                  <span className="font-display text-[clamp(1.6rem,4vw,3.25rem)] font-bold leading-tight tracking-[-0.015em] text-primary [font-stretch:84%] lg:col-span-5">{a.title}</span>
+                  <span className="mt-2 max-w-md leading-7 text-muted lg:col-span-4 lg:mt-0">
+                    {a.text}
+                    <span className="mt-3 flex items-center gap-2 font-semibold text-primary">
+                      <span className="link-draw">{a.cta}</span>
+                      <ArrowRight aria-hidden className="size-4 shrink-0" />
                     </span>
                   </span>
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
       </section>
 
-      {/* What we do: heading and photo stay put while the three services scroll past. */}
-      <Section tone="white">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <SectionHeading eyebrow="What we do" title="Three areas of service" />
-              <div data-anim="clip" data-reveal className="mt-10 aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/hero/crop-rows-900.jpg"
-                  srcSet="/images/hero/crop-rows-900.jpg 900w, /images/hero/crop-rows-1800.jpg 1800w"
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full scale-110 object-cover"
-                />
+      {/* Services: text scrolls on the left while one tall photo on the right edge changes with it. */}
+      <PhotoSwap className="lg:grid lg:grid-cols-2">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-16 lg:pt-32">
+          <h2 className={h2}>Three areas of service</h2>
+          {services.map((s) => (
+            <article key={s.title} data-panel className="flex flex-col justify-center py-10 swap:min-h-[78svh]">
+              <div className="relative mb-7 aspect-[3/2] overflow-hidden swap:hidden">
+                <Photo photo={s.photo} sizes="(min-width: 64rem) 45vw, 100vw" />
               </div>
-            </div>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            {services.map((s, i) => (
-              <Link key={s.title} href={s.href} data-anim="batch" data-reveal className="group block border-t border-primary/20 py-12 first:border-t-0 first:pt-0 lg:py-16">
-                <span className="display tabular block text-[5.5rem] leading-none text-primary/10 transition-colors duration-500 group-hover:text-secondary/40">0{i + 1}</span>
-                <h3 className="mt-3 text-3xl leading-tight [font-stretch:82%] sm:text-4xl">{s.title}</h3>
-                <p className="mt-4 max-w-lg text-lg leading-8 text-muted">{s.text}</p>
-                <span className="mt-7 inline-flex items-center gap-2 font-semibold text-primary">
-                  <span className="link-draw">Learn more</span>
-                  <ArrowRight aria-hidden className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
-                </span>
+              <h3 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight [font-stretch:84%]">
+                <Link href={s.href} className="link-draw">{s.title}</Link>
+              </h3>
+              <p className="mt-4 max-w-lg text-lg leading-8 text-muted">{s.text}</p>
+              <Link href={s.href} aria-label={`Learn more: ${s.title}`} className="group mt-6 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-primary">
+                <span className="link-draw">Learn more</span>
+                <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
+            </article>
+          ))}
+        </div>
+        <div aria-hidden className="hidden swap:block">
+          <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] overflow-hidden bg-sage">
+            {services.map((s, i) => (
+              <div key={s.title} data-photo className={cn("absolute inset-0", i > 0 && "opacity-0")}>
+                <Photo photo={s.photo} sizes="50vw" />
+              </div>
             ))}
           </div>
         </div>
-      </Section>
+      </PhotoSwap>
 
-      {/* How it works */}
-      <Section>
-        <SectionHeading eyebrow="How PritiCarbon works" title="A simple, honest process" />
-        <ProcessTimeline steps={steps} className="mt-16" />
-      </Section>
-
-      {/* Market overview over a drifting forest photograph. */}
-      <section className="on-dark grain relative isolate overflow-hidden bg-primary py-24 text-white sm:py-32 lg:py-40">
-        <div data-anim="parallax" data-speed="12" data-reveal aria-hidden className="absolute inset-0 -z-10 overflow-hidden opacity-40">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hero/misty-forest-900.jpg"
-            srcSet="/images/hero/misty-forest-900.jpg 900w, /images/hero/misty-forest-1800.jpg 1800w"
-            sizes="100vw"
-            alt=""
-            loading="lazy"
-            className="h-full w-full scale-125 object-cover"
-          />
+      {/* How it works: a wide strip of tea rows, then the line that draws. */}
+      <section className="bg-sage-soft pb-20 sm:pb-28">
+        <div className="relative h-56 sm:h-72 lg:h-[22rem]">
+          <Photo photo={photos.teaRows} sizes="100vw" />
         </div>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/50 via-primary/80 to-primary" />
-        <Container className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Eyebrow>Carbon market overview</Eyebrow>
-            <h2 data-anim="lines" data-reveal className="mt-5 text-[clamp(2.5rem,6vw,5.5rem)] text-white"><SplitWords text="India first, with a global view" /></h2>
-            <p data-anim="rise" data-reveal className="mt-6 max-w-xl text-lg leading-8 text-white/80">
+        <Container className="pt-14 sm:pt-20">
+          <h2 className={cn(h2, "mx-auto text-center")}>A simple, honest process</h2>
+          <ProcessTimeline steps={steps} className="mt-14" />
+        </Container>
+      </section>
+
+      {/* Market overview: the heading sits on the forest photo, the facts run along the bottom. */}
+      <section className="on-dark relative isolate overflow-hidden bg-primary text-white">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Photo photo={photos.mistyForest} sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/70 to-primary" />
+        </div>
+        <Container className="pb-14 pt-28 sm:pt-40 lg:pt-56">
+          <p className="font-semibold text-accent-light">Carbon market overview</p>
+          <h2 className="mt-4 max-w-3xl text-[clamp(2.4rem,5.6vw,5rem)] text-white">India first, with a global view</h2>
+          <div className="mt-6 flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <p className="max-w-2xl text-lg leading-8 text-white/85">
               India&apos;s Carbon Credit Trading Scheme is creating new compliance and offset opportunities. International voluntary markets add further options — each with its own rules, standards and eligibility requirements.
             </p>
-            <div data-anim="rise" data-reveal className="mt-10">
-              <ButtonLink href="/carbon-markets" variant="secondary" size="lg">Understand carbon markets</ButtonLink>
-            </div>
+            <ButtonLink href="/carbon-markets" variant="secondary" size="lg" className="shrink-0">Understand carbon markets</ButtonLink>
           </div>
-          <dl className="self-end border-t border-white/25 lg:col-span-5 lg:col-start-8">
+          <dl className="mt-16 grid gap-x-10 gap-y-8 border-t border-white/30 pt-8 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
             {marketFacts.map((f) => (
-              <div key={f.title} data-anim="batch" data-reveal className="grid grid-cols-[auto_1fr] gap-x-5 border-b border-white/25 py-6">
-                <span aria-hidden className="mt-2.5 size-2 bg-accent-light" />
-                <div>
-                  <dt className="font-display text-xl font-bold [font-stretch:86%]">{f.title}</dt>
-                  <dd className="mt-1.5 leading-7 text-white/70">{f.text}</dd>
-                </div>
+              <div key={f.title}>
+                <dt className="font-display text-xl font-bold [font-stretch:86%]">{f.title}</dt>
+                <dd className="mt-2 leading-7 text-white/75">{f.text}</dd>
               </div>
             ))}
           </dl>
         </Container>
       </section>
 
-      {/* Project categories: an endless band of names (a wrapped list for reduced motion). */}
-      <section className="overflow-hidden py-24 sm:py-32">
-        <Container className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Project categories" title="Activities we are interested in evaluating" />
+      {/* Project categories: one run of large names, with a small photo and the caveat beside it. */}
+      <section className="py-20 sm:py-28 lg:py-36">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
+          <div>
+            <h2 className="max-w-xl text-2xl sm:text-3xl">Activities we are interested in evaluating</h2>
+            <ul className="mt-8 flex flex-wrap gap-x-[0.22em] font-display text-[clamp(2rem,5.2vw,4.5rem)] font-bold leading-[1.12] tracking-[-0.02em] text-secondary [font-stretch:80%]">
+              {categories.map((c, i) => (
+                <li key={c}>{c}{i < categories.length - 1 && <span aria-hidden>,</span>}</li>
+              ))}
+            </ul>
           </div>
-          <p data-anim="rise" data-reveal className="text-lg leading-8 text-muted lg:col-span-4 lg:col-start-9">
-            Subject to the applicable methodology, programme rules and eligibility requirements. Not every activity can generate credits in every market.
-          </p>
-        </Container>
-        <ul className="sr-only">
-          {categories.map((c) => <li key={c}>{c}</li>)}
-        </ul>
-        <div aria-hidden className="mt-14 border-y border-primary/15 py-5 motion-reduce:hidden sm:py-7">
-          <div className="marquee flex w-max hover:[animation-play-state:paused]">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex shrink-0 items-center">
-                {categories.map((c, i) => (
-                  <span key={c} className="flex items-center">
-                    <span className={cn("display whitespace-nowrap px-6 text-[clamp(3rem,8vw,7.5rem)] sm:px-10", i % 2 ? "text-transparent [-webkit-text-stroke:1.5px_var(--color-primary)]" : "text-primary")}>
-                      {c}
-                    </span>
-                    <Leaf strokeWidth={1.5} className="size-8 shrink-0 text-secondary sm:size-10" />
-                  </span>
-                ))}
-              </div>
-            ))}
+          <div className="grid gap-6 sm:grid-cols-2 lg:block lg:self-end">
+            <div className="relative aspect-[4/3]">
+              <Photo photo={photos.mangroveCoast} sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, 100vw" />
+            </div>
+            <div>
+              <p className="leading-7 text-muted lg:mt-6">
+                Subject to the applicable methodology, programme rules and eligibility requirements. Not every activity can generate credits in every market.
+              </p>
+              <Link href="/services/carbon-project-development" className="group mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary">
+                <span className="link-draw">Submit a project enquiry</span>
+                <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
-        </div>
-        <Container aria-hidden className="mt-12 hidden flex-wrap gap-x-8 gap-y-3 motion-reduce:flex">
-          {categories.map((c) => <span key={c} className="display text-4xl text-primary">{c}</span>)}
-        </Container>
-        <Container className="mt-10">
-          <Link href="/services/carbon-project-development" className="group inline-flex min-h-11 items-center gap-2 font-semibold text-primary">
-            <span className="link-draw">Submit a project enquiry</span>
-            <ArrowRight aria-hidden className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
-          </Link>
         </Container>
       </section>
 
-      {/* Knowledge */}
-      <Section tone="white">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="Knowledge Centre" title="Learn how carbon markets work" />
-          <ButtonLink href="/knowledge" variant="secondary">All articles</ButtonLink>
-        </div>
-        <div className="mt-14">
-          <Suspense fallback={<ArticlesSkeleton />}>
-            <LatestArticles />
-          </Suspense>
-        </div>
-      </Section>
+      {/* Knowledge: a framed photo with the heading set over its lower corner, articles underneath. */}
+      <section className="bg-white py-20 sm:py-28">
+        <Container className="max-w-5xl">
+          <div className="relative aspect-[4/3] sm:aspect-[5/2]">
+            <Photo photo={photos.cropRows} sizes="(min-width: 64rem) 64rem, 100vw" />
+          </div>
+          <div className="relative -mt-12 mr-6 flex flex-col items-start gap-6 bg-white pr-6 pt-7 sm:-mt-20 sm:mr-24 sm:pr-10">
+            <h2 className={h2}>Learn how carbon markets work</h2>
+            <ButtonLink href="/knowledge" variant="secondary">All articles</ButtonLink>
+          </div>
+          <div className="mt-12">
+            <Suspense fallback={<ArticlesSkeleton />}>
+              <LatestArticles />
+            </Suspense>
+          </div>
+        </Container>
+      </section>
 
       <CtaBand
+        image={photos.windDusk}
         title="Ready to explore a carbon market opportunity?"
         actions={
           <>

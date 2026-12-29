@@ -28,7 +28,7 @@ export function SourceList({
       </dl>
       {sources.length > 0 && (
         <>
-          <h2 className="mt-5 font-sans text-sm font-semibold uppercase tracking-wider text-ink">Sources</h2>
+          <h2 className="mt-5 text-lg">Sources</h2>
           <ul className="mt-3 space-y-2">
             {sources.map((s) => (
               <li key={s.url}>

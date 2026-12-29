@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of Use" };
 // DRAFT. Have these terms reviewed by a qualified lawyer before launch.
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="[date]">
+    <LegalPage title="Terms of use" updated="[date]">
       <p>By using this website you agree to these terms. If you do not agree, please do not use the website.</p>
       <h2>About this website</h2>
       <p>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { photos } from "@/content/photos";
 import { Section } from "@/components/sections/section";
 import { SourceList } from "@/components/sections/sources";
 import { ButtonLink } from "@/components/ui/button";
@@ -15,10 +16,10 @@ export default function InternationalPage() {
   return (
     <>
       <PageHero
-        eyebrow="Carbon markets · International"
+        image={photos.windSunset}
         title="International voluntary carbon markets"
         intro="Outside compliance schemes, organisations around the world buy and retire carbon credits voluntarily. Independent standards define what a credible credit is."
-        breadcrumbs={[{ label: "Carbon Markets", href: "/carbon-markets" }, { label: "International" }]}
+        breadcrumbs={[{ label: "Carbon markets", href: "/carbon-markets" }, { label: "International" }]}
       />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
