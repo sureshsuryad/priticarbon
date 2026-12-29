@@ -6,13 +6,13 @@ import { SmoothScroll } from "@/components/motion/smooth-scroll";
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
   const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   return (
-    <>
+    <div className="site">
       <SmoothScroll />
       <Header />
       <main id="main">{children}</main>
       <Footer />
       {/* Privacy-friendly, cookie-free analytics. Optional: set NEXT_PUBLIC_PLAUSIBLE_DOMAIN. */}
       {plausible && <Script defer data-domain={plausible} src="https://plausible.io/js/script.tagged-events.js" strategy="afterInteractive" />}
-    </>
+    </div>
   );
 }

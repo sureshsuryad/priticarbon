@@ -50,8 +50,8 @@ export default function AboutPage() {
               We are a small founding team with backgrounds in sustainability and technology. Team profiles will be added here soon.
             </p>
           </div>
-          <div className="rounded-card border border-line bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-bold">Company information</h2>
+          <div className="border-t-2 border-primary pt-6">
+            <h2 className="font-sans text-xs font-semibold normal-case tracking-[0.2em] text-muted [font-stretch:100%]">COMPANY INFORMATION</h2>
             <dl className="mt-5 space-y-4 text-[0.9375rem]">
               <div>
                 <dt className="text-muted">Legal name</dt>

@@ -27,12 +27,12 @@ export default function ContactPage() {
           <div className="space-y-8">
             <div>
               <h2 className="text-xl font-bold">Specific enquiries</h2>
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-5 border-t border-primary/20">
                 {routes.map((r) => (
                   <li key={r.href}>
-                    <Link href={r.href} className="group flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3 font-semibold text-primary hover:border-secondary/60">
+                    <Link href={r.href} className="group flex min-h-14 items-center justify-between border-b border-primary/20 py-3 font-display text-xl font-bold text-primary [font-stretch:86%]">
                       {r.label}
-                      <ArrowRight aria-hidden className="size-4 text-muted group-hover:text-secondary" />
+                      <ArrowRight aria-hidden className="size-5 text-muted transition-transform duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-secondary" />
                     </Link>
                   </li>
                 ))}

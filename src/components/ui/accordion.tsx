@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 /** FAQ accordion built on <details>, so it works without JavaScript and with the keyboard. */
 export function Accordion({ items }: { items: { question: string; answer: ReactNode }[] }) {
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+    <div className="divide-y divide-primary/15 border-y border-primary/15">
       {items.map((item) => (
         <details key={item.question} className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-primary hover:bg-sage-soft [&::-webkit-details-marker]:hidden">

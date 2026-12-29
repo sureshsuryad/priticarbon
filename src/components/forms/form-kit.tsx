@@ -62,7 +62,7 @@ export function useEnquirySubmit<T extends FieldValues>(form: UseFormReturn<T, u
 
 export function FormCard({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <div id="enquiry-form" className="scroll-mt-24 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10">
+    <div id="enquiry-form" className="scroll-mt-24 rounded-card border border-primary/10 bg-white p-6 shadow-[0_30px_80px_-40px_rgb(13_36_24/0.35)] sm:p-10">
       <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
       {intro && <div className="mt-2 leading-7 text-muted">{intro}</div>}
       <div className="mt-8">{children}</div>
@@ -81,7 +81,7 @@ export function FormSection({ title, children }: { title: string; children: Reac
 
 export function SuccessPanel({ reference, children }: { reference: string; children?: ReactNode }) {
   return (
-    <div role="status" className="rounded-2xl border border-sage bg-sage-soft p-8 text-center">
+    <div role="status" className="rounded-card border border-secondary/30 bg-sage-soft p-8 text-center">
       <CheckCircle2 aria-hidden className="mx-auto size-12 text-secondary" />
       <h3 className="mt-4 text-2xl font-bold">Thank you, we have received your enquiry</h3>
       <p className="mt-3 text-muted">
@@ -122,7 +122,7 @@ export function FormFooter({
       </div>
       <input type="hidden" {...register("startedAt")} />
 
-      {disclaimer && <div className="rounded-xl bg-offwhite p-4 text-sm leading-6 text-muted">{disclaimer}</div>}
+      {disclaimer && <div className="border-l-2 border-secondary bg-offwhite px-4 py-3 text-sm leading-6 text-muted">{disclaimer}</div>}
 
       <div>
         <label className="flex items-start gap-3 text-sm leading-6">
@@ -182,7 +182,7 @@ export function FileUploader({ files, onChange }: { files: File[]; onChange: (fi
         Supporting documents <span className="font-normal text-muted">(optional)</span>
       </p>
       <div
-        className="mt-1.5 rounded-xl border-2 border-dashed border-line bg-offwhite p-6 text-center"
+        className="mt-1.5 rounded-card border-2 border-dashed border-line bg-offwhite p-6 text-center"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();

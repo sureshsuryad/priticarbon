@@ -50,11 +50,11 @@ export default function ProjectDevelopmentPage() {
 
       <Section tone="white">
         <SectionHeading eyebrow="Project types" title="Projects we are interested in evaluating" intro="Subject to the applicable methodology and eligibility requirements." />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-x-10 border-t border-primary/20 sm:grid-cols-2 lg:grid-cols-4">
           {types.map((t) => (
-            <li key={t.label} className="rounded-2xl border border-line bg-offwhite p-5">
+            <li key={t.label} data-anim="batch" data-reveal className="border-b border-primary/20 py-6">
               <t.icon aria-hidden className="size-5 text-secondary" />
-              <p className="mt-3 font-bold text-primary">{t.label}</p>
+              <p className="mt-4 font-display text-xl font-bold text-primary [font-stretch:86%]">{t.label}</p>
               <p className="mt-1 text-sm text-muted">{t.text}</p>
             </li>
           ))}

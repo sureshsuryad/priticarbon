@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
+export function Breadcrumbs({ items, tone = "default" }: { items: { label: string; href?: string }[]; tone?: "default" | "light" }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-muted">
+    <nav aria-label="Breadcrumb" className={tone === "light" ? "text-sm text-white/60 [&_a:hover]:text-white [&_[aria-current]]:text-white/90" : "text-sm text-muted"}>
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <Link href="/" className="hover:text-primary">Home</Link>

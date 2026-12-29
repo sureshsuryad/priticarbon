@@ -43,11 +43,11 @@ export default function CarbonMarketsPage() {
       </Section>
       <Section tone="white">
         <SectionHeading eyebrow="Lifecycle" title="From project to retired credit" intro="These are distinct steps. A project at one stage should never be described as if it had reached a later one." />
-        <dl className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-14 grid gap-x-10 border-t border-primary/20 md:grid-cols-2 lg:grid-cols-3">
           {lifecycle.map((s, i) => (
-            <div key={s.term} className="rounded-card border border-line bg-offwhite p-6">
-              <dt className="flex items-center gap-3 font-display text-lg font-bold text-primary">
-                <span className="flex size-7 items-center justify-center rounded-full bg-sage text-xs tabular">{i + 1}</span>
+            <div key={s.term} data-anim="batch" data-reveal className="border-b border-primary/20 py-8">
+              <dt className="flex items-baseline gap-4 font-display text-2xl font-bold text-primary [font-stretch:84%]">
+                <span className="display tabular text-4xl text-secondary/40">{String(i + 1).padStart(2, "0")}</span>
                 {s.term}
               </dt>
               <dd className="mt-3 text-[0.9375rem] leading-7 text-muted">{s.text}</dd>

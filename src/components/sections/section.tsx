@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SplitWords } from "@/components/motion/split-words";
 import { cn } from "@/lib/utils";
 import { Container } from "../layout/container";
 
@@ -17,15 +18,24 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-16 sm:py-24",
+        "py-20 sm:py-28 lg:py-32",
         tone === "white" && "bg-white",
         tone === "sage" && "bg-sage-soft",
-        tone === "dark" && "bg-primary text-white [&_h2]:text-white [&_h3]:text-white",
+        tone === "dark" && "on-dark grain relative isolate bg-primary text-white [&_h2]:text-white [&_h3]:text-white",
         className,
       )}
     >
       <Container>{children}</Container>
     </section>
+  );
+}
+
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={cn("flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-secondary [.on-dark_&]:text-accent-light", className)}>
+      <span aria-hidden className="h-px w-8 bg-current opacity-60" />
+      {children}
+    </p>
   );
 }
 
@@ -43,10 +53,14 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <p className="text-sm font-semibold uppercase tracking-wider text-secondary">{eyebrow}</p>}
-      <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h2>
-      {intro && <div className="mt-4 text-lg leading-8 text-muted">{intro}</div>}
+    <div className={cn("max-w-4xl", align === "center" && "mx-auto text-center", className)}>
+      {eyebrow && <Eyebrow className={align === "center" ? "justify-center" : undefined}>{eyebrow}</Eyebrow>}
+      <h2 data-anim="lines" data-reveal className="mt-5 text-[clamp(2.3rem,5.4vw,4.75rem)]"><SplitWords text={title} /></h2>
+      {intro && (
+        <div data-anim="rise" data-reveal className={cn("mt-6 max-w-2xl text-lg leading-8 text-muted [.on-dark_&]:text-white/75", align === "center" && "mx-auto")}>
+          {intro}
+        </div>
+      )}
     </div>
   );
 }

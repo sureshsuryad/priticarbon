@@ -60,7 +60,7 @@ function TerracePlaceholder() {
 export function HeroField({ photo }: { photo?: { src: string; srcSet?: string; credit: string } }) {
   return (
     <FieldMotion>
-      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-[#0d2418] text-white">
+      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-[var(--color-primary)] text-white">
         <div data-media data-reveal className="absolute inset-0 -z-10 overflow-hidden">
           <div data-media-inner className="absolute inset-0 scale-[1.12]">
             {photo ? (
@@ -85,15 +85,15 @@ export function HeroField({ photo }: { photo?: { src: string; srcSet?: string; c
             <span>Carbon market services · India</span>
             <span className="hidden sm:inline">{photo ? photo.credit : "Illustration"}</span>
           </div>
-          <h1 data-title className="font-archivo text-[clamp(2.7rem,8.4vw,9.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-white" style={{ fontStretch: "72%" }}>
+          <h1 data-title className="font-display text-[clamp(2.7rem,8.4vw,9.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-white" style={{ fontStretch: "72%" }}>
             <Word>Carbon</Word> <Word>markets.</Word>
             <br />
-            <Word className="text-[#b5ebc4]">Clearer</Word> <Word className="text-[#b5ebc4]">opportunities.</Word>
+            <Word className="text-[var(--color-accent-light)]">Clearer</Word> <Word className="text-[var(--color-accent-light)]">opportunities.</Word>
           </h1>
           <div className="mt-7 grid gap-6 sm:mt-8 lg:grid-cols-12 lg:items-end">
             <p data-fade data-reveal className="max-w-lg text-lg leading-8 text-white/85 lg:col-span-6">{HERO_INTRO}</p>
             <div data-fade data-reveal className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
-              <Link href="/services" className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-[#0d2418] transition-colors hover:bg-[#b5ebc4]">
+              <Link href="/services" className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-[var(--color-primary)] transition-colors hover:bg-[var(--color-accent-light)]">
                 Explore our services <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link href="/contact" className="inline-flex h-12 items-center rounded-full px-6 font-semibold text-white ring-1 ring-inset ring-white/50 transition-colors hover:bg-white/10">
@@ -108,12 +108,12 @@ export function HeroField({ photo }: { photo?: { src: string; srcSet?: string; c
             {HERO_STARTS.map((s, i) => (
               <li key={s.href} className="overflow-hidden border-white/15 max-lg:border-b sm:odd:border-r lg:border-r lg:last:border-r-0">
                 <Link href={s.href} data-cell data-reveal className="group relative isolate flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:py-7">
-                  <span aria-hidden className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-[#b5ebc4] transition-transform duration-500 ease-out-expo group-hover:scale-y-100" />
+                  <span aria-hidden className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-[var(--color-accent-light)] transition-transform duration-500 ease-out-expo group-hover:scale-y-100" />
                   <span>
-                    <span className="tabular block text-xs text-white/60 transition-colors group-hover:text-[#0d2418]/70">0{i + 1}</span>
-                    <span className="mt-1 block font-archivo text-xl font-bold uppercase transition-colors group-hover:text-[#0d2418]" style={{ fontStretch: "85%" }}>{s.label}</span>
+                    <span className="tabular block text-xs text-white/60 transition-colors group-hover:text-[var(--color-primary)]/70">0{i + 1}</span>
+                    <span className="mt-1 block font-display text-xl font-bold uppercase transition-colors group-hover:text-[var(--color-primary)]" style={{ fontStretch: "85%" }}>{s.label}</span>
                   </span>
-                  <ArrowUpRight aria-hidden className="size-5 shrink-0 transition-all duration-500 group-hover:rotate-45 group-hover:text-[#0d2418]" />
+                  <ArrowUpRight aria-hidden className="size-5 shrink-0 transition-all duration-500 group-hover:rotate-45 group-hover:text-[var(--color-primary)]" />
                 </Link>
               </li>
             ))}

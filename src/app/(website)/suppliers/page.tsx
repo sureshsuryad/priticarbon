@@ -37,11 +37,11 @@ export default function SuppliersPage() {
         </div>
       </Section>
       <Section tone="white">
-        <div className="flex gap-5 rounded-card border border-line bg-offwhite p-6 sm:p-8">
-          <Lock aria-hidden className="size-6 shrink-0 text-secondary" />
+        <div data-anim="rise" data-reveal className="flex gap-5 border-l-2 border-secondary py-2 pl-6 sm:gap-8 sm:pl-10">
+          <Lock aria-hidden strokeWidth={1.5} className="size-8 shrink-0 text-secondary" />
           <div>
-            <h2 className="text-xl font-bold">Your information stays private</h2>
-            <p className="mt-2 leading-7 text-muted">
+            <h2 className="text-[clamp(1.9rem,3.6vw,3rem)]">Your information stays private</h2>
+            <p className="mt-3 max-w-2xl text-lg leading-8 text-muted">
               Submissions and documents are stored securely and seen only by our team. We do not show supplier information publicly without review and your explicit permission.
             </p>
           </div>

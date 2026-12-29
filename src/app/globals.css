@@ -1,35 +1,34 @@
 @import "tailwindcss";
-@import "@fontsource-variable/newsreader/opsz.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/hanken-grotesk";
 @import "lenis/dist/lenis.css";
 
 /*
- * PritiCarbon design tokens — redesign.
- * Two neutrals (ink, paper) and one accent (the blueprint green #25845C,
- * deepened slightly where it is used for small text so it passes WCAG AA).
+ * PritiCarbon design tokens — "Field" redesign.
+ * Two neutrals (forest ink, field paper) and one accent: leaf green, used
+ * light (#b5ebc4) on dark backgrounds and deep (#1f7a53) for text on light.
  * Token names are kept from the first version so every page reskins at once.
  */
 @theme {
-  --color-primary: #14211c;        /* ink */
-  --color-primary-hover: #26352f;
-  --color-secondary: #1f7a53;      /* accent (text-safe) */
+  --color-primary: #0d2418;        /* forest ink */
+  --color-primary-hover: #183a28;
+  --color-secondary: #1f7a53;      /* accent, text-safe on paper */
   --color-secondary-hover: #175f40;
-  --color-accent: #25845c;         /* accent (blueprint value, graphics) */
-  --color-accent-light: #7fcca5;   /* accent on dark ink backgrounds */
-  --color-sage: #e6e0d3;           /* paper, one step darker */
-  --color-sage-soft: #eeeae0;
-  --color-offwhite: #f5f2ea;       /* paper */
-  --color-ink: #1b2722;
-  --color-muted: #59625d;
-  --color-line: #d9d2c4;
+  --color-accent: #2a8a5e;
+  --color-accent-light: #b5ebc4;   /* accent on forest */
+  --color-sage: #e2dfd3;
+  --color-sage-soft: #ebe8de;
+  --color-offwhite: #f3f1ea;       /* field paper */
+  --color-ink: #16261d;
+  --color-muted: #56605a;
+  --color-line: #d6d2c5;
   --color-danger: #b3261e;
   --color-warning: #9a6700;
 
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
+  --font-display: "Archivo Variable", "Arial Narrow", ui-sans-serif, sans-serif;
 
-  --radius-card: 0.75rem;
+  --radius-card: 0.5rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -48,10 +47,21 @@
   }
   h1, h2, h3, h4 {
     @apply font-display text-primary;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    font-optical-sizing: auto;
+    font-weight: 700;
+    font-stretch: 90%;
+    letter-spacing: -0.01em;
     text-wrap: balance;
+  }
+  /* Public website: big condensed capitals for page and section titles. */
+  .site :is(h1, h2) {
+    font-weight: 800;
+    font-stretch: 74%;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+  }
+  .site :is(h1, h2).normal-case {
+    text-transform: none;
   }
   p {
     text-wrap: pretty;
@@ -92,7 +102,7 @@
 /* Long-form article and policy text. */
 @utility prose-pc {
   @apply text-[1.0625rem] leading-8 text-ink;
-  & h2 { @apply mt-10 mb-3 text-2xl font-bold; }
+  & h2 { @apply mt-12 mb-3 text-3xl font-bold normal-case; font-stretch: 85%; line-height: 1.1; }
   & h3 { @apply mt-8 mb-2 text-xl font-semibold; }
   & p { @apply my-4; }
   & ul { @apply my-4 list-disc pl-6; }
@@ -118,4 +128,57 @@
     background-size: 0% 1px;
     &:hover, &:focus-visible { background-size: 100% 1px; }
   }
+  /* Touch screens have no hover: show a normal underline instead. */
+  @media (hover: none) {
+    background-image: none;
+    text-decoration: underline 1px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+/* Display type: condensed capitals. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 74%;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+/* Fine film grain over photos and dark bands. */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Endless horizontal band (categories). Stops for reduced motion. */
+@keyframes pc-marquee {
+  to { transform: translateX(-50%); }
+}
+@utility marquee {
+  animation: pc-marquee 38s linear infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+/* Buttons and text on forest-coloured backgrounds. Unlayered, so it wins over utilities. */
+.on-dark .btn-primary { background: var(--color-accent-light); color: var(--color-primary); }
+.on-dark .btn-primary:hover { background: #fff; }
+.on-dark .btn-secondary { color: #fff; --tw-ring-color: rgb(255 255 255 / 0.45); }
+.on-dark .btn-secondary:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.on-dark .btn-text { color: var(--color-accent-light); }
+
+/* Editorial items sit further apart than cards did. */
+.site .grid:has(> [data-card]) { column-gap: 2.75rem; row-gap: 3.5rem; }
+
+/* Draw the underline when the whole row or card is hovered, too. */
+@media (hover: hover) {
+  .group:hover .link-draw { background-size: 100% 1px; }
 }

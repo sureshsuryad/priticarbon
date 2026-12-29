@@ -11,7 +11,7 @@ export function SourceList({
   published?: Date | null;
 }) {
   return (
-    <aside className="rounded-card border border-line bg-white p-6">
+    <aside className="border-t-2 border-primary pt-5">
       <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         {published !== undefined && (
           <div>

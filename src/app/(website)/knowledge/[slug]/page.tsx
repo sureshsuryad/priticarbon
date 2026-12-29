@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/knowledge/[slug]"
 
 export default function ArticlePage({ params }: PageProps<"/knowledge/[slug]">) {
   return (
-    <Suspense fallback={<Container className="py-20"><div className="h-96 animate-pulse rounded-card bg-white" /></Container>}>
+    <Suspense fallback={<Container className="py-20"><div className="h-96 animate-pulse bg-sage-soft" /></Container>}>
       <Article params={params} />
     </Suspense>
   );
@@ -32,12 +32,15 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <article>
-      <header className="border-b border-line bg-white">
-        <Container className="py-14 sm:py-20">
-          <Breadcrumbs items={[{ label: "Knowledge Centre", href: "/knowledge" }, { label: article.title }]} />
-          <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-secondary">{article.category}</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-extrabold leading-tight sm:text-5xl">{article.title}</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">{article.summary}</p>
+      <header className="on-dark grain relative isolate bg-primary text-white">
+        <Container className="pb-14 pt-9 sm:pb-20 sm:pt-11">
+          <Breadcrumbs tone="light" items={[{ label: "Knowledge Centre", href: "/knowledge" }, { label: article.title }]} />
+          <p className="mt-14 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent-light lg:mt-20">
+            <span aria-hidden className="h-px w-8 bg-current opacity-60" />
+            {article.category}
+          </p>
+          <h1 className="mt-5 max-w-5xl text-[clamp(2.3rem,5.5vw,5rem)] text-white">{article.title}</h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/75">{article.summary}</p>
         </Container>
       </header>
       <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_20rem]">
