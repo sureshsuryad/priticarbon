@@ -3,9 +3,9 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-primary text-white hover:bg-primary-hover shadow-sm",
-  secondary: "bg-white text-primary ring-1 ring-inset ring-primary/25 hover:bg-sage-soft",
-  accent: "bg-secondary text-white hover:bg-secondary-hover shadow-sm",
+  primary: "bg-primary text-white hover:bg-secondary",
+  secondary: "bg-transparent text-primary ring-1 ring-inset ring-primary/30 hover:bg-primary hover:text-white",
+  accent: "bg-secondary text-white hover:bg-secondary-hover",
   ghost: "text-primary hover:bg-sage-soft",
   text: "text-secondary hover:text-secondary-hover underline-offset-4 hover:underline px-0",
   danger: "bg-danger text-white hover:bg-danger/90",
@@ -22,7 +22,7 @@ type Size = keyof typeof sizes;
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors disabled:pointer-events-none disabled:opacity-60 whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-300 disabled:pointer-events-none disabled:opacity-60 whitespace-nowrap",
     variants[variant],
     variant !== "text" && sizes[size],
     variant === "text" && "h-auto",

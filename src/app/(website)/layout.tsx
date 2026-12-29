@@ -1,11 +1,13 @@
 import Script from "next/script";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
   const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   return (
     <>
+      <SmoothScroll />
       <Header />
       <main id="main">{children}</main>
       <Footer />

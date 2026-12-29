@@ -1,38 +1,56 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "lenis/dist/lenis.css";
 
-/* PritiCarbon design tokens (blueprint section 5). */
+/*
+ * PritiCarbon design tokens — redesign.
+ * Two neutrals (ink, paper) and one accent (the blueprint green #25845C,
+ * deepened slightly where it is used for small text so it passes WCAG AA).
+ * Token names are kept from the first version so every page reskins at once.
+ */
 @theme {
-  --color-primary: #153d32;
-  --color-primary-hover: #0f2e25;
-  --color-secondary: #25845c;
-  --color-secondary-hover: #1d6b4a;
-  --color-sage: #dce9df;
-  --color-sage-soft: #eef4ef;
-  --color-offwhite: #f6f7f3;
-  --color-ink: #202923;
-  --color-muted: #68746d;
-  --color-line: #dde3dc;
+  --color-primary: #14211c;        /* ink */
+  --color-primary-hover: #26352f;
+  --color-secondary: #1f7a53;      /* accent (text-safe) */
+  --color-secondary-hover: #175f40;
+  --color-accent: #25845c;         /* accent (blueprint value, graphics) */
+  --color-accent-light: #7fcca5;   /* accent on dark ink backgrounds */
+  --color-sage: #e6e0d3;           /* paper, one step darker */
+  --color-sage-soft: #eeeae0;
+  --color-offwhite: #f5f2ea;       /* paper */
+  --color-ink: #1b2722;
+  --color-muted: #59625d;
+  --color-line: #d9d2c4;
   --color-danger: #b3261e;
   --color-warning: #9a6700;
 
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
 
-  --radius-card: 1rem;
+  --radius-card: 0.75rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lenis) {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-offwhite text-ink font-sans antialiased;
+    font-feature-settings: "ss01";
   }
   h1, h2, h3, h4 {
-    @apply font-display text-primary tracking-tight;
+    @apply font-display text-primary;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
     text-wrap: balance;
   }
   p {
@@ -42,7 +60,28 @@
     @apply outline-2 outline-offset-2 outline-secondary;
   }
   ::selection {
-    @apply bg-sage;
+    @apply bg-accent text-white;
+  }
+}
+
+/*
+ * Motion guard: elements marked data-reveal start hidden only when JavaScript
+ * runs (html.js, set before paint) and the visitor has not asked for reduced
+ * motion. GSAP then animates them in. A late CSS animation shows them anyway
+ * if the script never runs.
+ */
+@keyframes pc-failsafe {
+  to { visibility: visible; opacity: 1; transform: none; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    visibility: hidden;
+    animation: pc-failsafe 0s 4.5s forwards;
+  }
+  html.js [data-draw] {
+    stroke-dasharray: 1000; /* paths use pathLength="1000" */
+    stroke-dashoffset: 1000;
+    animation: pc-failsafe 0s 4.5s forwards;
   }
 }
 
@@ -65,4 +104,18 @@
   & table { @apply my-6 w-full text-left text-sm; }
   & th { @apply border-b border-line py-2 pr-4 font-semibold; }
   & td { @apply border-b border-line py-2 pr-4 align-top; }
+}
+
+/* Underline that draws in from the left on hover. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.6s var(--ease-out-expo);
+  @media (hover: hover) {
+    background-size: 0% 1px;
+    &:hover, &:focus-visible { background-size: 100% 1px; }
+  }
 }

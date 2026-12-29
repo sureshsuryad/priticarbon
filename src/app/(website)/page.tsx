@@ -22,7 +22,7 @@ import { Container } from "@/components/layout/container";
 import { ArticlesSkeleton, LatestArticles } from "@/components/sections/latest-articles";
 import { IconCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
-import { GridPattern } from "@/components/sections/page-hero";
+import { HomeHero } from "@/components/hero/home-hero";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
@@ -79,58 +79,7 @@ const categories = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-white">
-        <GridPattern />
-        <Container className="relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_1fr]">
-          <div>
-            <ul className="flex flex-wrap gap-2 text-xs font-semibold">
-              {["India first", "International expansion later", "Startup-stage platform"].map((t) => (
-                <li key={t} className="rounded-full border border-sage bg-sage-soft px-3 py-1 text-primary">{t}</li>
-              ))}
-            </ul>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] sm:text-6xl">
-              Carbon markets.
-              <br />
-              <span className="text-secondary">Clearer opportunities.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-              PritiCarbon helps businesses, project developers and carbon-credit buyers explore carbon market opportunities — with clear explanations, honest assessments and no inflated promises.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/services" size="lg">Explore our services</ButtonLink>
-              <ButtonLink href="/contact" size="lg" variant="secondary">Contact PritiCarbon</ButtonLink>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="rounded-3xl border border-line bg-offwhite p-6 shadow-xl shadow-primary/5 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Where are you starting from?</p>
-              <ul className="mt-4 space-y-3">
-                {[
-                  { href: "/services/carbon-project-development", label: "I have a project idea", sub: "Submit a project enquiry", icon: Sprout },
-                  { href: "/buyers", label: "I need carbon credits", sub: "Share your credit requirements", icon: ShoppingCart },
-                  { href: "/suppliers", label: "I have credits to offer", sub: "Submit supply details", icon: Handshake },
-                  { href: "/services/corporate-carbon-consulting", label: "I need a carbon strategy", sub: "Talk to us about corporate services", icon: Compass },
-                ].map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:border-secondary/60 hover:shadow-md">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sage text-primary">
-                        <item.icon aria-hidden className="size-5" />
-                      </span>
-                      <span className="flex-1">
-                        <span className="block font-semibold text-primary">{item.label}</span>
-                        <span className="block text-sm text-muted">{item.sub}</span>
-                      </span>
-                      <ArrowRight aria-hidden className="size-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-secondary" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <HomeHero />
 
       {/* Audience selector */}
       <Section>
