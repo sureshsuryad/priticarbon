@@ -37,17 +37,18 @@ export default function BuyersPage() {
           />
         </div>
       </Section>
-      <Section tone="white">
-        <SectionHeading title="From requirement to shortlist" />
-        <ProcessTimeline
-          className="mt-10"
-          steps={[
-            { title: "Share requirements", description: "Use the form below. Approximate answers are fine." },
-            { title: "Clarify", description: "We confirm details such as intended use, standards and timing." },
-            { title: "Search", description: "We look for potential supply in our network that fits your criteria." },
-            { title: "Review options", description: "Where we find a fit, we share information for your own due diligence." },
-          ]}
-        />
+      <Section className="border-t border-primary/15">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <SectionHeading title="From requirement to shortlist" />
+          <ProcessTimeline
+            steps={[
+              { title: "Share requirements", description: "Use the form below. Approximate answers are fine." },
+              { title: "Clarify", description: "We confirm details such as intended use, standards and timing." },
+              { title: "Search", description: "We look for potential supply in our network that fits your criteria." },
+              { title: "Review options", description: "Where we find a fit, we share information for your own due diligence." },
+            ]}
+          />
+        </div>
       </Section>
       <Section tone="sage">
         <div className="mx-auto max-w-3xl space-y-6">

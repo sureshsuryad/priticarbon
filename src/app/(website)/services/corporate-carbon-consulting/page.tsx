@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { BarChart3, FileText, Factory, Lightbulb, Target, Truck } from "lucide-react";
 import { CorporateEnquiryForm } from "@/components/forms/corporate-form";
-import { CheckList, IconCard } from "@/components/sections/cards";
+import { CheckList, RuledList } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
 import { Section, SectionHeading } from "@/components/sections/section";
@@ -42,29 +41,27 @@ export default function CorporatePage() {
         </div>
       </Section>
 
-      <Section tone="white">
+      <Section tone="sage">
         <SectionHeading title="Where emissions come from" />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          <IconCard icon={Factory} title="Scope 1 — direct">
-            Emissions from sources you own or control, such as fuel burned on site, company vehicles and industrial processes.
-          </IconCard>
-          <IconCard icon={Lightbulb} title="Scope 2 — purchased energy">
-            Indirect emissions from the electricity, steam, heating or cooling you buy.
-          </IconCard>
-          <IconCard icon={Truck} title="Scope 3 — value chain">
-            Other indirect emissions up and down your value chain, from purchased goods to the use of your products.
-          </IconCard>
-        </div>
+        <RuledList className="mt-12"
+          items={[
+            { title: "Scope 1 — direct", text: "Emissions from sources you own or control, such as fuel burned on site, company vehicles and industrial processes." },
+            { title: "Scope 2 — purchased energy", text: "Indirect emissions from the electricity, steam, heating or cooling you buy." },
+            { title: "Scope 3 — value chain", text: "Other indirect emissions up and down your value chain, from purchased goods to the use of your products." },
+          ]}
+        />
       </Section>
 
       <Section>
         <SectionHeading title="Areas of support" />
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <IconCard icon={BarChart3} title="Emissions assessment">Organisational inventory and data collection approach.</IconCard>
-          <IconCard icon={Target} title="Reduction opportunities">Prioritised options based on cost, feasibility and impact.</IconCard>
-          <IconCard icon={Lightbulb} title="Carbon market strategy">How compliance obligations or voluntary credits may fit your plans.</IconCard>
-          <IconCard icon={FileText} title="Reporting support">Documentation to support disclosures and stakeholder requests.</IconCard>
-        </div>
+        <RuledList className="mt-12"
+          items={[
+            { title: "Emissions assessment", text: "Organisational inventory and data collection approach." },
+            { title: "Reduction opportunities", text: "Prioritised options based on cost, feasibility and impact." },
+            { title: "Carbon market strategy", text: "How compliance obligations or voluntary credits may fit your plans." },
+            { title: "Reporting support", text: "Documentation to support disclosures and stakeholder requests." },
+          ]}
+        />
       </Section>
 
       <Section tone="sage">

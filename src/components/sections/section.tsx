@@ -9,7 +9,7 @@ export function Section({
   id,
 }: {
   children: ReactNode;
-  tone?: "default" | "white" | "sage" | "dark";
+  tone?: "default" | "sage" | "dark";
   className?: string;
   id?: string;
 }) {
@@ -17,8 +17,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-20 sm:py-28 lg:py-32",
-        tone === "white" && "bg-white",
+        "py-20 sm:py-28",
         tone === "sage" && "bg-sage-soft",
         tone === "dark" && "on-dark grain relative isolate bg-primary text-white [&_h2]:text-white [&_h3]:text-white",
         className,

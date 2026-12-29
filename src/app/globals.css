@@ -4,24 +4,24 @@
 @import "lenis/dist/lenis.css";
 
 /*
- * PritiCarbon design tokens — "Field" redesign.
- * Two neutrals (forest ink, field paper) and one accent: leaf green, used
+ * PritiCarbon design tokens.
+ * White pages, pale green bands, forest ink and one accent: leaf green, used
  * light (#b5ebc4) on dark backgrounds and deep (#1f7a53) for text on light.
  * Token names are kept from the first version so every page reskins at once.
  */
 @theme {
   --color-primary: #0d2418;        /* forest ink */
   --color-primary-hover: #183a28;
-  --color-secondary: #1f7a53;      /* accent, text-safe on paper */
+  --color-secondary: #1f7a53;      /* accent, text-safe on white and pale green */
   --color-secondary-hover: #175f40;
   --color-accent: #2a8a5e;
   --color-accent-light: #b5ebc4;   /* accent on forest */
-  --color-sage: #e2dfd3;
-  --color-sage-soft: #ebe8de;
-  --color-offwhite: #f3f1ea;       /* field paper */
+  --color-sage: #d3e3d9;
+  --color-sage-soft: #e4eee7;      /* pale green band */
+  --color-offwhite: #f4f8f5;       /* admin background */
   --color-ink: #16261d;
-  --color-muted: #56605a;
-  --color-line: #d6d2c5;
+  --color-muted: #465a4e;
+  --color-line: #cbd8cf;
   --color-danger: #b3261e;
   --color-warning: #9a6700;
 
@@ -147,9 +147,6 @@
 .on-dark .btn-secondary { color: #fff; --tw-ring-color: rgb(255 255 255 / 0.45); }
 .on-dark .btn-secondary:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
 .on-dark .btn-text { color: var(--color-accent-light); }
-
-/* Editorial items sit further apart than cards did. */
-.site .grid:has(> [data-card]) { column-gap: 2.75rem; row-gap: 3.5rem; }
 
 /* Underline when the whole row or card is hovered, too. */
 @media (hover: hover) {

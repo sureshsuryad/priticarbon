@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Building, Factory, Flame, Hammer, Shirt, Sprout, Truck, Zap } from "lucide-react";
-import { IconCard } from "@/components/sections/cards";
+import { RuledList } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
@@ -13,14 +12,14 @@ export const metadata: Metadata = {
 };
 
 const industries = [
-  { icon: Factory, title: "Heavy industry", text: "Cement, steel, aluminium, chemicals and refining: emissions baselines, intensity targets and reduction pathways." },
-  { icon: Zap, title: "Energy & power", text: "Generation and energy services: understanding where carbon market mechanisms may apply." },
-  { icon: Shirt, title: "Textiles & manufacturing", text: "Supply-chain emissions requests from customers and practical efficiency opportunities." },
-  { icon: Sprout, title: "Agriculture & food", text: "Farm-level practices, agroforestry and processing — as emissions sources and as potential projects." },
-  { icon: Flame, title: "Waste & municipal services", text: "Methane capture, composting and resource recovery projects." },
-  { icon: Truck, title: "Transport & logistics", text: "Fleet emissions and Scope 3 data for customers." },
-  { icon: Building, title: "Real estate & services", text: "Scope 2 electricity emissions, building efficiency and reporting support." },
-  { icon: Hammer, title: "Project developers", text: "Organisations developing reduction or removal activities across sectors." },
+  { title: "Heavy industry", text: "Cement, steel, aluminium, chemicals and refining: emissions baselines, intensity targets and reduction pathways." },
+  { title: "Energy & power", text: "Generation and energy services: understanding where carbon market mechanisms may apply." },
+  { title: "Textiles & manufacturing", text: "Supply-chain emissions requests from customers and practical efficiency opportunities." },
+  { title: "Agriculture & food", text: "Farm-level practices, agroforestry and processing — as emissions sources and as potential projects." },
+  { title: "Waste & municipal services", text: "Methane capture, composting and resource recovery projects." },
+  { title: "Transport & logistics", text: "Fleet emissions and Scope 3 data for customers." },
+  { title: "Real estate & services", text: "Scope 2 electricity emissions, building efficiency and reporting support." },
+  { title: "Project developers", text: "Organisations developing reduction or removal activities across sectors." },
 ];
 
 export default function IndustriesPage() {
@@ -33,13 +32,9 @@ export default function IndustriesPage() {
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Industries" }]}
       />
       <Section>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((i) => (
-            <IconCard key={i.title} icon={i.icon} title={i.title}>{i.text}</IconCard>
-          ))}
-        </div>
+        <RuledList items={industries} />
       </Section>
-      <CtaBand title="Don't see your sector?" actions={<ButtonLink href="/contact" variant="secondary">Contact PritiCarbon</ButtonLink>}>
+      <CtaBand title="Don't see your sector?" actions={<ButtonLink href="/contact">Contact PritiCarbon</ButtonLink>}>
         We are happy to talk about any activity with a meaningful emissions footprint or reduction potential.
       </CtaBand>
     </>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Factory, Leaf, Recycle, Sprout, Sun, Trees, Waves, Zap } from "lucide-react";
 import { ProjectEnquiryForm } from "@/components/forms/project-form";
 import { CheckList, Notice } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
@@ -15,14 +14,14 @@ export const metadata: Metadata = {
 };
 
 const types = [
-  { icon: Sprout, label: "Agriculture", text: "Soil carbon, improved practices, agroforestry" },
-  { icon: Sun, label: "Renewable energy", text: "Where additionality and programme rules allow" },
-  { icon: Trees, label: "Forestry & land use", text: "Afforestation, reforestation, restoration" },
-  { icon: Recycle, label: "Waste", text: "Methane capture, composting, recycling" },
-  { icon: Factory, label: "Industry", text: "Process and fuel-switch improvements" },
-  { icon: Zap, label: "Energy efficiency", text: "Equipment and building efficiency" },
-  { icon: Waves, label: "Blue carbon", text: "Mangroves and coastal ecosystems" },
-  { icon: Leaf, label: "Other", text: "Tell us about your activity" },
+  { label: "Agriculture", text: "Soil carbon, improved practices, agroforestry" },
+  { label: "Renewable energy", text: "Where additionality and programme rules allow" },
+  { label: "Forestry & land use", text: "Afforestation, reforestation, restoration" },
+  { label: "Waste", text: "Methane capture, composting, recycling" },
+  { label: "Industry", text: "Process and fuel-switch improvements" },
+  { label: "Energy efficiency", text: "Equipment and building efficiency" },
+  { label: "Blue carbon", text: "Mangroves and coastal ecosystems" },
+  { label: "Other", text: "Tell us about your activity" },
 ];
 
 export default function ProjectDevelopmentPage() {
@@ -49,33 +48,33 @@ export default function ProjectDevelopmentPage() {
         </div>
       </Section>
 
-      <Section tone="white">
+      <Section tone="sage">
         <SectionHeading title="Projects we are interested in evaluating" intro="Subject to the applicable methodology and eligibility requirements." />
         <ul className="mt-14 grid gap-x-10 border-t border-primary/20 sm:grid-cols-2 lg:grid-cols-4">
           {types.map((t) => (
             <li key={t.label} className="border-b border-primary/20 py-6">
-              <t.icon aria-hidden className="size-5 text-secondary" />
-              <p className="mt-4 font-display text-xl font-bold text-primary [font-stretch:86%]">{t.label}</p>
-              <p className="mt-1 text-sm text-muted">{t.text}</p>
+              <p className="font-display text-2xl font-bold text-primary [font-stretch:86%]">{t.label}</p>
+              <p className="mt-2 text-muted">{t.text}</p>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section>
-        <SectionHeading title="From idea to issued credits" />
-        <ProcessTimeline
-          className="mt-10"
-          steps={[
-            { title: "Feasibility", description: "Screen the activity against programmes and methodologies, and estimate potential reductions." },
-            { title: "Design & documentation", description: "Prepare the project design document, monitoring plan and supporting evidence." },
-            { title: "Validation & registration", description: "An independent body validates the design; the programme decides on registration." },
-            { title: "Monitoring & verification", description: "Results are monitored and independently verified before any credits are issued." },
-          ]}
-        />
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <SectionHeading title="From idea to issued credits" />
+          <ProcessTimeline
+            steps={[
+              { title: "Feasibility", description: "Screen the activity against programmes and methodologies, and estimate potential reductions." },
+              { title: "Design & documentation", description: "Prepare the project design document, monitoring plan and supporting evidence." },
+              { title: "Validation & registration", description: "An independent body validates the design; the programme decides on registration." },
+              { title: "Monitoring & verification", description: "Results are monitored and independently verified before any credits are issued." },
+            ]}
+          />
+        </div>
+        <div className="mt-20 grid gap-10 border-t border-primary/15 pt-16 lg:mt-28 lg:grid-cols-[1fr_1.2fr] lg:pt-24">
           <div>
-            <h3 className="text-xl font-bold">Status means something specific</h3>
+            <h3 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">Status means something specific</h3>
             <p className="mt-3 leading-7 text-muted">
               We use these stages consistently. An estimated quantity is never presented as issued credits.
             </p>
@@ -84,7 +83,7 @@ export default function ProjectDevelopmentPage() {
         </div>
       </Section>
 
-      <Section tone="white">
+      <Section className="border-t border-primary/15">
         <div className="grid gap-12 lg:grid-cols-2">
           <SectionHeading title="What information helps" intro="You don't need all of this to enquire. It helps us give you a more useful first assessment." />
           <CheckList

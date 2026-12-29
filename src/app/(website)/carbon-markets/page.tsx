@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Globe2, Landmark } from "lucide-react";
-import { IconCard, Notice } from "@/components/sections/cards";
+import { RuledList, Notice } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
 import { Section, SectionHeading } from "@/components/sections/section";
@@ -33,22 +32,20 @@ export default function CarbonMarketsPage() {
       />
       <Section>
         <SectionHeading title="Two kinds of market" />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <IconCard icon={Landmark} title="Compliance markets" href="/carbon-markets/india" cta="India's Carbon Credit Trading Scheme">
-            Created by regulation. Covered entities must meet emissions targets or obligations, and the rules for which credits count are set by the regulator.
-          </IconCard>
-          <IconCard icon={Globe2} title="Voluntary markets" href="/carbon-markets/international" cta="International voluntary markets">
-            Organisations buy and retire credits by choice, for example towards climate commitments. Independent standards set the rules for projects and credits.
-          </IconCard>
-        </div>
+        <RuledList className="mt-12"
+          items={[
+            { title: "Compliance markets", text: "Created by regulation. Covered entities must meet emissions targets or obligations, and the rules for which credits count are set by the regulator.", href: "/carbon-markets/india", cta: "India's Carbon Credit Trading Scheme" },
+            { title: "Voluntary markets", text: "Organisations buy and retire credits by choice, for example towards climate commitments. Independent standards set the rules for projects and credits.", href: "/carbon-markets/international", cta: "International voluntary markets" },
+          ]}
+        />
       </Section>
-      <Section tone="white">
+      <Section tone="sage">
         <SectionHeading title="From project to retired credit" intro="These are distinct steps. A project at one stage should never be described as if it had reached a later one." />
         <dl className="mt-14 grid gap-x-10 border-t border-primary/20 md:grid-cols-2 lg:grid-cols-3">
           {lifecycle.map((s, i) => (
             <div key={s.term} className="border-b border-primary/20 py-8">
               <dt className="flex items-baseline gap-4 font-display text-2xl font-bold text-primary [font-stretch:84%]">
-                <span className="display tabular text-4xl text-secondary/40">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display tabular text-4xl text-secondary">{String(i + 1).padStart(2, "0")}</span>
                 {s.term}
               </dt>
               <dd className="mt-3 text-[0.9375rem] leading-7 text-muted">{s.text}</dd>
@@ -65,7 +62,7 @@ export default function CarbonMarketsPage() {
           <StatusLadder />
         </div>
       </Section>
-      <Section tone="white">
+      <Section tone="sage">
         <div className="max-w-3xl">
           <SourceList sources={Object.values(SOURCES)} lastReviewed={MARKET_CONTENT_REVIEWED} />
         </div>

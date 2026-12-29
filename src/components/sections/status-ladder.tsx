@@ -8,7 +8,7 @@ export function StatusLadder() {
       <ol className="relative">
         {PROJECT_STATUSES.map((status, i) => (
           <li key={status} className="grid grid-cols-[2.75rem_1fr] items-start gap-x-5 gap-y-1 border-b border-primary/10 py-5 last:border-0 sm:grid-cols-[2.75rem_15rem_1fr]">
-            <span className="display tabular relative flex size-11 items-center justify-center rounded-full border border-primary/20 bg-offwhite text-lg text-primary">{i + 1}</span>
+            <span className="display tabular relative flex size-11 items-center justify-center rounded-full border border-primary/20 bg-white text-lg text-primary">{i + 1}</span>
             <span className="self-center font-display text-xl font-bold leading-tight text-primary [font-stretch:86%]">{PROJECT_STATUS_LABELS[status]}</span>
             <span className="col-start-2 self-center leading-7 text-muted sm:col-start-3">{PROJECT_STATUS_MEANINGS[status]}</span>
           </li>

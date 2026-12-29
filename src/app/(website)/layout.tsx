@@ -6,7 +6,7 @@ import { SmoothScroll } from "@/components/motion/smooth-scroll";
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
   const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   return (
-    <div className="site">
+    <div className="site bg-white">
       <SmoothScroll />
       <Header />
       <main id="main">{children}</main>

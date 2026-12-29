@@ -32,12 +32,12 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <article>
-      <header className="on-dark grain relative isolate bg-primary text-white">
+      <header className="bg-sage-soft">
         <Container className="pb-14 pt-9 sm:pb-20 sm:pt-11">
-          <Breadcrumbs tone="light" items={[{ label: "Knowledge Centre", href: "/knowledge" }, { label: article.title }]} />
-          <p className="mt-14 font-semibold text-accent-light lg:mt-20">{article.category}</p>
-          <h1 className="mt-5 max-w-5xl text-[clamp(2.3rem,5.5vw,5rem)] text-white">{article.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/75">{article.summary}</p>
+          <Breadcrumbs items={[{ label: "Knowledge Centre", href: "/knowledge" }, { label: article.title }]} />
+          <p className="mt-10 font-semibold text-secondary">{article.category}</p>
+          <h1 className="mt-3 max-w-5xl text-[clamp(2.3rem,5vw,4.5rem)]">{article.title}</h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">{article.summary}</p>
         </Container>
       </header>
       <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_20rem]">

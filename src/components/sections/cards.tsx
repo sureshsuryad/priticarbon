@@ -1,43 +1,33 @@
 import Link from "next/link";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Editorial item with a ruled top edge (services, audiences, industries). Not a boxed card. */
-export function IconCard({
-  icon: Icon,
-  title,
-  children,
-  href,
-  cta,
-  className,
-}: {
-  icon: LucideIcon;
-  title: string;
-  children: ReactNode;
-  href?: string;
-  cta?: string;
-  className?: string;
-}) {
-  const body = (
-    <>
-      <span aria-hidden className="absolute -top-px left-0 h-0.5 w-full origin-left scale-x-0 bg-secondary transition-transform duration-700 ease-out-expo group-hover:scale-x-100 [.on-dark_&]:bg-accent-light" />
-      <Icon aria-hidden strokeWidth={1.5} className="size-7 text-secondary [.on-dark_&]:text-accent-light" />
-      <h3 className="mt-6 text-2xl leading-tight [font-stretch:84%]">{title}</h3>
-      <div className="mt-3 flex-1 leading-7 text-muted [.on-dark_&]:text-white/70">{children}</div>
-      {href && (
-        <span className="mt-6 inline-flex items-center gap-2 font-semibold text-primary [.on-dark_&]:text-white">
-          <span className="link-draw">{cta ?? "Learn more"}</span>
-          <ArrowRight aria-hidden className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
-        </span>
-      )}
-    </>
-  );
-  const classes = cn("group relative flex h-full flex-col border-t border-primary/20 pt-7 [.on-dark_&]:border-white/20", className);
-  return href ? (
-    <Link href={href} data-card className={classes}>{body}</Link>
-  ) : (
-    <div data-card className={classes}>{body}</div>
+export type RuledItem = { title: string; text: ReactNode; href?: string; cta?: string };
+
+/** Names and explanations between thin lines. A row with an href is one large link. */
+export function RuledList({ items, className }: { items: RuledItem[]; className?: string }) {
+  return (
+    <ul className={cn("border-t border-primary/20", className)}>
+      {items.map((item) => {
+        const body = (
+          <>
+            <h3 className="text-[1.6rem] leading-tight transition-colors group-hover:text-secondary [font-stretch:84%] sm:text-[2rem] lg:col-span-5">{item.title}</h3>
+            <div className="max-w-2xl leading-7 text-muted lg:col-span-6">
+              {item.text}
+              {item.cta && <span className="link-draw mt-2 block font-semibold text-primary">{item.cta}</span>}
+            </div>
+            {item.href && <ArrowRight aria-hidden className="absolute right-0 top-8 size-5 text-primary transition-transform duration-300 ease-out-expo group-hover:translate-x-1 lg:static lg:justify-self-end" />}
+          </>
+        );
+        const row = "relative grid gap-x-8 gap-y-3 py-7 lg:grid-cols-12 lg:items-baseline";
+        return (
+          <li key={item.title} className="border-b border-primary/20">
+            {item.href ? <Link href={item.href} className={cn("group pr-10 lg:pr-0", row)}>{body}</Link> : <div className={row}>{body}</div>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

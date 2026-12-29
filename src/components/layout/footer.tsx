@@ -36,16 +36,11 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="on-dark grain relative isolate overflow-hidden bg-primary text-white">
-      <Container className="grid gap-14 pb-12 pt-20 sm:pt-28 lg:grid-cols-12">
+    <footer className="on-dark bg-primary text-white">
+      <Container className="grid gap-14 pb-14 pt-16 sm:pt-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="display text-[clamp(2.4rem,5vw,4rem)] text-white">
-            Carbon markets.
-            <br />
-            <span className="text-accent-light">Clearer opportunities.</span>
-          </p>
-          <p className="mt-6 max-w-sm leading-7 text-white/70">Helping organisations explore carbon market opportunities, starting in India.</p>
-          <address className="mt-6 space-y-1.5 text-sm not-italic text-white/70">
+          <p className="max-w-md font-display text-3xl font-bold leading-tight text-white [font-stretch:84%]">Helping organisations explore carbon market opportunities, starting in India.</p>
+          <address className="mt-8 space-y-1.5 not-italic text-white/80">
             <p>{site.address}</p>
             <p>
               <a href={`mailto:${site.email}`} className="link-draw text-white">{site.email}</a>
@@ -74,11 +69,8 @@ export function Footer() {
           ))}
         </div>
       </Container>
-      <p aria-hidden className="display pointer-events-none -mb-[2.5vw] select-none whitespace-nowrap text-center text-[16.5vw] leading-[0.95] text-white/[0.05]">
-        PritiCarbon
-      </p>
-      <div className="relative border-t border-white/15">
-        <Container className="flex flex-col gap-3 py-6 text-xs leading-5 text-white/55 md:flex-row md:justify-between md:gap-10">
+      <div className="border-t border-white/20">
+        <Container className="flex flex-col gap-3 py-6 text-sm leading-6 text-white/75 md:flex-row md:justify-between md:gap-10">
           <p className="shrink-0">© {site.legalName}. All rights reserved.</p>
           <p className="max-w-2xl md:text-right">
             PritiCarbon is not a carbon-credit exchange or registry and does not issue, hold or trade credits. Information on this website is general and is not legal, financial or investment advice. Photographs are illustrative (Unsplash).

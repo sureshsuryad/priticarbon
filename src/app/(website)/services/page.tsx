@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ClipboardCheck, Handshake, LineChart, ShoppingCart } from "lucide-react";
-import { IconCard } from "@/components/sections/cards";
+import { RuledList } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
@@ -22,22 +21,16 @@ export default function ServicesPage() {
         breadcrumbs={[{ label: "Services" }]}
       />
       <Section>
-        <div className="grid gap-6 md:grid-cols-2">
-          <IconCard icon={LineChart} title="Corporate carbon consulting" href="/services/corporate-carbon-consulting" cta="Corporate services">
-            For companies that want to understand their emissions, explore reduction opportunities, and decide how carbon markets fit their strategy.
-          </IconCard>
-          <IconCard icon={ClipboardCheck} title="Carbon project development" href="/services/carbon-project-development" cta="Project development">
-            For landowners, facility operators and developers who want to know whether an activity could become a carbon project, and what that would take.
-          </IconCard>
-          <IconCard icon={ShoppingCart} title="For credit buyers" href="/buyers" cta="Share requirements">
-            For organisations seeking carbon credits that meet specific requirements for standard, project type, vintage and volume.
-          </IconCard>
-          <IconCard icon={Handshake} title="For credit suppliers" href="/suppliers" cta="Submit supply">
-            For developers and holders who want to present projects or issued credits for private review.
-          </IconCard>
-        </div>
+        <RuledList
+          items={[
+            { title: "Corporate carbon consulting", text: "For companies that want to understand their emissions, explore reduction opportunities, and decide how carbon markets fit their strategy.", href: "/services/corporate-carbon-consulting", cta: "Corporate services" },
+            { title: "Carbon project development", text: "For landowners, facility operators and developers who want to know whether an activity could become a carbon project, and what that would take.", href: "/services/carbon-project-development", cta: "Project development" },
+            { title: "For credit buyers", text: "For organisations seeking carbon credits that meet specific requirements for standard, project type, vintage and volume.", href: "/buyers", cta: "Share requirements" },
+            { title: "For credit suppliers", text: "For developers and holders who want to present projects or issued credits for private review.", href: "/suppliers", cta: "Submit supply" },
+          ]}
+        />
       </Section>
-      <CtaBand title="Not sure where you fit?" actions={<ButtonLink href="/contact" variant="secondary">Contact PritiCarbon</ButtonLink>}>
+      <CtaBand title="Not sure where you fit?" actions={<ButtonLink href="/contact">Contact PritiCarbon</ButtonLink>}>
         Send us a short message and we will point you in the right direction.
       </CtaBand>
     </>

@@ -41,12 +41,11 @@ export function PhotoSwap({ children, className }: { children: ReactNode; classN
 }
 
 /** Process line: draws from the first step to the last as its section passes. */
-export function DrawLine({ axis = "x", className }: { axis?: "x" | "y"; className?: string }) {
+export function DrawLine({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_OK, () => {
-      const scale = axis === "x" ? "scaleX" : "scaleY";
-      gsap.fromTo(ref.current, { [scale]: 0 }, { [scale]: 1, ease: "none", scrollTrigger: { trigger: ref.current!.parentElement, start: "top 90%", end: axis === "x" ? "top 35%" : "bottom 55%", scrub: SCRUB } });
+      gsap.fromTo(ref.current, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ref.current!.parentElement, start: "top 90%", end: "bottom 55%", scrub: SCRUB } });
     });
   });
   return <div ref={ref} className={className} style={{ transformOrigin: "left top" }} />;

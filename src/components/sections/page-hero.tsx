@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import { Photo } from "@/components/ui/photo";
 import type { PhotoSource } from "@/content/photos";
-import { cn } from "@/lib/utils";
 import { Container } from "../layout/container";
 import { Breadcrumbs } from "../ui/breadcrumbs";
 
-/** Inner-page header on paper. With a photo it splits in two; without one the title runs wide. */
+/** Inner-page header: a white title panel over a full-width photo, or a pale green band when there is no photo. */
 export function PageHero({
   title,
   intro,
@@ -19,19 +18,31 @@ export function PageHero({
   children?: ReactNode;
   image?: PhotoSource;
 }) {
+  const words = (
+    <>
+      {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+      <h1 className="mt-6 text-[clamp(2.4rem,4.9vw,4.5rem)] sm:mt-8">{title}</h1>
+      {intro && <div className="mt-5 max-w-2xl text-lg leading-8 text-muted">{intro}</div>}
+      {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+    </>
+  );
+  if (!image) {
+    return (
+      <section className="bg-sage-soft">
+        <Container className="pb-14 pt-9 sm:pb-20 sm:pt-11">
+          <div className="max-w-5xl">{words}</div>
+        </Container>
+      </section>
+    );
+  }
   return (
-    <section className={cn("border-b border-primary/15", image && "grid lg:min-h-[34rem] lg:grid-cols-[1.35fr_1fr]")}>
-      <Container className={cn("pb-14 pt-9 sm:pb-20 sm:pt-11", image && "mx-0 flex flex-col lg:max-w-none lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-14")}>
-        {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-        <h1 className={cn("mt-12 max-w-5xl text-[clamp(2.4rem,5.2vw,4.75rem)]", image && "lg:mt-auto lg:pt-16")}>{title}</h1>
-        {intro && <div className="mt-6 max-w-2xl text-lg leading-8 text-muted">{intro}</div>}
-        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+    <section>
+      <div className="relative h-64 sm:h-96 lg:h-[29rem]">
+        <Photo photo={image} sizes="100vw" priority />
+      </div>
+      <Container>
+        <div className="relative -ml-5 -mt-16 mr-5 max-w-4xl bg-white pl-5 pr-5 pt-7 sm:-ml-8 sm:-mt-32 sm:pl-8 sm:pr-12 lg:-mt-44 lg:pt-9">{words}</div>
       </Container>
-      {image && (
-        <div className="relative min-h-64 sm:min-h-80">
-          <Photo photo={image} sizes="(min-width: 64rem) 43vw, 100vw" priority />
-        </div>
-      )}
     </section>
   );
 }

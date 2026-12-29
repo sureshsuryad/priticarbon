@@ -16,7 +16,7 @@ const local = (name: string, small: number, large: number): PhotoSource => ({
 
 export const photos = {
   // Homepage: every section has its own.
-  hills: local("green-hills", 1200, 2400),
+  munnar: stored("munnar"), // unsplash.com/photos/JS_ohjocm00
   paddy: stored("paddy"), // unsplash.com/photos/6QpvHGaXFhg
   powerPlant: stored("power-plant"), // unsplash.com/photos/9GwMIek9jnY
   terraces: stored("terraces"), // unsplash.com/photos/VF2zHlf2-vk
@@ -32,7 +32,7 @@ export const photos = {
   windDusk: stored("wind-dusk"), // unsplash.com/photos/eIBTh5DXW9w
 
   // Inner page headers.
-  munnar: stored("munnar"), // unsplash.com/photos/JS_ohjocm00
+  hills: local("green-hills", 1200, 2400),
   canopy: stored("canopy"), // unsplash.com/photos/-7BNyQPM0PI
   greenFactory: stored("green-factory"), // unsplash.com/photos/ceIrXAEZj4U
   mangroveRiver: stored("mangrove-river"), // unsplash.com/photos/yQJfvo_9eBs

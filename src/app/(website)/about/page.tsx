@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Eye, Scale, ShieldCheck, Users } from "lucide-react";
-import { IconCard } from "@/components/sections/cards";
+import { RuledList } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
@@ -17,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        image={photos.munnar}
+        image={photos.hills}
         title="Making carbon market opportunities clearer"
         intro="PritiCarbon is a startup-stage carbon market services company, starting in India with plans to expand internationally."
         breadcrumbs={[{ label: "About" }]}
@@ -33,14 +32,16 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
-      <Section tone="white">
+      <Section tone="sage">
         <SectionHeading title="How we work" />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <IconCard icon={Eye} title="Evidence first">We base advice on official rules, approved methodologies and verifiable data.</IconCard>
-          <IconCard icon={Scale} title="Honest assessments">If a project is unlikely to qualify or a match doesn&apos;t exist, we say so early.</IconCard>
-          <IconCard icon={ShieldCheck} title="Clear status">We never describe estimated reductions as verified or issued credits.</IconCard>
-          <IconCard icon={Users} title="Confidentiality">Submitted information and documents are kept private.</IconCard>
-        </div>
+        <RuledList className="mt-12"
+          items={[
+            { title: "Evidence first", text: "We base advice on official rules, approved methodologies and verifiable data." },
+            { title: "Honest assessments", text: "If a project is unlikely to qualify or a match doesn't exist, we say so early." },
+            { title: "Clear status", text: "We never describe estimated reductions as verified or issued credits." },
+            { title: "Confidentiality", text: "Submitted information and documents are kept private." },
+          ]}
+        />
       </Section>
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
@@ -73,7 +74,7 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
-      <CtaBand title="Let's talk" actions={<ButtonLink href="/contact" variant="secondary">Contact PritiCarbon</ButtonLink>} />
+      <CtaBand title="Let's talk" actions={<ButtonLink href="/contact">Contact PritiCarbon</ButtonLink>} />
     </>
   );
 }

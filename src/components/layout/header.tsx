@@ -40,10 +40,10 @@ export function Header() {
         "sticky top-0 z-40 border-b",
         // backdrop-blur would trap the fixed phone menu inside the header, so the open menu gets a solid bar instead.
         open
-          ? "border-primary/10 bg-offwhite"
+          ? "border-primary/10 bg-white"
           : scrolled
-            ? "border-primary/10 bg-offwhite/90 shadow-[0_8px_30px_-12px_rgb(13_36_24/0.18)] backdrop-blur-md"
-            : "border-transparent bg-offwhite",
+            ? "border-primary/10 bg-white/95 shadow-[0_8px_30px_-12px_rgb(13_36_24/0.18)] backdrop-blur-md"
+            : "border-transparent bg-white",
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-white">
