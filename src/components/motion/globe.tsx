@@ -92,7 +92,7 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
   return (
     <>
       <div aria-hidden className={cn("absolute inset-0 -z-10 overflow-hidden bg-primary transition-opacity duration-500", !ready && "opacity-0")}>
-        <div className={cn("absolute inset-0 bg-primary motion-safe:transition-opacity motion-safe:delay-500 motion-safe:duration-[1200ms]", !ring && "opacity-0")}>
+        <div className={cn("absolute inset-0 bg-primary moving:transition-opacity moving:delay-500 moving:duration-[1200ms]", !ring && "opacity-0")}>
           <div ref={box} className="absolute inset-0" />
         </div>
         <div className="absolute inset-0 z-10 bg-gradient-to-b from-transparent via-primary/20 via-50% to-primary to-75%" />

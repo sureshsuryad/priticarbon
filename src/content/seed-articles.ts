@@ -261,6 +261,6 @@ Make sure credits are retired in the registry, with your organisation named as b
 
 - The legal owner of the project, and who has authority to sign agreements
 
-Submitting information to PritiCarbon is not a confirmation of eligibility, registration or future credit issuance.`,
+Submitting information to Priti Carbon is not a confirmation of eligibility, registration or future credit issuance.`,
   },
 ];

@@ -1,6 +1,6 @@
-# PritiCarbon website — Release 1
+# Priti Carbon website — Release 1
 
-The information and enquiry website for PritiCarbon, with a private admin dashboard. It implements the *PritiCarbon Website Development Blueprint*.
+The information and enquiry website for Priti Carbon, with a private admin dashboard. It implements the *Priti Carbon Website Development Blueprint*.
 
 > **Release 1 is an enquiry website, not a trading platform.** It has no checkout, escrow, wallets or live trading, and no public marketplace. Supplier submissions are private and never published automatically.
 

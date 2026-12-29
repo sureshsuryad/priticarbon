@@ -68,7 +68,7 @@ export function ProjectEnquiryForm() {
             form={form}
             formError={formError}
             submitLabel="Submit project enquiry"
-            disclaimer="Submitting an enquiry, or a preliminary screening by PritiCarbon, is not a confirmation of eligibility, registration or future credit issuance."
+            disclaimer="Submitting an enquiry, or a preliminary screening by Priti Carbon, is not a confirmation of eligibility, registration or future credit issuance."
           />
         </form>
       )}

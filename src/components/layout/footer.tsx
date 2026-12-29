@@ -73,7 +73,7 @@ export function Footer() {
         <Container className="split !gap-y-4 py-8 text-sm leading-6 text-white/75">
           <p>© {site.legalName}. All rights reserved.</p>
           <p className="max-w-lg">
-            PritiCarbon is not a carbon-credit exchange or registry and does not issue, hold or trade credits. Information on this website is general and is not legal, financial or investment advice. Photographs are illustrative (Unsplash).
+            Priti Carbon is not a carbon-credit exchange or registry and does not issue, hold or trade credits. Information on this website is general and is not legal, financial or investment advice. Photographs are illustrative (Unsplash).
           </p>
         </Container>
       </div>

@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "For Carbon Credit Suppliers",
-  description: "Present carbon projects or issued credits to PritiCarbon for private review.",
+  description: "Present carbon projects or issued credits to Priti Carbon for private review.",
 };
 
 export default function SuppliersPage() {
@@ -50,7 +50,7 @@ export default function SuppliersPage() {
       </Section>
       <Section tone="sage">
         <div className="mx-auto max-w-3xl space-y-8">
-          <Notice>Reviewing a submission does not mean PritiCarbon has verified the project or credits, or that a buyer has been found.</Notice>
+          <Notice>Reviewing a submission does not mean Priti Carbon has verified the project or credits, or that a buyer has been found.</Notice>
           <SupplierEnquiryForm />
         </div>
       </Section>

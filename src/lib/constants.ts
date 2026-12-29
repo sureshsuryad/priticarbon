@@ -108,7 +108,7 @@ export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
   other: "Other",
 };
 
-/** Credit status a supplier can report. Never treated as verified by PritiCarbon. */
+/** Credit status a supplier can report. Never treated as verified by Priti Carbon. */
 export const SUPPLIER_CREDIT_STATUSES = [
   "not_yet_registered",
   "registered_not_issued",

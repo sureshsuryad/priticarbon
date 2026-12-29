@@ -2,7 +2,7 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { gsap, MOTION_OK, ScrollTrigger } from "@/lib/gsap";
+import { gsap, MOTION_OK, ScrollTrigger, switchedOn } from "@/lib/gsap";
 
 /** The running Lenis, so other effects can read how fast the page is scrolling. */
 export const scroller: { current: Lenis | null } = { current: null };
@@ -11,7 +11,7 @@ export const scroller: { current: Lenis | null } = { current: null };
 export function SmoothScroll() {
   useEffect(() => {
     if (!window.matchMedia(MOTION_OK).matches) return;
-    const lenis = new Lenis({ lerp: 0.085, anchors: { offset: -88 }, autoRaf: false });
+    const lenis = new Lenis({ lerp: 0.085, anchors: { offset: -88 }, autoRaf: false, respectReducedMotion: !switchedOn });
     scroller.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

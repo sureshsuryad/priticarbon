@@ -31,7 +31,7 @@ export default function ServicesPage() {
           ]}
         />
       </Section>
-      <CtaBand title="Not sure where you fit?" actions={<ButtonLink href="/contact">Contact PritiCarbon</ButtonLink>}>
+      <CtaBand title="Not sure where you fit?" actions={<ButtonLink href="/contact">Contact Priti Carbon</ButtonLink>}>
         Send us a short message and we will point you in the right direction.
       </CtaBand>
     </>

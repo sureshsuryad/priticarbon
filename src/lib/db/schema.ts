@@ -175,7 +175,7 @@ export const supplierSubmissions = pgTable("supplier_submissions", {
   projectType: projectCategory("project_type").notNull(),
   registry: text("registry"),
   registryProjectId: text("registry_project_id"),
-  /** As reported by the supplier. Not verified by PritiCarbon. */
+  /** As reported by the supplier. Not verified by Priti Carbon. */
   creditStatus: supplierCreditStatus("credit_status").notNull(),
   vintage: text("vintage"),
   /** Only meaningful when the supplier reports issued credits. */

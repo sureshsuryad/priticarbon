@@ -231,7 +231,7 @@ export function FileUploader({ files, onChange }: { files: File[]; onChange: (fi
           ))}
         </ul>
       )}
-      <p className="mt-2 text-sm leading-6 text-muted">Documents are stored privately and are only visible to the PritiCarbon team.</p>
+      <p className="mt-2 text-sm leading-6 text-muted">Documents are stored privately and are only visible to the Priti Carbon team.</p>
     </div>
   );
 }

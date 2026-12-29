@@ -16,8 +16,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Marks that JavaScript runs, before first paint, so entrance animations can start hidden without a flash. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Marks that JavaScript runs, before first paint, so entrance animations can start hidden without a flash, and whether the visitor turned motion on. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(localStorage.getItem('motion')==='on')document.documentElement.classList.add('motion-on')}catch{}" }} />
       </head>
       <body className="min-h-dvh">{children}</body>
     </html>

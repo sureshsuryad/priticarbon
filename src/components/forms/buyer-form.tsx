@@ -76,7 +76,7 @@ export function BuyerEnquiryForm() {
             form={form}
             formError={formError}
             submitLabel="Submit requirement"
-            disclaimer="PritiCarbon does not hold an inventory of credits. We use your requirement to look for potential supply and will tell you honestly if we cannot find a suitable match."
+            disclaimer="Priti Carbon does not hold an inventory of credits. We use your requirement to look for potential supply and will tell you honestly if we cannot find a suitable match."
           />
         </form>
       )}

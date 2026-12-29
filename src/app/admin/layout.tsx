@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s · PritiCarbon Admin" },
+  title: { default: "Admin", template: "%s · Priti Carbon Admin" },
   robots: { index: false, follow: false },
 };
 

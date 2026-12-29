@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact PritiCarbon for general enquiries and consultation requests.",
+  description: "Contact Priti Carbon for general enquiries and consultation requests.",
 };
 
 const routes = [

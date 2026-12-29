@@ -6,4 +6,4 @@ export const HERO_STARTS = [
 ] as const;
 
 export const HERO_INTRO =
-  "PritiCarbon helps businesses, project developers and carbon-credit buyers explore carbon market opportunities — with clear explanations, honest assessments and no inflated promises.";
+  "Priti Carbon helps businesses, project developers and carbon-credit buyers explore carbon market opportunities — with clear explanations, honest assessments and no inflated promises.";

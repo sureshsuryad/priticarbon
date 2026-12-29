@@ -1,5 +1,5 @@
 /**
- * Free-licence photographs from Unsplash, used as illustration. None of them show PritiCarbon projects.
+ * Free-licence photographs from Unsplash, used as illustration. None of them show Priti Carbon projects.
  * They are stored in public/images, compressed. Each entry names its Unsplash page.
  */
 export type PhotoSource = { src: string; srcSet: string };

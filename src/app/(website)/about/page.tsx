@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About PritiCarbon",
+  title: "About",
   description: "Our mission, our approach and company information.",
 };
 
@@ -18,7 +18,7 @@ export default function AboutPage() {
       <PageHero
         image={photos.hills}
         title="Making carbon market opportunities clearer"
-        intro="PritiCarbon is a startup-stage carbon market services company, starting in India with plans to expand internationally."
+        intro="Priti Carbon is a startup-stage carbon market services company, starting in India with plans to expand internationally."
         breadcrumbs={[{ label: "About" }]}
       />
       <Section>
@@ -69,12 +69,12 @@ export default function AboutPage() {
               </div>
             </dl>
             <p className="mt-8 max-w-lg text-sm leading-6 text-muted">
-              PritiCarbon is not a carbon-credit exchange, registry or validation/verification body, and does not issue, hold or trade carbon credits.
+              Priti Carbon is not a carbon-credit exchange, registry or validation/verification body, and does not issue, hold or trade carbon credits.
             </p>
           </div>
         </div>
       </Section>
-      <CtaBand title="Let's talk" actions={<ButtonLink href="/contact">Contact PritiCarbon</ButtonLink>} />
+      <CtaBand title="Let's talk" actions={<ButtonLink href="/contact">Contact Priti Carbon</ButtonLink>} />
     </>
   );
 }

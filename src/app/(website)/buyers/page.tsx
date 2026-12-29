@@ -53,7 +53,7 @@ export default function BuyersPage() {
       <Section tone="sage">
         <div className="mx-auto max-w-3xl space-y-8">
           <Notice>
-            PritiCarbon is not a carbon-credit exchange and does not hold credit inventory, process payments or offer escrow. Any transaction would follow the rules of the relevant programme and applicable regulation.
+            Priti Carbon is not a carbon-credit exchange and does not hold credit inventory, process payments or offer escrow. Any transaction would follow the rules of the relevant programme and applicable regulation.
           </Notice>
           <BuyerEnquiryForm />
         </div>
