@@ -7,13 +7,13 @@ import { COMPANY_SIZES, CORPORATE_REQUIREMENT_LABELS } from "@/lib/constants";
 import { corporateEnquirySchema } from "@/lib/validation/enquiries";
 import { Field, Input, Select, Textarea, toOptions } from "../ui/field";
 import { a11y, ContactFields, err } from "./contact-fields";
-import { FormCard, FormFooter, FormSection, SuccessPanel, useEnquirySubmit } from "./form-kit";
+import { FormCard, FormFooter, FormSection, SuccessPanel, focusFirstError, useEnquirySubmit } from "./form-kit";
 
 type In = z.input<typeof corporateEnquirySchema>;
 type Out = z.output<typeof corporateEnquirySchema>;
 
 export function CorporateEnquiryForm() {
-  const form = useForm<In, unknown, Out>({ resolver: zodResolver(corporateEnquirySchema), defaultValues: { website: "", country: "India" } });
+  const form = useForm<In, unknown, Out>({ shouldFocusError: false, resolver: zodResolver(corporateEnquirySchema), defaultValues: { website: "", country: "India" } });
   const { reference, formError, submit } = useEnquirySubmit(form, "/api/enquiries");
   const { register } = form;
 
@@ -22,7 +22,7 @@ export function CorporateEnquiryForm() {
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (
-        <form noValidate onSubmit={form.handleSubmit((v) => submit({ ...v, kind: "corporate" }))} className="space-y-6">
+        <form noValidate onSubmit={form.handleSubmit((v) => submit({ ...v, kind: "corporate" }), focusFirstError)} className="space-y-6">
           <FormSection title="Your details">
             <ContactFields form={form} />
           </FormSection>

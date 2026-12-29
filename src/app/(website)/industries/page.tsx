@@ -32,7 +32,7 @@ export default function IndustriesPage() {
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Industries" }]}
       />
       <Section>
-        <RuledList items={industries} />
+        <RuledList heading="h2" items={industries} />
       </Section>
       <CtaBand title="Don't see your sector?" actions={<ButtonLink href="/contact">Contact PritiCarbon</ButtonLink>}>
         We are happy to talk about any activity with a meaningful emissions footprint or reduction potential.

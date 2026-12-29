@@ -24,7 +24,7 @@ export default function SuppliersPage() {
         <ButtonLink href="#enquiry-form" size="lg">Submit supply details</ButtonLink>
       </PageHero>
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading title="Information that helps buyers assess supply" />
           <CheckList
             items={[
@@ -41,15 +41,15 @@ export default function SuppliersPage() {
         <div className="flex gap-5 sm:gap-8">
           <Lock aria-hidden strokeWidth={1.5} className="mt-1 size-8 shrink-0 text-accent-light sm:mt-3" />
           <div>
-            <h2 className="text-[clamp(1.9rem,3.6vw,3rem)]">Your information stays private</h2>
-            <p className="mt-3 max-w-2xl text-lg leading-8 text-white/85">
+            <h2 className="text-heading">Your information stays private</h2>
+            <p className="mt-6 max-w-2xl text-lead text-white/85">
               Submissions and documents are stored securely and seen only by our team. We do not show supplier information publicly without review and your explicit permission.
             </p>
           </div>
         </div>
       </Section>
       <Section tone="sage">
-        <div className="mx-auto max-w-3xl space-y-6">
+        <div className="mx-auto max-w-3xl space-y-8">
           <Notice>Reviewing a submission does not mean PritiCarbon has verified the project or credits, or that a buyer has been found.</Notice>
           <SupplierEnquiryForm />
         </div>

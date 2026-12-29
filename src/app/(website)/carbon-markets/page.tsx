@@ -32,7 +32,7 @@ export default function CarbonMarketsPage() {
       />
       <Section>
         <SectionHeading title="Two kinds of market" />
-        <RuledList className="mt-12"
+        <RuledList className="mt-stack"
           items={[
             { title: "Compliance markets", text: "Created by regulation. Covered entities must meet emissions targets or obligations, and the rules for which credits count are set by the regulator.", href: "/carbon-markets/india", cta: "India's Carbon Credit Trading Scheme" },
             { title: "Voluntary markets", text: "Organisations buy and retire credits by choice, for example towards climate commitments. Independent standards set the rules for projects and credits.", href: "/carbon-markets/international", cta: "International voluntary markets" },
@@ -41,20 +41,20 @@ export default function CarbonMarketsPage() {
       </Section>
       <Section tone="sage">
         <SectionHeading title="From project to retired credit" intro="These are distinct steps. A project at one stage should never be described as if it had reached a later one." />
-        <dl className="mt-14 grid gap-x-10 border-t border-primary/20 md:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-stack grid gap-x-8 border-t border-primary/20 md:grid-cols-2 lg:grid-cols-3">
           {lifecycle.map((s, i) => (
-            <div key={s.term} className="border-b border-primary/20 py-8">
-              <dt className="flex items-baseline gap-4 font-display text-2xl font-bold text-primary [font-stretch:84%]">
-                <span className="display tabular text-4xl text-secondary">{String(i + 1).padStart(2, "0")}</span>
+            <div key={s.term} className="border-b border-primary/20 py-10">
+              <dt className="flex items-baseline gap-4 font-display text-row font-medium text-primary">
+                <span className="display tabular text-secondary">{String(i + 1).padStart(2, "0")}</span>
                 {s.term}
               </dt>
-              <dd className="mt-3 text-[0.9375rem] leading-7 text-muted">{s.text}</dd>
+              <dd className="mt-3 leading-7 text-muted">{s.text}</dd>
             </div>
           ))}
         </dl>
       </Section>
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+        <div className="split">
           <div className="space-y-6">
             <SectionHeading title="How we describe project status" intro="We use these statuses everywhere on this website and in our own records." />
             <Notice tone="warning">An estimated reduction is never the same as an issued credit.</Notice>

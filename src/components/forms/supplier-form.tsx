@@ -8,13 +8,13 @@ import { PROJECT_CATEGORY_LABELS, SUPPLIER_CREDIT_STATUS_LABELS } from "@/lib/co
 import { supplierEnquirySchema } from "@/lib/validation/enquiries";
 import { Field, Input, Select, Textarea, toOptions } from "../ui/field";
 import { a11y, ContactFields, err } from "./contact-fields";
-import { FileUploader, FormCard, FormFooter, FormSection, SuccessPanel, useEnquirySubmit } from "./form-kit";
+import { FileUploader, FormCard, FormFooter, FormSection, SuccessPanel, focusFirstError, useEnquirySubmit } from "./form-kit";
 
 type In = z.input<typeof supplierEnquirySchema>;
 type Out = z.output<typeof supplierEnquirySchema>;
 
 export function SupplierEnquiryForm() {
-  const form = useForm<In, unknown, Out>({ resolver: zodResolver(supplierEnquirySchema), defaultValues: { website: "", askingPriceCurrency: "USD" } });
+  const form = useForm<In, unknown, Out>({ shouldFocusError: false, resolver: zodResolver(supplierEnquirySchema), defaultValues: { website: "", askingPriceCurrency: "USD" } });
   const { reference, formError, submit } = useEnquirySubmit(form, "/api/suppliers");
   const [files, setFiles] = useState<File[]>([]);
   const { register, control } = form;
@@ -26,7 +26,7 @@ export function SupplierEnquiryForm() {
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (
-        <form noValidate onSubmit={form.handleSubmit((v) => submit(v, files))} className="space-y-6">
+        <form noValidate onSubmit={form.handleSubmit((v) => submit(v, files), focusFirstError)} className="space-y-6">
           <FormSection title="Contact details">
             <ContactFields form={form} />
             <Field id="organisation" label="Supplier or project developer name" required error={err(form, "organisation")}>
@@ -57,12 +57,12 @@ export function SupplierEnquiryForm() {
                 <Input type="number" inputMode="numeric" min={1} {...a11y(form, "availableQuantity")} {...register("availableQuantity")} />
               </Field>
             )}
-            <div className="grid grid-cols-[1fr_6.5rem] gap-3">
+            <div className="grid grid-cols-[1fr_6.5rem] items-end gap-3">
               <Field id="askingPrice" label="Asking price per tonne" error={err(form, "askingPrice")}>
                 <Input type="number" inputMode="decimal" min={0} step="0.01" {...a11y(form, "askingPrice")} {...register("askingPrice")} />
               </Field>
               <Field id="askingPriceCurrency" label="Currency" required>
-                <select id="askingPriceCurrency" className="block w-full rounded-lg border border-line bg-white px-3 py-2.5" {...register("askingPriceCurrency")}>
+                <select id="askingPriceCurrency" className="block w-full min-h-12 rounded-lg border border-[#7f9388] bg-white px-3 py-2.5 text-base" {...register("askingPriceCurrency")}>
                   <option>USD</option>
                   <option>INR</option>
                   <option>EUR</option>

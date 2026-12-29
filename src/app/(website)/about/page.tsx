@@ -22,9 +22,9 @@ export default function AboutPage() {
         breadcrumbs={[{ label: "About" }]}
       />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading title="Why we exist" />
-          <div className="space-y-4 text-lg leading-8 text-ink/90">
+          <div className="max-w-[40rem] space-y-6 text-lead text-ink/90">
             <p>
               Carbon markets can direct finance to real emission reductions — but they are complex, fast-changing and easy to misunderstand. Companies struggle to know what applies to them, project owners don&apos;t know whether their activity qualifies, and buyers find it hard to locate suitable supply.
             </p>
@@ -34,7 +34,7 @@ export default function AboutPage() {
       </Section>
       <Section tone="sage">
         <SectionHeading title="How we work" />
-        <RuledList className="mt-12"
+        <RuledList className="mt-stack"
           items={[
             { title: "Evidence first", text: "We base advice on official rules, approved methodologies and verifiable data." },
             { title: "Honest assessments", text: "If a project is unlikely to qualify or a match doesn't exist, we say so early." },
@@ -44,17 +44,17 @@ export default function AboutPage() {
         />
       </Section>
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <div>
             <SectionHeading title="Who we are" />
             {/* TODO(founders): add team profiles (name, role, short bio, photo) once approved for publication. */}
-            <p className="mt-4 text-lg leading-8 text-muted">
+            <p className="mt-6 max-w-[40rem] text-lead text-muted">
               We are a small founding team with backgrounds in sustainability and technology. Team profiles will be added here soon.
             </p>
           </div>
           <div className="border-t-2 border-primary pt-6">
-            <h2 className="text-2xl">Company information</h2>
-            <dl className="mt-5 space-y-4 text-[0.9375rem]">
+            <h2 className="text-row">Company information</h2>
+            <dl className="mt-6 space-y-5">
               <div>
                 <dt className="text-muted">Legal name</dt>
                 <dd className="font-semibold">{site.legalName}</dd>
@@ -65,10 +65,10 @@ export default function AboutPage() {
               </div>
               <div>
                 <dt className="text-muted">Email</dt>
-                <dd><a href={`mailto:${site.email}`} className="font-semibold text-secondary hover:underline">{site.email}</a></dd>
+                <dd><a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center font-semibold text-secondary hover:underline">{site.email}</a></dd>
               </div>
             </dl>
-            <p className="mt-6 text-sm leading-6 text-muted">
+            <p className="mt-8 max-w-lg text-sm leading-6 text-muted">
               PritiCarbon is not a carbon-credit exchange, registry or validation/verification body, and does not issue, hold or trade carbon credits.
             </p>
           </div>

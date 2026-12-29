@@ -33,15 +33,15 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <article>
       <header className="bg-sage-soft">
-        <Container className="pb-14 pt-9 sm:pb-20 sm:pt-11">
+        <Container className="pb-20 pt-8 lg:pb-24">
           <Breadcrumbs items={[{ label: "Knowledge Centre", href: "/knowledge" }, { label: article.title }]} />
-          <p className="mt-10 font-semibold text-secondary">{article.category}</p>
-          <h1 className="mt-3 max-w-5xl text-[clamp(2.3rem,5vw,4.5rem)]">{article.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">{article.summary}</p>
+          <p className="mt-4 font-semibold text-secondary">{article.category}</p>
+          <h1 className="mt-4 max-w-5xl text-title">{article.title}</h1>
+          <p className="mt-6 max-w-3xl text-lead text-muted">{article.summary}</p>
         </Container>
       </header>
-      <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="prose-pc max-w-3xl">
+      <Container className="split-aside py-section">
+        <div className="prose-pc">
           {/* Markdown is rendered without raw HTML, so article content cannot inject scripts. */}
           <ReactMarkdown
             components={{
@@ -53,7 +53,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
             {article.body}
           </ReactMarkdown>
         </div>
-        <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <div className="space-y-8 lg:sticky lg:top-28 lg:self-start">
           {article.isRegulatory && (
             <Notice tone="warning" title="Regulatory content">
               Regulations change. Check the sources and review date below before relying on this article.

@@ -17,10 +17,10 @@ export function ProcessTimeline({
       <ol className="relative">
         {steps.map((step) => (
           // The last step covers the rest of the line, so it ends at its dot.
-          <li key={step.title} className="relative pb-12 pl-14 last:pb-0 last:before:absolute last:before:bottom-0 last:before:left-0 last:before:top-3 last:before:w-6 last:before:bg-white">
-            <span aria-hidden className="absolute left-0 top-1.5 size-[1.375rem] rounded-full border-2 border-secondary bg-white" />
-            <h3 className="text-2xl leading-snug [font-stretch:84%] sm:text-[1.75rem]">{step.title}</h3>
-            <p className="mt-2 max-w-lg text-lg leading-8 text-muted">{step.description}</p>
+          <li key={step.title} className="relative pb-14 pl-14 last:pb-0 last:before:absolute last:before:bottom-0 last:before:left-0 last:before:top-3 last:before:w-6 last:before:bg-white">
+            <span aria-hidden className="absolute left-0 top-1 size-[1.375rem] rounded-full border-2 border-secondary bg-white lg:top-2" />
+            <h3 className="text-row">{step.title}</h3>
+            <p className="mt-3 max-w-lg text-lead text-muted">{step.description}</p>
           </li>
         ))}
       </ol>

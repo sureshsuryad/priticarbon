@@ -37,13 +37,13 @@ const columns = [
 export function Footer() {
   return (
     <footer className="on-dark bg-primary text-white">
-      <Container className="grid gap-14 pb-14 pt-16 sm:pt-20 lg:grid-cols-12">
+      <Container className="grid gap-x-8 gap-y-16 py-20 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-5">
-          <p className="max-w-md font-display text-3xl font-bold leading-tight text-white [font-stretch:84%]">Helping organisations explore carbon market opportunities, starting in India.</p>
+          <p className="max-w-md font-display text-row font-medium text-white">Helping organisations explore carbon market opportunities, starting in India.</p>
           <address className="mt-8 space-y-1.5 not-italic text-white/80">
             <p>{site.address}</p>
             <p>
-              <a href={`mailto:${site.email}`} className="link-draw text-white">{site.email}</a>
+              <a href={`mailto:${site.email}`} className="link-draw inline-flex min-h-11 items-center text-white">{site.email}</a>
             </p>
             {site.phone && <p><a href={`tel:${site.phone}`} className="link-draw">{site.phone}</a></p>}
             {site.linkedin && (
@@ -52,14 +52,14 @@ export function Footer() {
           </address>
           <ButtonLink href="/contact" className="mt-8">Contact us</ButtonLink>
         </div>
-        <div className="grid gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:col-span-7">
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="text-lg text-white">{col.title}</h2>
-              <ul className="mt-5 space-y-1">
+              <h2 className="text-item text-white">{col.title}</h2>
+              <ul className="mt-4">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex min-h-9 items-center text-white/85 hover:text-white">
+                    <Link href={l.href} className="inline-flex min-h-11 lg:min-h-10 items-center text-white/85 hover:text-white">
                       <span className="link-draw">{l.label}</span>
                     </Link>
                   </li>
@@ -70,9 +70,9 @@ export function Footer() {
         </div>
       </Container>
       <div className="border-t border-white/20">
-        <Container className="flex flex-col gap-3 py-6 text-sm leading-6 text-white/75 md:flex-row md:justify-between md:gap-10">
-          <p className="shrink-0">© {site.legalName}. All rights reserved.</p>
-          <p className="max-w-2xl md:text-right">
+        <Container className="split !gap-y-4 py-8 text-sm leading-6 text-white/75">
+          <p>© {site.legalName}. All rights reserved.</p>
+          <p className="max-w-lg">
             PritiCarbon is not a carbon-credit exchange or registry and does not issue, hold or trade credits. Information on this website is general and is not legal, financial or investment advice. Photographs are illustrative (Unsplash).
           </p>
         </Container>

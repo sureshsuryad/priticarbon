@@ -1,19 +1,19 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/wdth.css";
-@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/figtree";
 @import "lenis/dist/lenis.css";
 
 /*
  * PritiCarbon design tokens.
  * White pages, pale green bands, forest ink and one accent: leaf green, used
- * light (#b5ebc4) on dark backgrounds and deep (#1f7a53) for text on light.
+ * light (#b5ebc4) on dark backgrounds and deep (#1c714c) for text on light.
  * Token names are kept from the first version so every page reskins at once.
  */
 @theme {
   --color-primary: #0d2418;        /* forest ink */
   --color-primary-hover: #183a28;
-  --color-secondary: #1f7a53;      /* accent, text-safe on white and pale green */
-  --color-secondary-hover: #175f40;
+  --color-secondary: #1c714c;      /* accent, text-safe on white and pale green */
+  --color-secondary-hover: #155a3b;
   --color-accent: #2a8a5e;
   --color-accent-light: #b5ebc4;   /* accent on forest */
   --color-sage: #d3e3d9;
@@ -25,8 +25,27 @@
   --color-danger: #b3261e;
   --color-warning: #9a6700;
 
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Variable", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", ui-rounded, ui-sans-serif, sans-serif;
+
+  /* Type scale for the public site. Body text is 16px, long-form text 17px. */
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+  --text-item: 1.375rem;           /* names in lists and small blocks */
+  --text-item--line-height: 1.3;
+  --text-row: clamp(1.5rem, 2.2vw, 2rem);         /* row titles, steps */
+  --text-row--line-height: 1.25;
+  --text-heading: clamp(2rem, 3.4vw, 3rem);    /* section headings */
+  --text-heading--line-height: 1.15;
+  --text-title: clamp(2.125rem, 4.4vw, 4rem);      /* page titles, words over photos */
+  --text-title--line-height: 1.1;
+
+  /* Spacing between and inside sections. Smaller gaps use steps of 8px. */
+  --spacing-section: clamp(5rem, 9.5vw, 9rem);    /* above and below a section */
+  --spacing-stack: clamp(2.5rem, 4.5vw, 4rem);    /* heading to content */
+  --spacing-edge: clamp(1.25rem, 4vw, 3rem);      /* page margin */
+  --spacing-bleed: max(var(--spacing-edge), calc((100vw - 84rem) / 2 + var(--spacing-edge))); /* page margin beside a full-width photo */
+  --container-page: 84rem;
 
   --radius-card: 0.5rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -43,21 +62,21 @@
   }
   body {
     @apply bg-offwhite text-ink font-sans antialiased;
-    font-feature-settings: "ss01";
   }
   h1, h2, h3, h4 {
     @apply font-display text-primary;
-    font-weight: 700;
-    font-stretch: 90%;
+    font-weight: 600;
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
   /* Public website: sentence-case titles. Only the homepage hero uses capitals. */
+  .site :is(h1, h2, h3) {
+    font-weight: 500;
+    line-height: 1.2;
+  }
   .site :is(h1, h2) {
-    font-weight: 700;
-    font-stretch: 84%;
-    line-height: 1.04;
     letter-spacing: -0.015em;
+    word-spacing: 0.04em;
   }
   p {
     text-wrap: pretty;
@@ -93,16 +112,38 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Two columns on the 12-column grid: heading in 5, content in 7. Row lists use the same line. */
+@utility split {
+  display: grid;
+  gap: var(--spacing-stack) 2rem;
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    & > :first-child { grid-column: 1 / span 5; padding-right: 2rem; }
+    & > :last-child { grid-column: 6 / -1; }
+  }
+}
+/* Long text in 7 columns with a 4-column side note. */
+@utility split-aside {
+  display: grid;
+  gap: var(--spacing-stack) 2rem;
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    & > :first-child { grid-column: 1 / span 7; }
+    & > :last-child { grid-column: 9 / -1; }
+  }
+}
+
 /* Long-form article and policy text. */
 @utility prose-pc {
-  @apply text-[1.0625rem] leading-8 text-ink;
-  & h2 { @apply mt-12 mb-3 text-3xl font-bold; font-stretch: 85%; line-height: 1.1; }
-  & h3 { @apply mt-8 mb-2 text-xl font-semibold; }
+  @apply max-w-[40rem] text-[1.0625rem] leading-[1.75] text-ink;
+  & h2 { @apply mt-14 mb-4 text-row; }
+  & h3 { @apply mt-10 mb-3 text-item; }
   & p { @apply my-4; }
   & ul { @apply my-4 list-disc pl-6; }
   & ol { @apply my-4 list-decimal pl-6; }
-  & li { @apply my-1.5; }
+  & li { @apply my-2; }
   & a { @apply text-secondary underline underline-offset-2 hover:text-secondary-hover; }
+  & > :first-child { @apply mt-0; }
   & strong { @apply font-semibold text-primary; }
   & blockquote { @apply my-6 border-l-4 border-sage pl-4 text-muted; }
   & table { @apply my-6 w-full text-left text-sm; }
@@ -118,13 +159,11 @@
   @media (hover: none) { text-decoration-line: underline; }
 }
 
-/* Display type: heavy and condensed. */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 80%;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 /* Fine film grain over photos and dark bands. */

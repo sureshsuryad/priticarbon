@@ -69,7 +69,7 @@ export function Header() {
                               {child.label}
                               <ArrowUpRight aria-hidden className="size-3.5 opacity-0 transition-opacity group-hover/item:opacity-100" />
                             </span>
-                            {child.description && <span className="block text-xs text-muted">{child.description}</span>}
+                            {child.description && <span className="mt-0.5 block text-sm text-muted">{child.description}</span>}
                           </Link>
                         </li>
                       ))}
@@ -81,7 +81,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="hidden lg:block">
-          <ButtonLink href="/contact" size="sm">Contact us</ButtonLink>
+          <ButtonLink href="/contact" size="md">Contact us</ButtonLink>
         </div>
         <button
           className="-mr-2 inline-flex size-11 items-center justify-center text-primary lg:hidden"
@@ -107,7 +107,7 @@ export function Header() {
             <ul>
               {mainNav.map((item) => (
                 <li key={item.href} className="border-b border-white/15">
-                  <Link href={item.href} className="display flex min-h-14 items-center justify-between py-3 text-[2rem] text-white">
+                  <Link href={item.href} className="display flex min-h-14 items-center justify-between py-4 text-[1.75rem] text-white">
                     {item.label}
                     <ArrowUpRight aria-hidden className="size-6 text-accent-light" />
                   </Link>

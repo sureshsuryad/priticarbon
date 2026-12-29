@@ -6,21 +6,21 @@ import { cn } from "@/lib/utils";
 export type RuledItem = { title: string; text: ReactNode; href?: string; cta?: string };
 
 /** Names and explanations between thin lines. A row with an href is one large link. */
-export function RuledList({ items, className }: { items: RuledItem[]; className?: string }) {
+export function RuledList({ items, className, heading: Heading = "h3" }: { items: RuledItem[]; className?: string; heading?: "h2" | "h3" }) {
   return (
     <ul className={cn("border-t border-primary/20", className)}>
       {items.map((item) => {
         const body = (
           <>
-            <h3 className="text-[1.6rem] leading-tight transition-colors group-hover:text-secondary [font-stretch:84%] sm:text-[2rem] lg:col-span-5">{item.title}</h3>
+            <Heading className="text-row transition-colors group-hover:text-secondary lg:col-span-5 lg:pr-8">{item.title}</Heading>
             <div className="max-w-2xl leading-7 text-muted lg:col-span-6">
               {item.text}
-              {item.cta && <span className="link-draw mt-2 block font-semibold text-primary">{item.cta}</span>}
+              {item.cta && <span className="link-draw mt-3 block font-semibold text-primary">{item.cta}</span>}
             </div>
             {item.href && <ArrowRight aria-hidden className="absolute right-0 top-8 size-5 text-primary transition-transform duration-300 ease-out-expo group-hover:translate-x-1 lg:static lg:justify-self-end" />}
           </>
         );
-        const row = "relative grid gap-x-8 gap-y-3 py-7 lg:grid-cols-12 lg:items-baseline";
+        const row = "relative grid gap-x-8 gap-y-3 py-8 lg:grid-cols-12 lg:items-baseline lg:py-10";
         return (
           <li key={item.title} className="border-b border-primary/20">
             {item.href ? <Link href={item.href} className={cn("group pr-10 lg:pr-0", row)}>{body}</Link> : <div className={row}>{body}</div>}
@@ -35,7 +35,7 @@ export function CheckList({ items, className }: { items: ReactNode[]; className?
   return (
     <ul className={cn("divide-y divide-primary/10 border-y border-primary/10", className)}>
       {items.map((item, i) => (
-        <li key={i} className="flex gap-4 py-3.5 leading-7">
+        <li key={i} className="flex gap-4 py-4 leading-7">
           <svg aria-hidden viewBox="0 0 20 20" className="mt-1.5 size-4 shrink-0 fill-secondary">
             <path d="M8.1 14.6 3.5 10l1.4-1.4 3.2 3.2 7-7 1.4 1.4z" />
           </svg>

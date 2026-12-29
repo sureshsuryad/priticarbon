@@ -7,13 +7,14 @@ import { BUYER_INTENDED_USE_LABELS, PROJECT_CATEGORY_LABELS } from "@/lib/consta
 import { buyerEnquirySchema } from "@/lib/validation/enquiries";
 import { Field, Input, Select, Textarea, toOptions } from "../ui/field";
 import { a11y, ContactFields, err } from "./contact-fields";
-import { FormCard, FormFooter, FormSection, SuccessPanel, useEnquirySubmit } from "./form-kit";
+import { FormCard, FormFooter, FormSection, SuccessPanel, focusFirstError, useEnquirySubmit } from "./form-kit";
 
 type In = z.input<typeof buyerEnquirySchema>;
 type Out = z.output<typeof buyerEnquirySchema>;
 
 export function BuyerEnquiryForm() {
   const form = useForm<In, unknown, Out>({
+    shouldFocusError: false,
     resolver: zodResolver(buyerEnquirySchema),
     defaultValues: { website: "", country: "India", projectCategories: [] },
   });
@@ -25,7 +26,7 @@ export function BuyerEnquiryForm() {
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (
-        <form noValidate onSubmit={form.handleSubmit((v) => submit(v))} className="space-y-6">
+        <form noValidate onSubmit={form.handleSubmit((v) => submit(v), focusFirstError)} className="space-y-6">
           <FormSection title="Contact details">
             <ContactFields form={form} />
             <Field id="organisation" label="Buyer organisation" required error={err(form, "organisation")}>
@@ -52,10 +53,10 @@ export function BuyerEnquiryForm() {
               <legend className="text-sm font-semibold text-ink">
                 Project categories of interest <span className="font-normal text-muted">(optional)</span>
               </legend>
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              <div className="mt-2 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                 {toOptions(PROJECT_CATEGORY_LABELS).map((o) => (
-                  <label key={o.value} className="flex items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-sm has-checked:border-secondary has-checked:bg-sage-soft">
-                    <input type="checkbox" value={o.value} className="size-4 accent-secondary" {...register("projectCategories")} />
+                  <label key={o.value} className="flex items-center min-h-11 gap-3 rounded-lg border border-[#7f9388] px-4 py-2 text-sm has-checked:border-secondary has-checked:bg-sage-soft">
+                    <input type="checkbox" value={o.value} className="size-5 accent-secondary" {...register("projectCategories")} />
                     {o.label}
                   </label>
                 ))}

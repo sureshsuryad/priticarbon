@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { HeroDrift } from "@/components/motion/scrub";
+import { ButtonLink } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { photos } from "@/content/photos";
 import { cn } from "@/lib/utils";
@@ -23,22 +24,27 @@ export function HeroField() {
         <div className="absolute inset-0 bg-gradient-to-b from-primary/50 via-primary/55 to-primary/70" />
       </div>
 
-      <Container className="flex flex-1 flex-col justify-end pt-24 sm:pt-32 lg:pt-10">
-        <h1 className="font-display text-[clamp(2.55rem,9.2vw,8rem)] uppercase !leading-[0.93] text-white lg:text-[min(9vw,15.5svh,8rem)]">
-          Carbon markets.
+      <Container className="flex flex-1 flex-col justify-end pt-10 sm:pt-32 lg:pt-10">
+        <h1 className="font-display text-[11vw] font-semibold uppercase !leading-none text-white sm:text-[9vw] lg:text-[min(8.2vw,13svh,7.25rem)]">
+          Carbon <br className="sm:hidden" />
+          markets.
           <br />
           Clearer
-          <br className="max-sm:hidden" /> opportunities.
+          <br />
+          opportunities.
         </h1>
-        <div className="mt-9 grid border border-primary/20 bg-white lg:grid-cols-[5fr_7fr]">
-          <p className="p-6 text-lg leading-8 sm:p-9 lg:text-xl lg:leading-8">{HERO_INTRO}</p>
+        <div className="mt-8 grid border border-primary/20 bg-white lg:grid-cols-[5fr_7fr]">
+          <div className="flex flex-col items-start justify-between gap-5 p-6 sm:p-8">
+            <p className="text-lead">{HERO_INTRO}</p>
+            <ButtonLink href="/contact" size="lg">Contact PritiCarbon</ButtonLink>
+          </div>
           <nav aria-label="Where are you starting from?" className="border-primary/20 max-lg:border-t lg:border-l">
             <ul className="grid h-full sm:grid-cols-2">
               {HERO_STARTS.map((s, i) => (
                 <li key={s.href} className={cn("border-primary/20", i > 0 && "max-sm:border-t", i > 1 && "sm:border-t", i % 2 === 0 && "sm:border-r")}>
                   <Link
                     href={s.href}
-                    className="group flex h-full min-h-16 items-center justify-between gap-4 px-6 py-4 font-display text-xl font-bold text-primary [font-stretch:84%] hover:bg-sage-soft focus-visible:-outline-offset-2 sm:px-8 sm:text-2xl"
+                    className="group flex h-full min-h-14 items-center justify-between gap-4 px-6 py-3 sm:min-h-16 sm:py-4 font-display text-item font-medium text-primary hover:bg-sage-soft focus-visible:-outline-offset-2 sm:px-8"
                   >
                     {s.label}
                     <ArrowUpRight aria-hidden className="size-5 shrink-0 text-secondary transition-transform duration-300 group-hover:rotate-45" />

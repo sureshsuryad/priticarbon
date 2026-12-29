@@ -22,8 +22,8 @@ export default function InternationalPage() {
         breadcrumbs={[{ label: "Carbon markets", href: "/carbon-markets" }, { label: "International" }]}
       />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
-          <article className="prose-pc max-w-none">
+        <div className="split-aside">
+          <article className="prose-pc">
             <h2>Standards and registries</h2>
             <p>
               Voluntary carbon credits are issued under independent standards (sometimes called programmes or crediting programmes). Each standard publishes its own rules and approved methodologies, and operates — or uses — a registry that records every credit from issuance to retirement.

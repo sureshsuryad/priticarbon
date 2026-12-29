@@ -6,8 +6,8 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <>
       <PageHero title={title} breadcrumbs={[{ label: title }]} intro={<span className="text-base">Last updated: {updated}</span>} />
-      <Container className="py-14">
-        <div className="prose-pc max-w-3xl">{children}</div>
+      <Container className="py-section">
+        <div className="prose-pc">{children}</div>
       </Container>
     </>
   );

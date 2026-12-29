@@ -23,14 +23,14 @@ export default function ContactPage() {
     <>
       <PageHero title="Get in touch" intro="For general questions and consultation requests. If your enquiry fits one of our specific forms, using it helps us respond faster." breadcrumbs={[{ label: "Contact" }]} />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <div className="space-y-8">
+        <div className="split">
+          <div className="space-y-12">
             <div>
-              <h2 className="text-xl font-bold">Specific enquiries</h2>
-              <ul className="mt-5 border-t border-primary/20">
+              <h2 className="text-item">Specific enquiries</h2>
+              <ul className="mt-6 border-t border-primary/20">
                 {routes.map((r) => (
                   <li key={r.href}>
-                    <Link href={r.href} className="group flex min-h-14 items-center justify-between border-b border-primary/20 py-3 font-display text-xl font-bold text-primary [font-stretch:86%]">
+                    <Link href={r.href} className="group flex min-h-14 items-center justify-between border-b border-primary/20 py-3 font-display text-lead font-medium text-primary">
                       {r.label}
                       <ArrowRight aria-hidden className="size-5 text-muted transition-transform duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-secondary" />
                     </Link>
@@ -38,9 +38,9 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-            <div className="space-y-3 text-[0.9375rem]">
-              <h2 className="text-xl font-bold">Contact details</h2>
-              <p className="flex gap-3"><Mail aria-hidden className="size-5 text-secondary" /><a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a></p>
+            <div className="space-y-4">
+              <h2 className="text-item">Contact details</h2>
+              <p className="flex min-h-11 items-center gap-3"><Mail aria-hidden className="size-5 text-secondary" /><a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center hover:underline">{site.email}</a></p>
               <p className="flex gap-3"><MapPin aria-hidden className="size-5 text-secondary" />{site.address}</p>
             </div>
           </div>

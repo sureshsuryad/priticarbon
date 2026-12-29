@@ -21,15 +21,15 @@ export function PageHero({
   const words = (
     <>
       {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-      <h1 className="mt-6 text-[clamp(2.4rem,4.9vw,4.5rem)] sm:mt-8">{title}</h1>
-      {intro && <div className="mt-5 max-w-2xl text-lg leading-8 text-muted">{intro}</div>}
+      <h1 className="mt-4 text-title">{title}</h1>
+      {intro && <div className="mt-6 max-w-2xl text-lead text-muted">{intro}</div>}
       {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
     </>
   );
   if (!image) {
     return (
       <section className="bg-sage-soft">
-        <Container className="pb-14 pt-9 sm:pb-20 sm:pt-11">
+        <Container className="pb-20 pt-8 lg:pb-24">
           <div className="max-w-5xl">{words}</div>
         </Container>
       </section>
@@ -41,7 +41,7 @@ export function PageHero({
         <Photo photo={image} sizes="100vw" priority />
       </div>
       <Container>
-        <div className="relative -ml-5 -mt-16 mr-5 max-w-4xl bg-white pl-5 pr-5 pt-7 sm:-ml-8 sm:-mt-32 sm:pl-8 sm:pr-12 lg:-mt-44 lg:pt-9">{words}</div>
+        <div className="relative -ml-edge -mt-16 mr-edge bg-white pr-2 pl-edge sm:pr-edge pt-5 sm:-mt-32 lg:-mt-44 lg:mr-[calc((100%+2rem)/3)] lg:pt-7">{words}</div>
       </Container>
     </section>
   );

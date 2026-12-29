@@ -22,6 +22,7 @@ export default function ServicesPage() {
       />
       <Section>
         <RuledList
+          heading="h2"
           items={[
             { title: "Corporate carbon consulting", text: "For companies that want to understand their emissions, explore reduction opportunities, and decide how carbon markets fit their strategy.", href: "/services/corporate-carbon-consulting", cta: "Corporate services" },
             { title: "Carbon project development", text: "For landowners, facility operators and developers who want to know whether an activity could become a carbon project, and what that would take.", href: "/services/carbon-project-development", cta: "Project development" },

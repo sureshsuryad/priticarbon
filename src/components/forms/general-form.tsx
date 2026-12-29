@@ -6,13 +6,13 @@ import type { z } from "zod";
 import { generalEnquirySchema } from "@/lib/validation/enquiries";
 import { Field, Input, Textarea } from "../ui/field";
 import { a11y, ContactFields, err } from "./contact-fields";
-import { FormCard, FormFooter, FormSection, SuccessPanel, useEnquirySubmit } from "./form-kit";
+import { FormCard, FormFooter, FormSection, SuccessPanel, focusFirstError, useEnquirySubmit } from "./form-kit";
 
 type In = z.input<typeof generalEnquirySchema>;
 type Out = z.output<typeof generalEnquirySchema>;
 
 export function GeneralEnquiryForm() {
-  const form = useForm<In, unknown, Out>({ resolver: zodResolver(generalEnquirySchema), defaultValues: { website: "" } });
+  const form = useForm<In, unknown, Out>({ shouldFocusError: false, resolver: zodResolver(generalEnquirySchema), defaultValues: { website: "" } });
   const { reference, formError, submit } = useEnquirySubmit(form, "/api/enquiries");
   const { register } = form;
 
@@ -21,7 +21,7 @@ export function GeneralEnquiryForm() {
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (
-        <form noValidate onSubmit={form.handleSubmit((v) => submit({ ...v, kind: "general" }))} className="space-y-6">
+        <form noValidate onSubmit={form.handleSubmit((v) => submit({ ...v, kind: "general" }), focusFirstError)} className="space-y-6">
           <FormSection title="Your details">
             <ContactFields form={form} emailLabel="Email" />
             <Field id="organisation" label="Organisation" error={err(form, "organisation")}>

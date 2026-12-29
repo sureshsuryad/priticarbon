@@ -24,7 +24,7 @@ export default function BuyersPage() {
         <ButtonLink href="#enquiry-form" size="lg">Share your credit requirements</ButtonLink>
       </PageHero>
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading title="What makes a credit suitable for you" />
           <CheckList
             items={[
@@ -38,7 +38,7 @@ export default function BuyersPage() {
         </div>
       </Section>
       <Section className="border-t border-primary/15">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading title="From requirement to shortlist" />
           <ProcessTimeline
             steps={[
@@ -51,7 +51,7 @@ export default function BuyersPage() {
         </div>
       </Section>
       <Section tone="sage">
-        <div className="mx-auto max-w-3xl space-y-6">
+        <div className="mx-auto max-w-3xl space-y-8">
           <Notice>
             PritiCarbon is not a carbon-credit exchange and does not hold credit inventory, process payments or offer escrow. Any transaction would follow the rules of the relevant programme and applicable regulation.
           </Notice>

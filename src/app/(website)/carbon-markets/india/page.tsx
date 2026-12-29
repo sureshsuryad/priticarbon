@@ -23,8 +23,8 @@ export default function IndiaPage() {
         breadcrumbs={[{ label: "Carbon markets", href: "/carbon-markets" }, { label: "India" }]}
       />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
-          <article className="prose-pc max-w-none">
+        <div className="split-aside">
+          <article className="prose-pc">
             <h2>Overview</h2>
             <p>
               The Indian Carbon Market is being implemented through the Carbon Credit Trading Scheme (CCTS), with the Bureau of Energy Efficiency (BEE) playing a central administrative role. The scheme has two parts that work differently and serve different participants.
@@ -51,7 +51,7 @@ export default function IndiaPage() {
               <li><strong>Buyers</strong> should understand which certificates or credits are recognised for their intended use.</li>
             </ul>
           </article>
-          <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+          <div className="space-y-8 lg:sticky lg:top-28 lg:self-start">
             <Notice tone="warning" title="Rules are evolving">
               Notifications, methodologies and procedures under CCTS are being issued and updated. Always confirm the current position with the official sources and, where needed, qualified legal advice.
             </Notice>

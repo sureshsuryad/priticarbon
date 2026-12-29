@@ -17,7 +17,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-20 sm:py-28",
+        "py-section",
         tone === "sage" && "bg-sage-soft",
         tone === "dark" && "on-dark grain relative isolate bg-primary text-white [&_h2]:text-white [&_h3]:text-white",
         className,
@@ -41,9 +41,9 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("max-w-4xl", align === "center" && "mx-auto text-center", className)}>
-      <h2 className="text-[clamp(2.1rem,4.4vw,3.75rem)]">{title}</h2>
+      <h2 className="text-heading">{title}</h2>
       {intro && (
-        <div className={cn("mt-6 max-w-2xl text-lg leading-8 text-muted [.on-dark_&]:text-white/75", align === "center" && "mx-auto")}>
+        <div className={cn("mt-6 max-w-2xl text-lead text-muted [.on-dark_&]:text-white/75", align === "center" && "mx-auto")}>
           {intro}
         </div>
       )}

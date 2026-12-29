@@ -8,7 +8,7 @@ These win wherever they differ from the sections below.
 - Keep only four motion moments: the hero photo settling, "Who we help" photos on hover or focus, the services photo that changes on scroll, and the process line drawing.
 - Everything else has no entrance animation or, if one is really needed, a 0.5s fade with at most 12px of movement. Never hide content while it waits to animate.
 - Tie scroll effects to the scrollbar with `SCRUB` (0.8) from `src/lib/gsap.ts`. Animate only transform and opacity. No parallax on phones.
-- The look: white and pale green, white information panels over full-width photos, and lists between thin lines instead of cards. No cream backgrounds and no repeated "Learn more" links.
+- The look: white and pale green, white information panels over full-width photos, and lists between thin lines instead of cards. Outfit for headings, Figtree for text; use the type and spacing tokens and the `split` grid in `globals.css`. No cream backgrounds and no repeated "Learn more" links.
 - Capitals only in the homepage hero headline. Sentence case everywhere else.
 - Few small labels, and numbers only on real sequences.
 - Each homepage section has its own layout and its own photo.

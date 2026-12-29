@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const control =
-  "block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/70 shadow-xs focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/25 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/20 disabled:bg-offwhite";
+  "block w-full rounded-lg min-h-12 border border-[#7f9388] bg-white px-4 py-2.5 text-base text-ink placeholder:text-muted shadow-xs focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/25 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/20 disabled:bg-offwhite";
 
 export function Field({
   id,
@@ -22,15 +22,15 @@ export function Field({
   className?: string;
 }) {
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn("space-y-2", className)}>
       <label htmlFor={id} className="block text-sm font-semibold text-ink">
         {label}
         {required ? <span className="text-danger" aria-hidden> *</span> : <span className="font-normal text-muted"> (optional)</span>}
       </label>
       {children}
-      {hint && !error && <p id={`${id}-hint`} className="text-xs leading-5 text-muted">{hint}</p>}
+      {hint && !error && <p id={`${id}-hint`} className="text-sm leading-6 text-muted">{hint}</p>}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium text-danger">
+        <p id={`${id}-error`} role="alert" className="text-sm font-medium text-danger">
           {error}
         </p>
       )}

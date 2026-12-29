@@ -37,9 +37,9 @@ export default function ProjectDevelopmentPage() {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading title="What is a carbon project?" />
-          <div className="space-y-4 text-lg leading-8 text-ink/90">
+          <div className="max-w-[40rem] space-y-6 text-lead text-ink/90">
             <p>
               A carbon project is an activity that reduces or removes greenhouse-gas emissions compared with what would otherwise have happened. To generate credits, it must follow an approved methodology, be registered with a carbon programme, and have its results independently verified.
             </p>
@@ -50,10 +50,10 @@ export default function ProjectDevelopmentPage() {
 
       <Section tone="sage">
         <SectionHeading title="Projects we are interested in evaluating" intro="Subject to the applicable methodology and eligibility requirements." />
-        <ul className="mt-14 grid gap-x-10 border-t border-primary/20 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-stack grid gap-x-8 border-t border-primary/20 sm:grid-cols-2 lg:grid-cols-4">
           {types.map((t) => (
-            <li key={t.label} className="border-b border-primary/20 py-6">
-              <p className="font-display text-2xl font-bold text-primary [font-stretch:86%]">{t.label}</p>
+            <li key={t.label} className="border-b border-primary/20 py-8">
+              <p className="font-display text-item font-medium text-primary">{t.label}</p>
               <p className="mt-2 text-muted">{t.text}</p>
             </li>
           ))}
@@ -61,7 +61,7 @@ export default function ProjectDevelopmentPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading title="From idea to issued credits" />
           <ProcessTimeline
             steps={[
@@ -72,10 +72,10 @@ export default function ProjectDevelopmentPage() {
             ]}
           />
         </div>
-        <div className="mt-20 grid gap-10 border-t border-primary/15 pt-16 lg:mt-28 lg:grid-cols-[1fr_1.2fr] lg:pt-24">
+        <div className="split mt-section border-t border-primary/15 pt-section">
           <div>
-            <h3 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">Status means something specific</h3>
-            <p className="mt-3 leading-7 text-muted">
+            <h3 className="text-row">Status means something specific</h3>
+            <p className="mt-4 max-w-lg leading-7 text-muted">
               We use these stages consistently. An estimated quantity is never presented as issued credits.
             </p>
           </div>
@@ -84,7 +84,7 @@ export default function ProjectDevelopmentPage() {
       </Section>
 
       <Section className="border-t border-primary/15">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading title="What information helps" intro="You don't need all of this to enquire. It helps us give you a more useful first assessment." />
           <CheckList
             items={[
@@ -100,7 +100,7 @@ export default function ProjectDevelopmentPage() {
       </Section>
 
       <Section tone="sage">
-        <div className="mx-auto max-w-3xl space-y-6">
+        <div className="mx-auto max-w-3xl space-y-8">
           <Notice title="Important">
             An enquiry or preliminary screening is not a confirmation of eligibility, registration or future credit issuance.
           </Notice>

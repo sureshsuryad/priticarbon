@@ -8,13 +8,13 @@ import { IMPLEMENTATION_STATUS_LABELS, LAND_OWNERSHIP_LABELS, PROJECT_CATEGORY_L
 import { projectEnquirySchema } from "@/lib/validation/enquiries";
 import { Field, Input, Select, Textarea, toOptions } from "../ui/field";
 import { a11y, ContactFields, err } from "./contact-fields";
-import { FileUploader, FormCard, FormFooter, FormSection, SuccessPanel, useEnquirySubmit } from "./form-kit";
+import { FileUploader, FormCard, FormFooter, FormSection, SuccessPanel, focusFirstError, useEnquirySubmit } from "./form-kit";
 
 type In = z.input<typeof projectEnquirySchema>;
 type Out = z.output<typeof projectEnquirySchema>;
 
 export function ProjectEnquiryForm() {
-  const form = useForm<In, unknown, Out>({ resolver: zodResolver(projectEnquirySchema), defaultValues: { website: "", country: "India" } });
+  const form = useForm<In, unknown, Out>({ shouldFocusError: false, resolver: zodResolver(projectEnquirySchema), defaultValues: { website: "", country: "India" } });
   const { reference, formError, submit } = useEnquirySubmit(form, "/api/projects");
   const [files, setFiles] = useState<File[]>([]);
   const { register } = form;
@@ -24,7 +24,7 @@ export function ProjectEnquiryForm() {
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (
-        <form noValidate onSubmit={form.handleSubmit((v) => submit(v, files))} className="space-y-6">
+        <form noValidate onSubmit={form.handleSubmit((v) => submit(v, files), focusFirstError)} className="space-y-6">
           <FormSection title="Contact details">
             <ContactFields form={form} />
             <Field id="organisation" label="Project owner or organisation" required error={err(form, "organisation")}>
@@ -50,10 +50,10 @@ export function ProjectEnquiryForm() {
             <Field id="implementationStatus" label="Implementation status" required error={err(form, "implementationStatus")}>
               <Select options={toOptions(IMPLEMENTATION_STATUS_LABELS)} {...a11y(form, "implementationStatus")} {...register("implementationStatus")} />
             </Field>
-            <Field id="existingProgramme" label="Existing carbon programme or registry" error={err(form, "existingProgramme")} hint="e.g. Indian offset mechanism, Verra VCS, Gold Standard — or leave blank.">
+            <Field id="existingProgramme" label="Existing carbon programme or registry" error={err(form, "existingProgramme")} className="sm:col-span-2" hint="e.g. Indian offset mechanism, Verra VCS, Gold Standard — or leave blank.">
               <Input {...a11y(form, "existingProgramme")} {...register("existingProgramme")} />
             </Field>
-            <Field id="estimatedAnnualReductions" label="Your estimate of annual reductions (tCO₂e)" error={err(form, "estimatedAnnualReductions")} hint="A rough estimate only. It is not a verified figure.">
+            <Field id="estimatedAnnualReductions" label="Your estimate of annual reductions (tCO₂e)" error={err(form, "estimatedAnnualReductions")} className="sm:col-span-2" hint="A rough estimate only. It is not a verified figure.">
               <Input type="number" inputMode="numeric" min={1} {...a11y(form, "estimatedAnnualReductions")} {...register("estimatedAnnualReductions")} />
             </Field>
             <Field id="monitoringData" label="Existing monitoring data" error={err(form, "monitoringData")} className="sm:col-span-2" hint="What records exist today? e.g. meter readings, satellite imagery, fuel logs, survey data.">

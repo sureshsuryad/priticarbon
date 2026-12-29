@@ -25,7 +25,7 @@ export default function CorporatePage() {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="split">
           <SectionHeading
             title="Measure first, then reduce, then decide on credits"
             intro="Carbon credits can play a role, but they work best alongside a credible understanding of your own emissions and a plan to reduce them."
@@ -43,7 +43,7 @@ export default function CorporatePage() {
 
       <Section tone="sage">
         <SectionHeading title="Where emissions come from" />
-        <RuledList className="mt-12"
+        <RuledList className="mt-stack"
           items={[
             { title: "Scope 1 — direct", text: "Emissions from sources you own or control, such as fuel burned on site, company vehicles and industrial processes." },
             { title: "Scope 2 — purchased energy", text: "Indirect emissions from the electricity, steam, heating or cooling you buy." },
@@ -54,7 +54,7 @@ export default function CorporatePage() {
 
       <Section>
         <SectionHeading title="Areas of support" />
-        <RuledList className="mt-12"
+        <RuledList className="mt-stack"
           items={[
             { title: "Emissions assessment", text: "Organisational inventory and data collection approach." },
             { title: "Reduction opportunities", text: "Prioritised options based on cost, feasibility and impact." },
@@ -65,8 +65,8 @@ export default function CorporatePage() {
       </Section>
 
       <Section tone="sage">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <div className="space-y-6">
+        <div className="split">
+          <div className="space-y-8">
             <SectionHeading title="Common questions" />
             <Accordion
               items={[
