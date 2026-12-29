@@ -1,0 +1,233 @@
+"use client";
+
+import { CheckCircle2, FileText, Loader2, Paperclip, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
+import { site } from "@/lib/site";
+import { ACCEPT_ATTRIBUTE, ACCEPTED_EXTENSIONS, MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } from "@/lib/storage/files";
+import { Button } from "../ui/button";
+
+type ApiError = { error?: string; fieldErrors?: Record<string, string[]> };
+
+/**
+ * Submit handler shared by every enquiry form: sends JSON (or multipart when
+ * files are attached), maps server-side field errors back onto the form.
+ */
+export function useEnquirySubmit<T extends FieldValues>(form: UseFormReturn<T, unknown, unknown>, endpoint: string) {
+  const [reference, setReference] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  // Record when the visitor started; very fast submissions are treated as bots.
+  useEffect(() => {
+    form.setValue("startedAt" as Path<T>, Date.now() as T[Path<T>]);
+  }, [form]);
+
+  async function submit(values: unknown, files?: File[]) {
+    setFormError(null);
+    let res: Response;
+    try {
+      if (files) {
+        const body = new FormData();
+        body.set("data", JSON.stringify(values));
+        files.forEach((f) => body.append("files", f));
+        res = await fetch(endpoint, { method: "POST", body });
+      } else {
+        res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
+      }
+    } catch {
+      setFormError("We couldn't reach the server. Check your connection and try again.");
+      return;
+    }
+    const data = (await res.json().catch(() => ({}))) as ApiError & { reference?: string };
+    if (res.ok && data.reference) {
+      setReference(data.reference);
+      window.scrollTo({ top: (document.getElementById("enquiry-form")?.offsetTop ?? 0) - 100, behavior: "smooth" });
+      return;
+    }
+    if (data.fieldErrors) {
+      for (const [field, messages] of Object.entries(data.fieldErrors)) {
+        if (field !== "_form") form.setError(field as Path<T>, { message: messages[0] });
+      }
+    }
+    setFormError(data.error ?? "Something went wrong. Please try again.");
+  }
+
+  return { reference, formError, submit };
+}
+
+export function FormCard({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
+  return (
+    <div id="enquiry-form" className="scroll-mt-24 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10">
+      <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
+      {intro && <div className="mt-2 leading-7 text-muted">{intro}</div>}
+      <div className="mt-8">{children}</div>
+    </div>
+  );
+}
+
+export function FormSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <fieldset className="space-y-5 border-t border-line pt-6 first:border-0 first:pt-0">
+      <legend className="float-left mb-5 w-full font-display text-base font-bold text-primary">{title}</legend>
+      <div className="clear-both grid gap-5 sm:grid-cols-2">{children}</div>
+    </fieldset>
+  );
+}
+
+export function SuccessPanel({ reference, children }: { reference: string; children?: ReactNode }) {
+  return (
+    <div role="status" className="rounded-2xl border border-sage bg-sage-soft p-8 text-center">
+      <CheckCircle2 aria-hidden className="mx-auto size-12 text-secondary" />
+      <h3 className="mt-4 text-2xl font-bold">Thank you, we have received your enquiry</h3>
+      <p className="mt-3 text-muted">
+        Your reference is <strong className="font-mono text-primary">{reference}</strong>. Please quote it if you contact us.
+      </p>
+      <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted">
+        A member of our team will review your information and reply by email. If you don&apos;t see a confirmation email, check your spam folder or write to{" "}
+        <a className="text-secondary underline" href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      {children}
+      <Link href="/knowledge" className="mt-6 inline-block text-sm font-semibold text-secondary hover:underline">
+        Read our Knowledge Centre while you wait →
+      </Link>
+    </div>
+  );
+}
+
+/** Consent checkbox, honeypot, error banner and submit button. */
+export function FormFooter({
+  form,
+  formError,
+  submitLabel,
+  disclaimer,
+}: {
+  form: UseFormReturn<any, unknown, unknown>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  formError: string | null;
+  submitLabel: string;
+  disclaimer?: ReactNode;
+}) {
+  const { register, formState } = form;
+  const consentError = formState.errors.consent?.message as string | undefined;
+  return (
+    <div className="space-y-5 border-t border-line pt-6">
+      {/* Honeypot: hidden from people, often filled in by bots. */}
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+      </div>
+      <input type="hidden" {...register("startedAt")} />
+
+      {disclaimer && <div className="rounded-xl bg-offwhite p-4 text-sm leading-6 text-muted">{disclaimer}</div>}
+
+      <div>
+        <label className="flex items-start gap-3 text-sm leading-6">
+          <input
+            type="checkbox"
+            className="mt-1 size-4 shrink-0 rounded border-line accent-secondary"
+            aria-invalid={Boolean(consentError)}
+            {...register("consent")}
+          />
+          <span>
+            I agree that {site.name} may store and use the information I have provided to respond to this enquiry, as described in the{" "}
+            <Link href="/privacy-policy" className="text-secondary underline" target="_blank">Privacy Policy</Link>.
+            <span className="text-danger" aria-hidden> *</span>
+          </span>
+        </label>
+        {consentError && <p role="alert" className="mt-1 pl-7 text-xs font-medium text-danger">{consentError}</p>}
+      </div>
+
+      {formError && (
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-danger">{formError}</p>
+      )}
+
+      <Button type="submit" size="lg" disabled={formState.isSubmitting} className="w-full sm:w-auto">
+        {formState.isSubmitting && <Loader2 aria-hidden className="size-4 animate-spin" />}
+        {formState.isSubmitting ? "Sending…" : submitLabel}
+      </Button>
+    </div>
+  );
+}
+
+const formatBytes = (n: number) => (n < 1024 * 1024 ? `${Math.ceil(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+
+/** Optional document uploader with client-side checks (re-checked on the server). */
+export function FileUploader({ files, onChange }: { files: File[]; onChange: (files: File[]) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  function add(list: FileList | null) {
+    if (!list) return;
+    const next = [...files];
+    for (const f of Array.from(list)) {
+      const ext = `.${f.name.split(".").pop()?.toLowerCase()}`;
+      if (!ACCEPTED_EXTENSIONS.includes(ext)) return setError(`${f.name}: file type not allowed.`);
+      if (f.size > MAX_FILE_BYTES) return setError(`${f.name} is larger than ${formatBytes(MAX_FILE_BYTES)}.`);
+      next.push(f);
+    }
+    if (next.length > MAX_FILES) return setError(`You can attach up to ${MAX_FILES} files.`);
+    if (next.reduce((n, f) => n + f.size, 0) > MAX_TOTAL_BYTES)
+      return setError(`Attachments must total ${formatBytes(MAX_TOTAL_BYTES)} or less. You can send larger files after we reply.`);
+    setError(null);
+    onChange(next);
+  }
+
+  return (
+    <div className="sm:col-span-2">
+      <p className="text-sm font-semibold text-ink">
+        Supporting documents <span className="font-normal text-muted">(optional)</span>
+      </p>
+      <div
+        className="mt-1.5 rounded-xl border-2 border-dashed border-line bg-offwhite p-6 text-center"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          add(e.dataTransfer.files);
+        }}
+      >
+        <Paperclip aria-hidden className="mx-auto size-6 text-muted" />
+        <p className="mt-2 text-sm text-muted">
+          Drag files here or{" "}
+          <button type="button" className="font-semibold text-secondary underline" onClick={() => input.current?.click()}>
+            browse
+          </button>
+        </p>
+        <p className="mt-1 text-xs text-muted">
+          PDF, Word, Excel, CSV, KML, PNG or JPG · up to {MAX_FILES} files · {formatBytes(MAX_TOTAL_BYTES)} total
+        </p>
+        <input
+          ref={input}
+          type="file"
+          multiple
+          accept={ACCEPT_ATTRIBUTE}
+          className="sr-only"
+          aria-label="Upload supporting documents"
+          onChange={(e) => {
+            add(e.target.files);
+            e.target.value = "";
+          }}
+        />
+      </div>
+      {error && <p role="alert" className="mt-2 text-xs font-medium text-danger">{error}</p>}
+      {files.length > 0 && (
+        <ul className="mt-3 space-y-2">
+          {files.map((f, i) => (
+            <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-lg border border-line bg-white px-3 py-2 text-sm">
+              <FileText aria-hidden className="size-4 text-muted" />
+              <span className="flex-1 truncate">{f.name}</span>
+              <span className="text-xs text-muted">{formatBytes(f.size)}</span>
+              <button type="button" aria-label={`Remove ${f.name}`} className="text-muted hover:text-danger" onClick={() => onChange(files.filter((_, j) => j !== i))}>
+                <X className="size-4" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-2 text-xs leading-5 text-muted">Documents are stored privately and are only visible to the PritiCarbon team.</p>
+    </div>
+  );
+}
