@@ -55,7 +55,7 @@ export function Header() {
           <ul className="flex items-center gap-1">
             {mainNav.map((item) => (
               <li key={item.href} className="group relative">
-                <Link href={item.href} className="inline-flex min-h-11 items-center gap-1 px-3 text-[0.9375rem] font-medium text-ink/85 hover:text-primary">
+                <Link href={item.href} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2 text-[0.9375rem] xl:px-3 font-medium text-ink/85 hover:text-primary">
                   <span className="link-draw">{item.label}</span>
                   {item.children && <ChevronDown aria-hidden className="size-4 text-muted transition-transform duration-300 group-hover:rotate-180" />}
                 </Link>

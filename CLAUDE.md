@@ -5,7 +5,9 @@
 ## This site's own rules
 These win wherever they differ from the sections below.
 - Work on a branch. Never push to `main`: it is the live site.
-- Keep only four motion moments: the hero photo settling, "Who we help" photos on hover or focus, the services photo that changes on scroll, and the process line drawing.
+- Keep only five motion moments: the hero photo settling, "Who we help" photos on hover or focus, the services photo that changes on scroll, the turning globe beside "India first, with a global view", and the process line drawing.
+- The globe is the only 3D on the site (Vanta on Three.js, desktop only). It loads as it comes near, stops off screen, and leaves the photo on phones, for reduced motion and without WebGL. Keep `three` at 0.134.0: Vanta 0.5.24 needs it.
+- Lenis (`smooth-scroll.tsx`) is the one scroll source, in step with GSAP. Only the globe reacts to scroll speed.
 - Everything else has no entrance animation or, if one is really needed, a 0.5s fade with at most 12px of movement. Never hide content while it waits to animate.
 - Tie scroll effects to the scrollbar with `SCRUB` (0.8) from `src/lib/gsap.ts`. Animate only transform and opacity. No parallax on phones.
 - The look: white and pale green, white information panels over full-width photos, and lists between thin lines instead of cards. Outfit for headings, Figtree for text; use the type and spacing tokens and the `split` grid in `globals.css`. No cream backgrounds and no repeated "Learn more" links.

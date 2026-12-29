@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { HeroField } from "@/components/hero/hero-field";
 import { Container } from "@/components/layout/container";
+import { GlobeBackdrop } from "@/components/motion/globe";
 import { PhotoSwap } from "@/components/motion/scrub";
 import { CtaBand } from "@/components/sections/cta-band";
 import { HomeArticles } from "@/components/sections/latest-articles";
@@ -183,7 +184,7 @@ export default function HomePage() {
         </div>
       </PhotoSwap>
 
-      {/* The six stages of a credit: big words that grow heavier as the credit becomes real. */}
+      {/* The six stages of a credit: big words that grow heavier as the credit becomes real. On desktop a turning globe covers the photo. */}
       <section className="on-dark bg-primary text-white">
         <div className="grid lg:grid-cols-[5fr_7fr]">
           <div className="relative isolate flex min-h-[30rem] flex-col justify-end px-edge pb-16 pt-32 lg:pb-section lg:pl-bleed lg:pr-12">
@@ -191,7 +192,8 @@ export default function HomePage() {
               <Photo photo={photos.mistyForest} sizes="(min-width: 64rem) 42vw, 100vw" />
               <div className="absolute inset-0 bg-gradient-to-b from-primary/30 via-primary/60 to-primary" />
             </div>
-            <h2 className="text-title text-white">India first, with a global view</h2>
+            <GlobeBackdrop headingId="india-first" />
+            <h2 id="india-first" className="text-title text-white">India first, with a global view</h2>
             <p className="mt-6 max-w-xl text-lead text-white/90">
               India&apos;s Carbon Credit Trading Scheme is creating new compliance and offset opportunities. International voluntary markets add further options — each with its own rules, standards and eligibility requirements.
             </p>
