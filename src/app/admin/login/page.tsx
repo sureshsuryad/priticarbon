@@ -9,7 +9,7 @@ export default function LoginPage() {
     <main className="flex min-h-dvh items-center justify-center bg-offwhite p-5">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex justify-center">
-          <Image src="/images/logo.svg" alt="PritiCarbon" width={176} height={36} unoptimized priority />
+          <Image src="/images/logo.svg" alt="PritiCarbon" width={200} height={28} unoptimized priority />
         </div>
         <div className="rounded-2xl border border-line bg-white p-7 shadow-sm">
           <h1 className="text-xl font-bold">Team sign in</h1>

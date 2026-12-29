@@ -106,7 +106,7 @@ Documents are sent with the project or supplier form as `multipart/form-data`, s
 
 ## Launch checklist
 
-- [ ] Replace `public/images/logo.svg` (placeholder wordmark) and `src/app/icon.svg` with the official logo.
+- [x] Official logo in `public/images/logo.svg` and `src/app/icon.svg`.
 - [ ] Set company details (`NEXT_PUBLIC_COMPANY_*`, contact email and phone).
 - [ ] Have the **privacy policy** and **terms** reviewed by a lawyer, and replace every `[bracketed]` placeholder.
 - [ ] Add real team members on `/about` (see the TODO in that page).
