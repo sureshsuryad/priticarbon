@@ -82,7 +82,7 @@ export function createGlobe(el: HTMLElement, heading: HTMLElement, velocity: () 
   effect.onUpdate = () => {
     update();
     const seconds = effect.t / 60;
-    spin = limit((spin + velocity() * 0.0006) * 0.97); // eases back to India when scrolling stops
+    spin = limit((spin + velocity() * 0.0015) * 0.97); // eases back to India when scrolling stops
     effect.sphere.rotation.y = FACING_INDIA + Math.sin(seconds * 0.25) * 0.45 + spin;
     const pulse = (seconds % 3) / 3;
     ring.scale.setScalar(1 + pulse * 2.2);
