@@ -6,13 +6,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { contourRings } from "./contours";
 import { HeroMotion } from "./hero-motion";
+import { HERO_STARTS as starts } from "./starts";
 
-const starts = [
-  { href: "/services/carbon-project-development", label: "I have a project idea", sub: "Submit a project enquiry" },
-  { href: "/buyers", label: "I need carbon credits", sub: "Share your credit requirements" },
-  { href: "/suppliers", label: "I have credits to offer", sub: "Submit supply details" },
-  { href: "/services/corporate-carbon-consulting", label: "I need a carbon strategy", sub: "Talk to us about corporate services" },
-];
 
 const ACCENT_RING = 5;
 

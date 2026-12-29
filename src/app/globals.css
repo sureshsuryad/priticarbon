@@ -71,7 +71,7 @@
  * if the script never runs.
  */
 @keyframes pc-failsafe {
-  to { visibility: visible; opacity: 1; transform: none; stroke-dashoffset: 0; }
+  to { visibility: visible; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal] {
