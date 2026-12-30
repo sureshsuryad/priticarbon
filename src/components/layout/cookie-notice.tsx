@@ -31,7 +31,7 @@ export function CookieNotice() {
   };
 
   return (
-    <section aria-label="Cookie notice" className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-6 border-t border-primary/15 bg-white px-5 py-1.5 sm:justify-center">
+    <section data-cookie-notice aria-label="Cookie notice" className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-6 border-t border-primary/15 bg-white px-5 py-1.5 sm:justify-center">
       <p className="text-sm leading-6 text-ink">
         We use no advertising or tracking cookies.{" "}
         <Link href="/cookie-policy" className="font-semibold text-secondary underline underline-offset-2">Cookie policy</Link>

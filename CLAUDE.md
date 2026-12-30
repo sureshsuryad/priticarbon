@@ -8,9 +8,9 @@ These win wherever they differ from the sections below.
 - Keep only six motion moments: the carbon dot and line (`carbon-line.tsx`: hills, broken line, solid line, a circle at "Retired", then rest beside the closing buttons; only the stages part on phones), the hero photo settling, "Who we help" photos on hover or focus, the services photo that changes on scroll, the turning globe beside "India first, with a global view", and the process line drawing.
 - The globe is the only 3D on the site (Vanta on Three.js, desktop only). It loads as it comes near, stops off screen, has a pause button, and leaves the photo on phones and without WebGL. Keep `three` at 0.134.0: Vanta 0.5.24 needs it.
 - Motion is always on, on every device, with no on-screen switch. The owner decided this on 30 December 2026, reduced motion included. Do not add the switch or `prefers-reduced-motion` checks back unless the owner asks. The globe keeps its small pause button.
-- Lenis (`smooth-scroll.tsx`) is the one scroll source, in step with GSAP. Only the globe reacts to scroll speed.
+- Lenis (`smooth-scroll.tsx`) is the one scroll source; GSAP follows it. Only the globe reacts to scroll speed.
 - Everything else has no entrance animation or, if one is really needed, a 0.5s fade with at most 12px of movement. Never hide content while it waits to animate.
-- Tie scroll effects to the scrollbar with `SCRUB` (0.8) from `src/lib/gsap.ts`. Animate only transform and opacity. No parallax on phones.
+- Tie scroll effects to the scrollbar with `SCRUB` (0.8) and `useScrollMotion` from `src/lib/scroll-motion.ts`, which fetches GSAP only on pages that need it. Animate only transform and opacity. No parallax on phones.
 - The look: white and pale green, white information panels over full-width photos, and lists between thin lines instead of cards. Outfit for headings, Figtree for text; use the type and spacing tokens and the `split` grid in `globals.css`. No cream backgrounds and no repeated "Learn more" links.
 - Capitals only in the homepage hero headline. Sentence case everywhere else.
 - Few small labels, and numbers only on real sequences.
