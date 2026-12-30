@@ -20,13 +20,13 @@ const audiences = [
     title: "Companies",
     text: "Know what you emit, which carbon markets may affect you, and what to do first.",
     href: "/services/corporate-carbon-consulting",
-    photo: photos.powerPlant,
+    photo: photos.pipes,
   },
   {
     title: "Project developers",
     text: "Find out whether your activity could become a carbon project, and what it would take.",
     href: "/services/carbon-project-development",
-    photo: photos.terraces,
+    photo: photos.ghatsFields,
   },
   {
     title: "Credit buyers",
@@ -47,7 +47,7 @@ const services = [
     title: "Corporate carbon consulting",
     text: "Measure your Scope 1, 2 and 3 emissions, find the reductions worth making first, and decide where carbon markets fit.",
     href: "/services/corporate-carbon-consulting",
-    photo: photos.offices,
+    photo: photos.greenFactory,
   },
   {
     title: "Carbon project development",
@@ -59,7 +59,7 @@ const services = [
     title: "Buyer and supplier connections",
     text: "We start with what the buyer really needs, review the supply on offer, and look for a genuine fit.",
     href: "/buyers",
-    photo: photos.riverBend,
+    photo: photos.terraces,
   },
 ];
 
@@ -215,6 +215,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+            <ButtonLink href="/services/carbon-project-development#example" variant="secondary" size="lg" className="mt-8">See a worked example</ButtonLink>
           </div>
         </div>
         <Container>
@@ -251,6 +252,7 @@ export default function HomePage() {
             <p className="mt-6 max-w-lg leading-7 text-muted">
               Subject to the applicable methodology, programme rules and eligibility requirements. Not every activity can generate credits in every market.
             </p>
+            <ButtonLink href="/project-check" variant="secondary" size="lg" className="mt-6">Is my project suitable?</ButtonLink>
           </div>
           <ul className="grid content-between gap-x-8 sm:grid-cols-2">
             {categories.map((c) => (

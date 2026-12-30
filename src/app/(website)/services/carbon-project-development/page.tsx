@@ -6,6 +6,7 @@ import { photos } from "@/content/photos";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { StatusLadder } from "@/components/sections/status-ladder";
+import { WorkedExample } from "@/components/sections/worked-example";
 import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function ProjectDevelopmentPage() {
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Project development" }]}
       >
         <ButtonLink href="#enquiry-form" size="lg">Submit your project</ButtonLink>
+        <ButtonLink href="/project-check" variant="secondary" size="lg">Is my project suitable?</ButtonLink>
       </PageHero>
 
       <Section>
@@ -83,7 +85,11 @@ export default function ProjectDevelopmentPage() {
         </div>
       </Section>
 
-      <Section className="border-t border-primary/15">
+      <Section id="example" tone="sage">
+        <WorkedExample />
+      </Section>
+
+      <Section>
         <div className="split">
           <SectionHeading title="What to send us" intro="You don't need all of this to enquire. The more you share, the more useful our first assessment will be." />
           <CheckList

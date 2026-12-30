@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/sections/legal-page";
+import { photoCredits } from "@/content/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -31,8 +32,13 @@ export default function DisclaimerPage() {
       </ul>
       <h2>Other websites and names</h2>
       <p>We mention standards, registries and public bodies to explain how the market works. That does not mean they endorse {site.name} or work with us. We are not responsible for the content of websites we link to.</p>
-      <h2>Photographs</h2>
-      <p>Photographs are illustrative and come from Unsplash. They do not show {site.name} projects, clients or staff.</p>
+      <h2 id="photographs">Photographs</h2>
+      <p>Photographs are illustrative. They do not show {site.name} projects, clients or staff. Most come from Unsplash. These come from Flickr, cropped, under the <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener noreferrer" target="_blank">Creative Commons Attribution 2.0 licence</a>:</p>
+      <ul>
+        {photoCredits.map((p) => (
+          <li key={p.page}><a href={p.page} rel="noopener noreferrer" target="_blank">{p.title}</a> by {p.by}</li>
+        ))}
+      </ul>
       <h2>Questions</h2>
       <p>If something looks wrong or out of date, write to <a href={`mailto:${site.email}`}>{site.email}</a>. The <Link href="/terms">terms and conditions</Link> also apply to this website.</p>
     </LegalPage>

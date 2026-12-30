@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { RuledList } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { Photo } from "@/components/ui/photo";
 import { photos } from "@/content/photos";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
@@ -48,8 +49,11 @@ export default function AboutPage() {
           <div>
             <SectionHeading title="Who we are" />
             <p className="mt-6 max-w-[40rem] text-lead text-muted">
-              We are a small founding team with backgrounds in sustainability and technology.{site.team.length === 0 && " Team profiles will be added here soon."}
+              We are a small founding team with backgrounds in sustainability and technology. We read every enquiry ourselves, ask for anything that is missing, and tell you what is realistic. If there is no fit, we say so.
             </p>
+            <div className="relative mt-10 aspect-[3/2]">
+              <Photo photo={photos.fieldWorkers} sizes="(min-width: 64rem) 40vw, 100vw" alt="People working in a rice field, with palm trees behind them" />
+            </div>
           </div>
           <div className="border-t-2 border-primary pt-6">
             <h2 className="text-row">Company information</h2>

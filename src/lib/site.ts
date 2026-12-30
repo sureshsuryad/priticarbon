@@ -21,11 +21,6 @@ const sample =
         grievance: "Our Grievance Officer is Sample Name (grievance@example.com).",
         liability: "Sample clause: as far as the law allows, we are not liable for losses that come from relying on the general information on this website.",
         jurisdiction: "The courts of Sample City have jurisdiction.",
-        team: [
-          { name: "Sample Name One", role: "Founder", bio: "A short profile goes here: background, what they look after and why they joined." },
-          { name: "Sample Name Two", role: "Projects", bio: "A short profile goes here, in the same two or three lines as everyone else." },
-          { name: "Sample Name Three", role: "Technology", bio: "A short profile goes here. A photo can sit beside it once it is approved." },
-        ],
       }
     : undefined;
 
@@ -48,8 +43,8 @@ export const site = {
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? sample?.linkedin ?? "",
   /** True while dummy details are showing. */
   isSample: Boolean(sample),
-  /** Add approved profiles here (name, role, short bio). The section hides while it is empty. */
-  team: sample?.team ?? [],
+  /** Add real, approved profiles here. The section on the About page hides while it is empty. */
+  team: [] as { name: string; role: string; bio: string }[],
   /** Blanks in the privacy policy and terms, for the owner and their lawyer to fill in. */
   legal: {
     updated: sample?.updated ?? "[date]",

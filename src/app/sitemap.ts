@@ -8,6 +8,7 @@ const staticPaths = [
   "/services",
   "/services/corporate-carbon-consulting",
   "/services/carbon-project-development",
+  "/project-check",
   "/buyers",
   "/suppliers",
   "/carbon-markets",

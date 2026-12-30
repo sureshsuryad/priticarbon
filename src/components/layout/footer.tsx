@@ -9,6 +9,7 @@ const columns = [
     links: [
       { label: "Corporate services", href: "/services/corporate-carbon-consulting" },
       { label: "Project development", href: "/services/carbon-project-development" },
+      { label: "Project check", href: "/project-check" },
       { label: "For buyers", href: "/buyers" },
       { label: "For suppliers", href: "/suppliers" },
       { label: "Industries", href: "/industries" },
@@ -80,7 +81,7 @@ export function Footer() {
         <Container className="split !gap-y-4 py-8 text-sm leading-6 text-white/75">
           <p>© {site.copyrightYear} {site.name}. All rights reserved.{site.isSample && " Preview with sample company details."}</p>
           <p className="max-w-lg">
-            Priti Carbon is not a carbon-credit exchange or registry and does not issue, hold or trade credits. Information on this website is general and is not legal, financial or investment advice. Photographs are illustrative (Unsplash).
+            Priti Carbon is not a carbon-credit exchange or registry and does not issue, hold or trade credits. Information on this website is general and is not legal, financial or investment advice. Photographs are illustrative (Unsplash and Flickr, <Link href="/disclaimer#photographs" className="underline underline-offset-2 hover:text-white">credits</Link>).
           </p>
         </Container>
       </div>
