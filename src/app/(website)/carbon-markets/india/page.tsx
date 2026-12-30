@@ -19,7 +19,7 @@ export default function IndiaPage() {
       <PageHero
         image={photos.teaLeaves}
         title="India's Carbon Credit Trading Scheme"
-        intro="India is building a domestic carbon market with separate compliance and offset mechanisms. This page is a plain-language overview; the official sources are linked below."
+        intro="India is building a domestic carbon market with separate compliance and offset mechanisms. This page explains it in plain language and links to the official sources."
         breadcrumbs={[{ label: "Carbon markets", href: "/carbon-markets" }, { label: "India" }]}
       />
       <Section>
@@ -61,7 +61,7 @@ export default function IndiaPage() {
       </Section>
       <CtaBand
         title="Exploring a project under the offset mechanism?"
-        actions={<ButtonLink href="/services/carbon-project-development#enquiry-form">Submit a project enquiry</ButtonLink>}
+        actions={<ButtonLink href="/services/carbon-project-development#enquiry-form" size="lg">Submit your project</ButtonLink>}
       >
         Share what you know and we will give you an honest preliminary view.
       </CtaBand>

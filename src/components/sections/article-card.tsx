@@ -18,7 +18,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       <span className="text-sm font-semibold text-secondary sm:col-span-2">{article.category}</span>
       <span className="sm:col-span-7">
         <span className="block font-display text-row font-medium text-primary">{article.title}</span>
-        <span className="mt-2 block max-w-2xl leading-7 text-muted">{article.summary}</span>
+        <span className="mt-2 block max-w-2xl text-lead text-muted">{article.summary}</span>
       </span>
       <span className="flex items-center justify-between gap-4 text-sm text-muted sm:col-span-3 sm:justify-end">
         {formatDate(article.publishedAt)}

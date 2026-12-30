@@ -8,16 +8,16 @@ import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "Carbon market support for industrial, energy, agricultural and commercial organisations.",
+  description: "Carbon market questions by sector: heavy industry, energy, textiles, agriculture, waste, transport and real estate, and where Priti Carbon can help.",
 };
 
 const industries = [
-  { title: "Heavy industry", text: "Cement, steel, aluminium, chemicals and refining: emissions baselines, intensity targets and reduction pathways." },
-  { title: "Energy & power", text: "Generation and energy services: understanding where carbon market mechanisms may apply." },
-  { title: "Textiles & manufacturing", text: "Supply-chain emissions requests from customers and practical efficiency opportunities." },
-  { title: "Agriculture & food", text: "Farm-level practices, agroforestry and processing — as emissions sources and as potential projects." },
+  { title: "Heavy industry", text: "Cement, steel, aluminium, chemicals and refining. Emissions baselines, intensity targets and reduction pathways." },
+  { title: "Energy & power", text: "Generation and energy services. Where carbon market mechanisms may apply to you." },
+  { title: "Textiles & manufacturing", text: "Emissions requests from your customers, and practical ways to use less energy." },
+  { title: "Agriculture & food", text: "Farm practices, agroforestry and processing, both as sources of emissions and as potential projects." },
   { title: "Waste & municipal services", text: "Methane capture, composting and resource recovery projects." },
-  { title: "Transport & logistics", text: "Fleet emissions and Scope 3 data for customers." },
+  { title: "Transport & logistics", text: "Fleet emissions, and the Scope 3 data your customers ask for." },
   { title: "Real estate & services", text: "Scope 2 electricity emissions, building efficiency and reporting support." },
   { title: "Project developers", text: "Organisations developing reduction or removal activities across sectors." },
 ];
@@ -27,15 +27,15 @@ export default function IndustriesPage() {
     <>
       <PageHero
         image={photos.pipes}
-        title="Sectors we work with"
-        intro="Carbon market questions look different in every sector. These are the areas where we expect to be most useful."
+        title="Every sector has its own carbon question"
+        intro="The rules, the data and the opportunities change from one sector to the next. These are the areas where we expect to be most useful."
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Industries" }]}
       />
       <Section>
         <RuledList heading="h2" items={industries} />
       </Section>
-      <CtaBand title="Don't see your sector?" actions={<ButtonLink href="/contact">Contact Priti Carbon</ButtonLink>}>
-        We are happy to talk about any activity with a meaningful emissions footprint or reduction potential.
+      <CtaBand title="Don't see your sector?" actions={<ButtonLink href="/contact" size="lg">Talk to our team</ButtonLink>}>
+        If your activity has a meaningful emissions footprint or reduction potential, we are happy to talk.
       </CtaBand>
     </>
   );

@@ -9,6 +9,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Dummy company details (src/lib/site.ts) for Vercel previews only. The live site can never show them.
+  env: { SAMPLE_DETAILS: process.env.VERCEL_ENV === "preview" || (!process.env.VERCEL && process.env.SAMPLE_DETAILS === "1") ? "1" : "" },
   cacheComponents: true,
   partialPrefetching: true,
   // Embedded Postgres for local development loads WebAssembly at runtime.

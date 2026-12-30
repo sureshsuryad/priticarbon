@@ -2,7 +2,7 @@
 
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { DESKTOP, MOTION_OK } from "@/lib/gsap";
+import { DESKTOP } from "@/lib/scroll-motion";
 import { cn } from "@/lib/utils";
 import { scroller } from "./smooth-scroll";
 
@@ -17,7 +17,7 @@ function canDraw3D() {
 
 /**
  * The slowly turning Earth. It covers the photo in its parent, so the photo is what phones and
- * browsers without 3D get. With reduced motion it stays still until the visitor presses play. It sits above the heading it is given. Loads as it comes near, and stops off screen.
+ * browsers without 3D get. Visitors can pause it with its button. It sits above the heading it is given. Loads as it comes near, and stops off screen.
  */
 export function GlobeBackdrop({ headingId }: { headingId: string }) {
   const box = useRef<HTMLDivElement>(null);
@@ -31,8 +31,6 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
   useEffect(() => {
     const el = box.current!;
     const allowed = window.matchMedia(DESKTOP);
-    const motion = window.matchMedia(MOTION_OK);
-    const obeyMotion = () => setPaused(!motion.matches); // reduced motion: a still globe until they press play
     let near = false;
     let loading = false;
 
@@ -50,7 +48,6 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
         const { createGlobe } = await import("./globe-scene");
         if (el.isConnected && allowed.matches) {
           globe.current = createGlobe(el, document.getElementById(headingId)!, () => scroller.current?.velocity ?? 0);
-          obeyMotion();
           setReady(true);
         }
       } catch {
@@ -66,13 +63,11 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
     visible.observe(el);
     seen.observe(el);
     allowed.addEventListener("change", sync);
-    motion.addEventListener("change", obeyMotion);
     return () => {
       nearby.disconnect();
       visible.disconnect();
       seen.disconnect();
       allowed.removeEventListener("change", sync);
-      motion.removeEventListener("change", obeyMotion);
       globe.current?.destroy();
       globe.current = null;
     };
@@ -92,7 +87,7 @@ export function GlobeBackdrop({ headingId }: { headingId: string }) {
   return (
     <>
       <div aria-hidden className={cn("absolute inset-0 -z-10 overflow-hidden bg-primary transition-opacity duration-500", !ready && "opacity-0")}>
-        <div className={cn("absolute inset-0 bg-primary moving:transition-opacity moving:delay-500 moving:duration-[1200ms]", !ring && "opacity-0")}>
+        <div className={cn("absolute inset-0 bg-primary transition-opacity delay-500 duration-[1200ms]", !ring && "opacity-0")}>
           <div ref={box} className="absolute inset-0" />
         </div>
         <div className="absolute inset-0 z-10 bg-gradient-to-b from-transparent via-primary/20 via-50% to-primary to-75%" />

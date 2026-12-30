@@ -1,17 +1,22 @@
 /**
  * Free-licence photographs from Unsplash, used as illustration. None of them show Priti Carbon projects.
- * They are stored in public/images, compressed. Each entry names its Unsplash page.
+ * They are stored in public/images. Browsers get the light AVIF copy; the few that can't read it get the original.
+ * Each entry names its Unsplash page.
  */
-export type PhotoSource = { src: string; srcSet: string };
+export type PhotoSource = { src: string; srcSet: string; avif: string };
+
+const avif = (name: string, largest: number) => [800, 1200, largest].map((w) => `/images/avif/${name}-${w}.avif ${w}w`).join(", ");
 
 const stored = (name: string): PhotoSource => ({
   src: `/images/photos/${name}-1600.webp`,
   srcSet: `/images/photos/${name}-800.webp 800w, /images/photos/${name}-1600.webp 1600w`,
+  avif: avif(name, 1600),
 });
 
 const local = (name: string, small: number, large: number): PhotoSource => ({
   src: `/images/hero/${name}-${small}.jpg`,
   srcSet: `/images/hero/${name}-${small}.jpg ${small}w, /images/hero/${name}-${large}.jpg ${large}w`,
+  avif: avif(name, large),
 });
 
 export const photos = {

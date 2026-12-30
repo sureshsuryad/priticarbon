@@ -8,7 +8,9 @@ import { cn } from "@/lib/utils";
  */
 export function Photo({ photo, sizes, className, priority }: { photo: PhotoSource; sizes: string; className?: string; priority?: boolean }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={photo.src} srcSet={photo.srcSet} sizes={sizes} alt="" decoding="async" fetchPriority={priority ? "high" : "low"} className={cn("absolute inset-0 h-full w-full bg-[#5c7758] object-cover", className)} />
+    <picture>
+      <source type="image/avif" srcSet={photo.avif} sizes={sizes} />
+      <img src={photo.src} srcSet={photo.srcSet} sizes={sizes} alt="" decoding="async" fetchPriority={priority ? "high" : "low"} className={cn("absolute inset-0 h-full w-full bg-[#5c7758] object-cover", className)} />
+    </picture>
   );
 }

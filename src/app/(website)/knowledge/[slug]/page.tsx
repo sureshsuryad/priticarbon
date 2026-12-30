@@ -7,6 +7,7 @@ import { Notice } from "@/components/sections/cards";
 import { SourceList } from "@/components/sections/sources";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { getPublishedArticle } from "@/lib/articles";
+import { site } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/knowledge/[slug]">): Promise<Metadata> {
   const article = await getPublishedArticle((await params).slug);
@@ -54,6 +55,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
           </ReactMarkdown>
         </div>
         <div className="space-y-8 lg:sticky lg:top-28 lg:self-start">
+          {site.isSample && <Notice tone="warning" title="Sample article">Shown to check the layout. It has not been reviewed yet, and the date is a dummy.</Notice>}
           {article.isRegulatory && (
             <Notice tone="warning" title="Regulatory content">
               Regulations change. Check the sources and review date below before relying on this article.

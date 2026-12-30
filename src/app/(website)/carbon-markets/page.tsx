@@ -27,7 +27,7 @@ export default function CarbonMarketsPage() {
       <PageHero
         image={photos.mistyTea}
         title="How carbon markets work"
-        intro="An educational overview. Rules differ between markets and change over time, so not every project or credit can enter every market."
+        intro="A plain-language overview. Rules differ between markets and change over time, so not every project or credit can enter every market."
         breadcrumbs={[{ label: "Carbon markets" }]}
       />
       <Section>
@@ -40,7 +40,7 @@ export default function CarbonMarketsPage() {
         />
       </Section>
       <Section tone="sage">
-        <SectionHeading title="From project to retired credit" intro="These are distinct steps. A project at one stage should never be described as if it had reached a later one." />
+        <SectionHeading title="From project to retired credit" intro="Each step is separate. A project at one stage should never be described as if it had reached a later one." />
         <dl className="mt-stack grid gap-x-8 border-t border-primary/20 md:grid-cols-2 lg:grid-cols-3">
           {lifecycle.map((s, i) => (
             <div key={s.term} className="border-b border-primary/20 py-10">

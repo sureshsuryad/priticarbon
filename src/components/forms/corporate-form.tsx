@@ -18,7 +18,7 @@ export function CorporateEnquiryForm() {
   const { register } = form;
 
   return (
-    <FormCard title="Discuss your carbon requirements" intro="Tell us about your organisation and what you would like to explore. We usually reply within a few working days.">
+    <FormCard title="Tell us what you need" intro="Tell us about your organisation and what you would like to explore. We usually reply within a few working days.">
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (

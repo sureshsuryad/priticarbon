@@ -30,10 +30,10 @@ export default function ProjectDevelopmentPage() {
       <PageHero
         image={photos.mangroveRiver}
         title="Could your activity become a carbon project?"
-        intro="A carbon project turns a measurable reduction or removal of greenhouse gases into credits — but only after it meets the rules of a specific programme and is independently checked."
+        intro="A carbon project turns a measurable reduction or removal of greenhouse gases into credits. First it must meet the rules of a specific programme and be independently checked."
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: "Project development" }]}
       >
-        <ButtonLink href="#enquiry-form" size="lg">Submit a project enquiry</ButtonLink>
+        <ButtonLink href="#enquiry-form" size="lg">Submit your project</ButtonLink>
       </PageHero>
 
       <Section>
@@ -43,13 +43,13 @@ export default function ProjectDevelopmentPage() {
             <p>
               A carbon project is an activity that reduces or removes greenhouse-gas emissions compared with what would otherwise have happened. To generate credits, it must follow an approved methodology, be registered with a carbon programme, and have its results independently verified.
             </p>
-            <p>Not every project is eligible, and eligibility depends on the programme, methodology, location and timing.</p>
+            <p className="font-medium text-primary">Not every project is eligible. It depends on the programme, methodology, location and timing.</p>
           </div>
         </div>
       </Section>
 
       <Section tone="sage">
-        <SectionHeading title="Projects we are interested in evaluating" intro="Subject to the applicable methodology and eligibility requirements." />
+        <SectionHeading title="Projects we want to hear about" intro="All are subject to the applicable methodology and eligibility requirements." />
         <ul className="mt-stack grid gap-x-8 border-t border-primary/20 sm:grid-cols-2 lg:grid-cols-4">
           {types.map((t) => (
             <li key={t.label} className="border-b border-primary/20 py-8">
@@ -74,9 +74,9 @@ export default function ProjectDevelopmentPage() {
         </div>
         <div className="split mt-section border-t border-primary/15 pt-section">
           <div>
-            <h3 className="text-row">Status means something specific</h3>
+            <h3 className="text-row">An estimate is not a credit</h3>
             <p className="mt-4 max-w-lg leading-7 text-muted">
-              We use these stages consistently. An estimated quantity is never presented as issued credits.
+              We use these nine stages consistently, and we never present an estimated quantity as issued credits.
             </p>
           </div>
           <StatusLadder />
@@ -85,7 +85,7 @@ export default function ProjectDevelopmentPage() {
 
       <Section className="border-t border-primary/15">
         <div className="split">
-          <SectionHeading title="What information helps" intro="You don't need all of this to enquire. It helps us give you a more useful first assessment." />
+          <SectionHeading title="What to send us" intro="You don't need all of this to enquire. The more you share, the more useful our first assessment will be." />
           <CheckList
             items={[
               "Location, boundaries and maps of the project area or facility",

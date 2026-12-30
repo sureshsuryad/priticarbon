@@ -28,8 +28,15 @@ const columns = [
     links: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
       { label: "Privacy policy", href: "/privacy-policy" },
-      { label: "Terms of use", href: "/terms" },
+      { label: "Cookie policy", href: "/cookie-policy" },
+      { label: "Terms and conditions", href: "/terms" },
+      { label: "Disclaimer", href: "/disclaimer" },
     ],
   },
 ];
@@ -39,20 +46,20 @@ export function Footer() {
     <footer className="on-dark bg-primary text-white">
       <Container className="grid gap-x-8 gap-y-16 py-20 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-5">
-          <p className="max-w-md font-display text-row font-medium text-white">Helping organisations explore carbon market opportunities, starting in India.</p>
+          <p className="max-w-md font-display text-row font-medium text-white">Straight answers on carbon markets, starting in India.</p>
           <address className="mt-8 space-y-1.5 not-italic text-white/80">
             <p>{site.address}</p>
             <p>
               <a href={`mailto:${site.email}`} className="link-draw inline-flex min-h-11 items-center text-white">{site.email}</a>
             </p>
-            {site.phone && <p><a href={`tel:${site.phone}`} className="link-draw">{site.phone}</a></p>}
+            {site.phone && <p><a href={`tel:${site.phone.replaceAll(" ", "")}`} className="link-draw inline-flex min-h-11 items-center text-white">{site.phone}</a></p>}
             {site.linkedin && (
-              <p><a href={site.linkedin} className="link-draw" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
+              <p><a href={site.linkedin} className="link-draw inline-flex min-h-11 items-center text-white" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
             )}
           </address>
-          <ButtonLink href="/contact" className="mt-8">Contact us</ButtonLink>
+          <ButtonLink href="/contact" className="mt-8">Talk to our team</ButtonLink>
         </div>
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:col-span-7">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4 lg:col-span-7">
           {columns.map((col) => (
             <div key={col.title}>
               <h2 className="text-item text-white">{col.title}</h2>
@@ -71,7 +78,7 @@ export function Footer() {
       </Container>
       <div className="border-t border-white/20">
         <Container className="split !gap-y-4 py-8 text-sm leading-6 text-white/75">
-          <p>© {site.legalName}. All rights reserved.</p>
+          <p>© {site.copyrightYear} {site.name}. All rights reserved.{site.isSample && " Preview with sample company details."}</p>
           <p className="max-w-lg">
             Priti Carbon is not a carbon-credit exchange or registry and does not issue, hold or trade credits. Information on this website is general and is not legal, financial or investment advice. Photographs are illustrative (Unsplash).
           </p>

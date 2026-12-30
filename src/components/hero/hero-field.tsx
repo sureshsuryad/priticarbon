@@ -36,7 +36,7 @@ export function HeroField() {
         <div className="mt-8 grid border border-primary/20 bg-white lg:grid-cols-[5fr_7fr]">
           <div className="flex flex-col items-start justify-between gap-5 p-6 sm:p-8">
             <p className="text-lead">{HERO_INTRO}</p>
-            <ButtonLink href="/contact" size="lg">Contact Priti Carbon</ButtonLink>
+            <ButtonLink href="/contact" size="lg">Talk to our team</ButtonLink>
           </div>
           <nav aria-label="Where are you starting from?" className="border-primary/20 max-lg:border-t lg:border-l">
             <ul className="grid h-full sm:grid-cols-2">

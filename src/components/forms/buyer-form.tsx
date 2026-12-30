@@ -22,7 +22,7 @@ export function BuyerEnquiryForm() {
   const { register } = form;
 
   return (
-    <FormCard title="Share your credit requirements" intro="The more specific you are, the better we can search for suitable supply.">
+    <FormCard title="Your credit requirements" intro="The more specific you are, the better we can search for suitable supply.">
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (

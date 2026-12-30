@@ -26,6 +26,8 @@ The site runs at <http://localhost:3000> and the admin at <http://localhost:3000
 
 Without `DATABASE_URL`, an embedded Postgres ([PGlite](https://pglite.dev)) stores data in `./.data`. It is single-process, so stop `npm run dev` before running a script against it. Without email or storage keys, emails are logged as *skipped* and uploads are saved to `./storage`. See `.env.example` for every setting.
 
+Vercel previews show dummy company details and the unreviewed starter articles so the finished layout can be checked. They come from `sample` in `src/lib/site.ts` and never appear on the live site. Use `SAMPLE_DETAILS=1` to see them locally.
+
 | Command | Purpose |
 |---|---|
 | `npm run dev` / `build` / `start` | Next.js |

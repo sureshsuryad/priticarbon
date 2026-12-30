@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "For Carbon Credit Buyers",
-  description: "Share your carbon credit requirements — standard, project type, vintage and volume — and we will look for potential supply.",
+  description: "Share the standard, project type, vintage and volume of carbon credits you need. We look for potential supply and tell you honestly if there is no good match.",
 };
 
 export default function BuyersPage() {
@@ -17,20 +17,20 @@ export default function BuyersPage() {
     <>
       <PageHero
         image={photos.windClouds}
-        title="Find credit supply that matches your requirements"
-        intro="Tell us exactly what you need. We use your requirements to search for suitable projects and suppliers — and we will tell you if we can't find a good match."
+        title="Tell us the credits you need. We'll look for a match."
+        intro="We use your requirements to search for suitable projects and suppliers. If we can't find a good match, we tell you."
         breadcrumbs={[{ label: "For buyers" }]}
       >
-        <ButtonLink href="#enquiry-form" size="lg">Share your credit requirements</ButtonLink>
+        <ButtonLink href="#enquiry-form" size="lg">Share your requirements</ButtonLink>
       </PageHero>
       <Section>
         <div className="split">
-          <SectionHeading title="What makes a credit suitable for you" />
+          <SectionHeading title="What makes a credit right for you" />
           <CheckList
             items={[
-              "Programme or standard — compliance, CCTS offset mechanism or an international voluntary standard",
+              "Programme or standard: compliance, CCTS offset mechanism or an international voluntary standard",
               "Project type and location, and any co-benefits that matter to you",
-              "Vintage — the year the reductions took place",
+              "Vintage: the year the reductions took place",
               "Intended use, including whether credits will be retired on your behalf",
               "Evidence: registry records showing issuance, ownership and, later, retirement",
             ]}
@@ -44,7 +44,7 @@ export default function BuyersPage() {
             steps={[
               { title: "Share requirements", description: "Use the form below. Approximate answers are fine." },
               { title: "Clarify", description: "We confirm details such as intended use, standards and timing." },
-              { title: "Search", description: "We look for potential supply in our network that fits your criteria." },
+              { title: "Search", description: "We look for potential supply that fits your criteria." },
               { title: "Review options", description: "Where we find a fit, we share information for your own due diligence." },
             ]}
           />

@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "For Carbon Credit Suppliers",
-  description: "Present carbon projects or issued credits to Priti Carbon for private review.",
+  description: "Submit your carbon project or issued credits to Priti Carbon for a private review. Nothing is shown publicly without your written permission.",
 };
 
 export default function SuppliersPage() {
@@ -17,20 +17,20 @@ export default function SuppliersPage() {
     <>
       <PageHero
         image={photos.solarFarm}
-        title="Present your project or credits for private review"
-        intro="We are building relationships with project developers and credit holders so we can respond to genuine buyer requirements."
+        title="Your project or credits, reviewed in private"
+        intro="We are building relationships with project developers and credit holders, so we can respond when a genuine buyer requirement comes in."
         breadcrumbs={[{ label: "For suppliers" }]}
       >
-        <ButtonLink href="#enquiry-form" size="lg">Submit supply details</ButtonLink>
+        <ButtonLink href="#enquiry-form" size="lg">Submit your supply details</ButtonLink>
       </PageHero>
       <Section>
         <div className="split">
-          <SectionHeading title="Information that helps buyers assess supply" />
+          <SectionHeading title="What helps a buyer say yes" />
           <CheckList
             items={[
               "Project type, location and the registry or programme it is registered with",
               "Registry project ID, so details can be checked in the public registry",
-              "Credit status — registered, verified, issued — and the vintage",
+              "Credit status (registered, verified or issued) and the vintage",
               "Quantity of issued credits available. Please do not include estimated future credits",
               "Supporting documents such as registry statements or verification reports",
             ]}

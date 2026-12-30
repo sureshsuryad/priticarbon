@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { GeneralEnquiryForm } from "@/components/forms/general-form";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/section";
@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Priti Carbon for general enquiries and consultation requests.",
+  description: "Talk to Priti Carbon about carbon projects, credits, corporate emissions or a general question. Enquiring is free.",
 };
 
 const routes = [
@@ -21,12 +21,12 @@ const routes = [
 export default function ContactPage() {
   return (
     <>
-      <PageHero title="Get in touch" intro="For general questions and consultation requests. If your enquiry fits one of our specific forms, using it helps us respond faster." breadcrumbs={[{ label: "Contact" }]} />
+      <PageHero title="Talk to our team" intro="Send a general question or ask for a consultation here. If one of our specific forms fits, use it and we can respond faster." breadcrumbs={[{ label: "Contact" }]} />
       <Section>
         <div className="split">
           <div className="space-y-12">
             <div>
-              <h2 className="text-item">Specific enquiries</h2>
+              <h2 className="text-item">Go straight to the right form</h2>
               <ul className="mt-6 border-t border-primary/20">
                 {routes.map((r) => (
                   <li key={r.href}>
@@ -41,7 +41,8 @@ export default function ContactPage() {
             <div className="space-y-4">
               <h2 className="text-item">Contact details</h2>
               <p className="flex min-h-11 items-center gap-3"><Mail aria-hidden className="size-5 text-secondary" /><a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center hover:underline">{site.email}</a></p>
-              <p className="flex gap-3"><MapPin aria-hidden className="size-5 text-secondary" />{site.address}</p>
+              {site.phone && <p className="flex min-h-11 items-center gap-3"><Phone aria-hidden className="size-5 text-secondary" /><a href={`tel:${site.phone.replaceAll(" ", "")}`} className="inline-flex min-h-11 items-center hover:underline">{site.phone}</a></p>}
+              <p className="flex gap-3"><MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-secondary" />{site.address}</p>
             </div>
           </div>
           <GeneralEnquiryForm />

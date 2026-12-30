@@ -2,6 +2,7 @@ import { getPublishedArticles } from "@/lib/articles";
 import { Container } from "../layout/container";
 import { ButtonLink } from "../ui/button";
 import { ArticleCard } from "./article-card";
+import { RuledList } from "./cards";
 
 /** Homepage section with the newest articles. Nothing shows until one is published. */
 export async function HomeArticles() {
@@ -29,9 +30,18 @@ export async function LatestArticles({ limit = 3 }: { limit?: number }) {
   const items = await getPublishedArticles(limit);
   if (items.length === 0) {
     return (
-      <p className="border-y border-primary/15 py-10 text-lead text-muted">
-        Our first explainers are being reviewed and will be published here soon.
-      </p>
+      <>
+        <h2 className="max-w-3xl text-heading">Start with these guides</h2>
+        <p className="mt-6 max-w-2xl text-lead text-muted">Our first articles are still being reviewed. These pages cover the basics today.</p>
+        <RuledList
+          className="mt-stack"
+          items={[
+            { title: "How carbon markets work", text: "Compliance and voluntary markets, and the steps from a project to a retired credit.", href: "/carbon-markets" },
+            { title: "India's Carbon Credit Trading Scheme", text: "The compliance mechanism, the offset mechanism and Carbon Credit Certificates, with official sources.", href: "/carbon-markets/india" },
+            { title: "International voluntary markets", text: "Standards, registries, independent checks and the questions buyers ask.", href: "/carbon-markets/international" },
+          ]}
+        />
+      </>
     );
   }
   return (

@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Our mission, our approach and company information.",
+  description: "Priti Carbon is an early-stage carbon market services company, starting in India. Read why we exist, how we work and who is behind it.",
 };
 
 export default function AboutPage() {
@@ -17,8 +17,8 @@ export default function AboutPage() {
     <>
       <PageHero
         image={photos.hills}
-        title="Making carbon market opportunities clearer"
-        intro="Priti Carbon is a startup-stage carbon market services company, starting in India with plans to expand internationally."
+        title="We make carbon markets clear enough to act on"
+        intro="Priti Carbon is an early-stage carbon market services company. We are starting in India and plan to expand internationally."
         breadcrumbs={[{ label: "About" }]}
       />
       <Section>
@@ -26,9 +26,9 @@ export default function AboutPage() {
           <SectionHeading title="Why we exist" />
           <div className="max-w-[40rem] space-y-6 text-lead text-ink/90">
             <p>
-              Carbon markets can direct finance to real emission reductions — but they are complex, fast-changing and easy to misunderstand. Companies struggle to know what applies to them, project owners don&apos;t know whether their activity qualifies, and buyers find it hard to locate suitable supply.
+              Carbon markets can direct finance to real emission reductions. They are also complex, fast-changing and easy to misunderstand. Companies struggle to know what applies to them, project owners don&apos;t know whether their activity qualifies, and buyers find it hard to locate suitable supply.
             </p>
-            <p>Our mission is to help each of these groups understand their options clearly and act on genuine opportunities.</p>
+            <p className="font-medium text-primary">Our mission is to help each of them understand their options and act on genuine opportunities.</p>
           </div>
         </div>
       </Section>
@@ -36,10 +36,10 @@ export default function AboutPage() {
         <SectionHeading title="How we work" />
         <RuledList className="mt-stack"
           items={[
-            { title: "Evidence first", text: "We base advice on official rules, approved methodologies and verifiable data." },
-            { title: "Honest assessments", text: "If a project is unlikely to qualify or a match doesn't exist, we say so early." },
-            { title: "Clear status", text: "We never describe estimated reductions as verified or issued credits." },
-            { title: "Confidentiality", text: "Submitted information and documents are kept private." },
+            { title: "Evidence first", text: "Our advice rests on official rules, approved methodologies and data that can be checked." },
+            { title: "Honest answers", text: "If a project is unlikely to qualify, or no match exists, we say so early." },
+            { title: "Exact status", text: "We never describe estimated reductions as verified or issued credits." },
+            { title: "Confidentiality", text: "The information and documents you submit are kept private." },
           ]}
         />
       </Section>
@@ -47,9 +47,8 @@ export default function AboutPage() {
         <div className="split">
           <div>
             <SectionHeading title="Who we are" />
-            {/* TODO(founders): add team profiles (name, role, short bio, photo) once approved for publication. */}
             <p className="mt-6 max-w-[40rem] text-lead text-muted">
-              We are a small founding team with backgrounds in sustainability and technology. Team profiles will be added here soon.
+              We are a small founding team with backgrounds in sustainability and technology.{site.team.length === 0 && " Team profiles will be added here soon."}
             </p>
           </div>
           <div className="border-t-2 border-primary pt-6">
@@ -73,8 +72,19 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
+        {site.team.length > 0 && (
+          <ul className="mt-section grid gap-x-8 gap-y-10 border-t border-primary/20 pt-10 md:grid-cols-3">
+            {site.team.map((person) => (
+              <li key={person.name}>
+                <h3 className="text-row">{person.name}</h3>
+                <p className="mt-1 font-semibold text-secondary">{person.role}</p>
+                <p className="mt-3 leading-7 text-muted">{person.bio}</p>
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
-      <CtaBand title="Let's talk" actions={<ButtonLink href="/contact">Contact Priti Carbon</ButtonLink>} />
+      <CtaBand title="Bring us your carbon question" actions={<ButtonLink href="/contact" size="lg">Talk to our team</ButtonLink>} />
     </>
   );
 }

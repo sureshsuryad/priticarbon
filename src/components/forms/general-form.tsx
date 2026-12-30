@@ -17,7 +17,7 @@ export function GeneralEnquiryForm() {
   const { register } = form;
 
   return (
-    <FormCard title="Send us a message" intro="General questions, partnership ideas or consultation requests.">
+    <FormCard title="Send us a message" intro="Ask a question, share a partnership idea or request a consultation.">
       {reference ? (
         <SuccessPanel reference={reference} />
       ) : (

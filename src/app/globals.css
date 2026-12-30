@@ -35,10 +35,10 @@
   --text-item--line-height: 1.3;
   --text-row: clamp(1.5rem, 2.2vw, 2rem);         /* row titles, steps */
   --text-row--line-height: 1.25;
-  --text-heading: clamp(2rem, 3.4vw, 3rem);    /* section headings */
-  --text-heading--line-height: 1.15;
-  --text-title: clamp(2.125rem, 4.4vw, 4rem);      /* page titles, words over photos */
-  --text-title--line-height: 1.1;
+  --text-heading: clamp(2.125rem, 3.9vw, 3.5rem);    /* section headings */
+  --text-heading--line-height: 1.1;
+  --text-title: clamp(2.375rem, 4.9vw, 4.5rem);    /* page titles, words over photos */
+  --text-title--line-height: 1.05;
 
   /* Spacing between and inside sections. Smaller gaps use steps of 8px. */
   --spacing-section: clamp(5rem, 9.5vw, 9rem);    /* above and below a section */
@@ -75,7 +75,8 @@
     line-height: 1.2;
   }
   .site :is(h1, h2) {
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     word-spacing: 0.04em;
   }
   p {
@@ -89,20 +90,12 @@
   }
 }
 
-/* Motion is allowed: the device does not ask for less of it, or the visitor used the site's own switch. */
-@custom-variant moving {
-  @media (prefers-reduced-motion: no-preference) { @slot; }
-  @media (prefers-reduced-motion: reduce) { :root.motion-on & { @slot; } }
-}
-
 /* Hero photo settling on load. CSS only, so the photo is visible from the first paint. */
 @keyframes pc-settle {
   from { transform: scale(1.1); }
 }
 @utility settle {
-  @variant moving {
-    animation: pc-settle 2.2s var(--ease-out-expo) both;
-  }
+  animation: pc-settle 2.2s var(--ease-out-expo) both;
 }
 
 /* The carbon dot appearing on the hills, and the ring that opens into the globe. */
@@ -110,9 +103,7 @@
   from { transform: scale(0); }
 }
 @utility carbon-pop {
-  @variant moving {
-    animation: pc-pop 0.7s var(--ease-out-expo) 1.4s both;
-  }
+  animation: pc-pop 0.7s var(--ease-out-expo) 1.4s both;
 }
 @keyframes pc-open {
   from { transform: scale(0.08); }
@@ -121,19 +112,16 @@
 }
 @utility ring-open {
   opacity: 0;
-  @variant moving {
-    animation: pc-open 1.8s cubic-bezier(0.65, 0, 0.35, 1);
-  }
+  animation: pc-open 1.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* A pointer that can hover on a wide screen: photos may stay hidden until hover or focus. */
 @custom-variant reveal {
   @media (hover: hover) and (min-width: 64rem) { @slot; }
 }
-/* Wide screens with motion allowed: one sticky photo frame replaces the photo beside each service. */
+/* Wide screens: one sticky photo frame replaces the photo beside each service. */
 @custom-variant swap {
-  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) { @slot; }
-  @media (min-width: 64rem) and (prefers-reduced-motion: reduce) { :root.motion-on & { @slot; } }
+  @media (min-width: 64rem) { @slot; }
 }
 
 @utility tabular {

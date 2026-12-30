@@ -50,7 +50,7 @@ export function ProjectEnquiryForm() {
             <Field id="implementationStatus" label="Implementation status" required error={err(form, "implementationStatus")}>
               <Select options={toOptions(IMPLEMENTATION_STATUS_LABELS)} {...a11y(form, "implementationStatus")} {...register("implementationStatus")} />
             </Field>
-            <Field id="existingProgramme" label="Existing carbon programme or registry" error={err(form, "existingProgramme")} className="sm:col-span-2" hint="e.g. Indian offset mechanism, Verra VCS, Gold Standard — or leave blank.">
+            <Field id="existingProgramme" label="Existing carbon programme or registry" error={err(form, "existingProgramme")} className="sm:col-span-2" hint="e.g. Indian offset mechanism, Verra VCS, Gold Standard. Leave blank if none.">
               <Input {...a11y(form, "existingProgramme")} {...register("existingProgramme")} />
             </Field>
             <Field id="estimatedAnnualReductions" label="Your estimate of annual reductions (tCO₂e)" error={err(form, "estimatedAnnualReductions")} className="sm:col-span-2" hint="A rough estimate only. It is not a verified figure.">

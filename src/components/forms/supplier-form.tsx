@@ -53,7 +53,7 @@ export function SupplierEnquiryForm() {
               <Input {...a11y(form, "vintage")} {...register("vintage")} />
             </Field>
             {issued && (
-              <Field id="availableQuantity" label="Available issued quantity (tCO₂e)" error={err(form, "availableQuantity")} hint="Issued credits only — never estimated future credits.">
+              <Field id="availableQuantity" label="Available issued quantity (tCO₂e)" error={err(form, "availableQuantity")} hint="Issued credits only. Please leave out estimated future credits.">
                 <Input type="number" inputMode="numeric" min={1} {...a11y(form, "availableQuantity")} {...register("availableQuantity")} />
               </Field>
             )}

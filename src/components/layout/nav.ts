@@ -7,7 +7,7 @@ export const mainNav: NavItem[] = [
     children: [
       { label: "Corporate services", href: "/services/corporate-carbon-consulting", description: "Emissions assessment and carbon strategy" },
       { label: "Project development", href: "/services/carbon-project-development", description: "Feasibility and development support" },
-      { label: "Industries", href: "/industries", description: "Sectors we work with" },
+      { label: "Industries", href: "/industries", description: "Carbon questions by sector" },
     ],
   },
   { label: "For buyers", href: "/buyers" },

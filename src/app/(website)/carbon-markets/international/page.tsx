@@ -18,7 +18,7 @@ export default function InternationalPage() {
       <PageHero
         image={photos.windSunset}
         title="International voluntary carbon markets"
-        intro="Outside compliance schemes, organisations around the world buy and retire carbon credits voluntarily. Independent standards define what a credible credit is."
+        intro="Outside compliance schemes, organisations around the world choose to buy and retire carbon credits. Independent standards set the rules for those credits."
         breadcrumbs={[{ label: "Carbon markets", href: "/carbon-markets" }, { label: "International" }]}
       />
       <Section>
@@ -26,14 +26,14 @@ export default function InternationalPage() {
           <article className="prose-pc">
             <h2>Standards and registries</h2>
             <p>
-              Voluntary carbon credits are issued under independent standards (sometimes called programmes or crediting programmes). Each standard publishes its own rules and approved methodologies, and operates — or uses — a registry that records every credit from issuance to retirement.
+              Voluntary carbon credits are issued under independent standards (sometimes called programmes or crediting programmes). Each standard publishes its own rules and approved methodologies, and operates (or uses) a registry that records every credit from issuance to retirement.
             </p>
             <p>
-              Commonly referenced examples include the Verified Carbon Standard (Verra) and Gold Standard, among others. Requirements differ between standards, so a project registered with one is not automatically eligible with another.
+              Well-known examples include the Verified Carbon Standard (Verra) and Gold Standard, among others. Requirements differ between standards, so a project registered with one is not automatically eligible with another.
             </p>
             <h2>Independent validation and verification</h2>
             <p>
-              Third-party assurance is central to credibility. Verra, for example, describes independent validation/verification bodies (VVBs) and separates <strong>validation</strong> — assessing a project&apos;s design — from <strong>verification</strong> — assessing the reductions or removals the project actually achieved.
+              Third-party assurance is central to credibility. Verra, for example, describes independent validation/verification bodies (VVBs) and separates <strong>validation</strong> (assessing a project&apos;s design) from <strong>verification</strong> (assessing the reductions or removals the project actually achieved).
             </p>
             <h2>How buyers assess quality</h2>
             <ul>
@@ -45,7 +45,7 @@ export default function InternationalPage() {
             </ul>
             <h2>India and international markets</h2>
             <p>
-              Projects in India have historically participated in international voluntary markets. With the development of India&apos;s domestic scheme, project owners should consider how domestic rules, international standards and any applicable government authorisations interact before committing to a pathway.
+              Projects in India have historically taken part in international voluntary markets. Now that India is building its own scheme, project owners should check how domestic rules, international standards and any government authorisations fit together before they choose a route.
             </p>
           </article>
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -53,7 +53,7 @@ export default function InternationalPage() {
           </div>
         </div>
       </Section>
-      <CtaBand title="Looking for credits that meet a specific standard?" actions={<ButtonLink href="/buyers#enquiry-form">Share your credit requirements</ButtonLink>} />
+      <CtaBand title="Looking for credits that meet a specific standard?" actions={<ButtonLink href="/buyers#enquiry-form" size="lg">Share your requirements</ButtonLink>} />
     </>
   );
 }

@@ -20,7 +20,7 @@ export const SEED_ARTICLES: Seed[] = [
     category: "Explainer",
     isRegulatory: false,
     sources: [SOURCES.verraVv, SOURCES.beeIcm],
-    body: `A **carbon credit** is a tradable certificate that represents a reduction or removal of greenhouse-gas emissions — usually one tonne of carbon dioxide equivalent (tCO₂e).
+    body: `A **carbon credit** is a tradable certificate that represents a reduction or removal of greenhouse-gas emissions, usually one tonne of carbon dioxide equivalent (tCO₂e).
 
 ## Where credits come from
 
@@ -42,7 +42,7 @@ An estimate of future reductions is not a credit. Neither is a project that has 
 
 ## Credits in compliance and voluntary markets
 
-Some credits are used to meet legal obligations in **compliance markets**; others are bought voluntarily. The rules about which credits count differ between the two — see our article on compliance versus voluntary markets.`,
+Some credits are used to meet legal obligations in **compliance markets**; others are bought voluntarily. The rules about which credits count differ between the two. Our article on compliance versus voluntary markets explains how.`,
   },
   {
     slug: "how-indias-carbon-credit-trading-scheme-works",
@@ -91,15 +91,13 @@ Compliance markets are **created by law or regulation**. Covered entities must m
 
 ## Voluntary markets
 
-In voluntary markets, organisations **choose** to buy and retire credits — for example, to support a climate commitment. Independent standards set the rules for projects and credits, and buyers decide which standards they trust.
+In voluntary markets, organisations **choose** to buy and retire credits, for example to support a climate commitment. Independent standards set the rules for projects and credits, and buyers decide which standards they trust.
 
 ## Key differences
 
-| | Compliance | Voluntary |
-|---|---|---|
-| Why buy | Legal obligation | Organisation's own goals |
-| Who sets rules | Regulator | Independent standards, buyers |
-| Eligible credits | Defined by regulation | Depends on standard and buyer policy |
+- **Why organisations buy:** a legal obligation in compliance markets, their own goals in voluntary ones.
+- **Who sets the rules:** the regulator in compliance markets, independent standards and buyers in voluntary ones.
+- **Which credits count:** regulation decides in compliance markets. In voluntary markets it depends on the standard and the buyer's policy.
 
 ## Overlap
 
@@ -108,7 +106,7 @@ Some projects can participate in more than one market, but not automatically. Ru
   {
     slug: "how-carbon-projects-are-developed",
     title: "How carbon projects are developed",
-    summary: "The stages a project goes through, from feasibility to issued credits, and how long each typically involves.",
+    summary: "The stages a project goes through, from a first feasibility check to issued and retired credits.",
     category: "Project development",
     isRegulatory: false,
     sources: [SOURCES.verraVv, SOURCES.beeOffset],
@@ -116,7 +114,7 @@ Some projects can participate in more than one market, but not automatically. Ru
 
 ## 1. Feasibility
 
-Is there an approved methodology for the activity? Is it likely to be additional — would it happen anyway without carbon finance? What reductions might it achieve, and is it worth the cost of development?
+Is there an approved methodology for the activity? Is it likely to be additional, or would it happen anyway without carbon finance? What reductions might it achieve, and is it worth the cost of development?
 
 ## 2. Design and documentation
 
@@ -153,21 +151,21 @@ Timelines vary widely by programme and project type. A preliminary feasibility r
     sources: [],
     body: `Organisations commonly group their greenhouse-gas emissions into three **scopes**, following widely used corporate accounting approaches.
 
-## Scope 1 — direct emissions
+## Scope 1: direct emissions
 
 Emissions from sources the organisation owns or controls. Examples: fuel burned in boilers and generators, company-owned vehicles, and emissions from industrial processes.
 
-## Scope 2 — purchased energy
+## Scope 2: purchased energy
 
 Indirect emissions from the generation of electricity, steam, heating or cooling that the organisation buys and uses.
 
-## Scope 3 — value-chain emissions
+## Scope 3: value-chain emissions
 
 All other indirect emissions in the value chain, both upstream and downstream. Examples: purchased goods and services, transport by suppliers, business travel, employee commuting, and the use and disposal of sold products.
 
 ## Why it matters
 
-For many organisations, Scope 3 is the largest share — and the hardest to measure. Customers and investors increasingly ask suppliers for emissions data, so a credible inventory is often the first step in any carbon strategy.`,
+For many organisations, Scope 3 is the largest share and the hardest to measure. Customers and investors increasingly ask suppliers for emissions data, so a credible inventory is often the first step in any carbon strategy.`,
   },
   {
     slug: "carbon-credit-validation-and-verification",
@@ -180,7 +178,7 @@ For many organisations, Scope 3 is the largest share — and the hardest to meas
 
 ## Validation: is the design sound?
 
-**Validation** is an independent assessment of a project's design *before* or as it begins: the baseline, the methodology applied, the additionality case and the monitoring plan. A validated project has a design that meets the programme's rules — it has not yet produced verified results.
+**Validation** is an independent assessment of a project's design *before* or as it begins: the baseline, the methodology applied, the additionality case and the monitoring plan. A validated project has a design that meets the programme's rules. It has not yet produced verified results.
 
 ## Verification: did it deliver?
 
@@ -249,7 +247,7 @@ Make sure credits are retired in the registry, with your organisation named as b
 
 ## Data
 
-- Existing monitoring records — meter readings, fuel logs, survey data, imagery
+- Existing monitoring records: meter readings, fuel logs, survey data, imagery
 - Historical data for the period before the project started, for the baseline
 
 ## Previous registrations and incentives

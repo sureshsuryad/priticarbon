@@ -13,7 +13,7 @@ export function RuledList({ items, className, heading: Heading = "h3" }: { items
         const body = (
           <>
             <Heading className="text-row transition-colors group-hover:text-secondary lg:col-span-5 lg:pr-8">{item.title}</Heading>
-            <div className="max-w-2xl leading-7 text-muted lg:col-span-6">
+            <div className="max-w-2xl text-lead text-muted lg:col-span-6">
               {item.text}
               {item.cta && <span className="link-draw mt-3 block font-semibold text-primary">{item.cta}</span>}
             </div>

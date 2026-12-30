@@ -1,14 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MOTION_OK, SCRUB, useGSAP } from "@/lib/gsap";
+import type { Gsap } from "@/lib/gsap";
+import { SCRUB, useScrollMotion } from "@/lib/scroll-motion";
 import { cn } from "@/lib/utils";
 
 /*
  * One tonne of carbon: a dot on the hero hills, a broken line beside the first sections, a solid line
  * past the services, then down the six credit stages to a circle at "Retired". A second dot rests beside
  * the closing buttons. Decoration only: it stays in the margins, takes no space and never hides content.
- * Phones and tablets show only the line in the credit stages. Reduced motion shows it finished and still.
+ * Phones and tablets show only the line in the credit stages.
  */
 
 const HEAD = 0.62; // how far down the window the dot travels
@@ -21,7 +22,7 @@ function place(selector: string) {
   return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY, middle: r.top + scrollY + r.height / 2 };
 }
 
-function draw(root: HTMLElement, moving: boolean) {
+function draw(gsap: Gsap, root: HTMLElement) {
   const part = (name: string) => root.querySelector<HTMLElement>(`[data-part="${name}"]`)!;
   const [dot, dark, dashes, dashesInner, side, turn, down, ring, circle, rest] = [
     "dot", "dot-dark", "dashes", "dashes-inner", "side", "turn", "down", "ring", "circle", "rest",
@@ -41,7 +42,7 @@ function draw(root: HTMLElement, moving: boolean) {
   const ringTop = word.middle - radius;
 
   gsap.set(ring, { x: x - radius, y: ringTop, width: radius * 2, height: radius * 2 });
-  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: moving ? { start: 0, end, scrub: SCRUB } : undefined, paused: !moving });
+  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { start: 0, end, scrub: SCRUB } });
   tl.set({}, {}, end); // one second of the timeline is one pixel of scrolling
 
   let start: number; // when the line starts down the stages
@@ -62,14 +63,12 @@ function draw(root: HTMLElement, moving: boolean) {
     gsap.set(dashes, { x: margin - 1.5, y: y0, height: services.top - y0 });
     gsap.set(side, { x: margin - 2, y: services.top, height: india.top - services.top });
     gsap.set(turn, { x, y: india.top - 2, width: margin - x + 2 });
-    if (moving) {
-      tl.to(dot, { x: margin, y: y0, duration: a0, ease: "sine.inOut" }, 0)
-        .to(dark, { opacity: 1, duration: a0 * 0.25 }, a0 * 0.7)
-        .to(dot, { y: services.top, duration: a1 - a0 }, a0)
-        .to(dark, { opacity: 0, duration: 60 }, a1 - 30)
-        .to(dot, { y: india.top, duration: a2 - a1 }, a1)
-        .to(dot, { x, duration: start - a2 }, a2);
-    }
+    tl.to(dot, { x: margin, y: y0, duration: a0, ease: "sine.inOut" }, 0)
+      .to(dark, { opacity: 1, duration: a0 * 0.25 }, a0 * 0.7)
+      .to(dot, { y: services.top, duration: a1 - a0 }, a0)
+      .to(dark, { opacity: 0, duration: 60 }, a1 - 30)
+      .to(dot, { y: india.top, duration: a2 - a1 }, a1)
+      .to(dot, { x, duration: start - a2 }, a2);
     // The dashes stay put while the window over them opens.
     tl.fromTo(dashes, { yPercent: -100 }, { yPercent: 0, duration: a1 - a0 }, a0)
       .fromTo(dashesInner, { yPercent: 100 }, { yPercent: 0, duration: a1 - a0 }, a0)
@@ -94,40 +93,33 @@ function draw(root: HTMLElement, moving: boolean) {
   const close = Math.min(Math.max(at(ringTop), start + 0.3 * view), end - 0.15 * view);
   gsap.set(down, { x: x - 2, y: top, height: ringTop - top });
   tl.fromTo(down, { scaleY: 0 }, { scaleY: 1, duration: close - start }, start);
-  if (wide && moving) tl.to(dot, { y: ringTop, duration: close - start }, start).to(dot, { scale: 0, duration: 50 }, close);
+  if (wide) tl.to(dot, { y: ringTop, duration: close - start }, start).to(dot, { scale: 0, duration: 50 }, close);
   tl.fromTo(circle, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.12 * view }, close);
 
-  if (!moving) tl.progress(1);
   gsap.set(root, { autoAlpha: 1 });
+}
+
+/** Draws the line, and again whenever the page changes size, for example once the fonts arrive. */
+function follow(gsap: Gsap, root: HTMLElement) {
+  let drawn: { revert: () => void } | undefined;
+  let size = "";
+  const watch = new ResizeObserver(() => {
+    const now = `${document.documentElement.clientWidth} ${document.body.offsetHeight}`;
+    if (now === size) return;
+    size = now;
+    drawn?.revert();
+    drawn = gsap.context(() => draw(gsap, root), root);
+  });
+  watch.observe(document.body);
+  return () => {
+    watch.disconnect();
+    drawn?.revert();
+  };
 }
 
 export function CarbonLine() {
   const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const root = ref.current!;
-    const motion = window.matchMedia(MOTION_OK);
-    let drawn: gsap.Context | undefined;
-    let size = "";
-    const build = () => {
-      drawn?.revert();
-      drawn = gsap.context(() => draw(root, motion.matches), root);
-    };
-    // Measure again when the page changes size, for example once the fonts arrive.
-    const watch = new ResizeObserver(() => {
-      const now = `${document.documentElement.clientWidth} ${document.body.offsetHeight}`;
-      if (now === size) return;
-      size = now;
-      build();
-    });
-    watch.observe(document.body);
-    motion.addEventListener("change", build);
-    return () => {
-      watch.disconnect();
-      motion.removeEventListener("change", build);
-      drawn?.revert();
-    };
-  });
+  useScrollMotion(ref, follow);
 
   return (
     <div ref={ref} aria-hidden data-carbon-line className="pointer-events-none invisible absolute left-0 top-0 z-10 size-0">

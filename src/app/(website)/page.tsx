@@ -18,25 +18,25 @@ import { cn } from "@/lib/utils";
 const audiences = [
   {
     title: "Companies",
-    text: "Understand your emissions, the carbon markets that may affect you and where support could help.",
+    text: "Know what you emit, which carbon markets may affect you, and what to do first.",
     href: "/services/corporate-carbon-consulting",
     photo: photos.powerPlant,
   },
   {
     title: "Project developers",
-    text: "Find out what it takes to turn a reduction or removal activity into a carbon project.",
+    text: "Find out whether your activity could become a carbon project, and what it would take.",
     href: "/services/carbon-project-development",
     photo: photos.terraces,
   },
   {
     title: "Credit buyers",
-    text: "Tell us the credits you need — standard, vintage, volume — and we will look for matching supply.",
+    text: "Give us the standard, vintage and volume you need. We look for supply that fits.",
     href: "/buyers",
     photo: photos.windField,
   },
   {
     title: "Credit suppliers",
-    text: "Present projects or available credits for private review by our team.",
+    text: "Put your project or available credits in front of our team for a private review.",
     href: "/suppliers",
     photo: photos.solarRows,
   },
@@ -45,29 +45,29 @@ const audiences = [
 const services = [
   {
     title: "Corporate carbon consulting",
-    text: "Emissions assessment across Scope 1, 2 and 3, reduction opportunities, carbon market strategy and reporting support.",
+    text: "Measure your Scope 1, 2 and 3 emissions, find the reductions worth making first, and decide where carbon markets fit.",
     href: "/services/corporate-carbon-consulting",
     photo: photos.offices,
   },
   {
     title: "Carbon project development",
-    text: "Feasibility screening, documentation planning and guidance through validation, registration and verification with the relevant programme.",
+    text: "Test whether your idea is feasible, then plan the documents and the steps through validation, registration and verification.",
     href: "/services/carbon-project-development",
     photo: photos.mangroveRoots,
   },
   {
     title: "Buyer and supplier connections",
-    text: "Understanding real buyer requirements and reviewing potential supply, to identify where the two may fit.",
+    text: "We start with what the buyer really needs, review the supply on offer, and look for a genuine fit.",
     href: "/buyers",
     photo: photos.riverBend,
   },
 ];
 
 const steps = [
-  { title: "Tell us what you need", description: "Choose the enquiry that fits you and share the information you have. There is no cost to enquire." },
-  { title: "Preliminary review", description: "Our team reviews your submission and may ask follow-up questions or for supporting documents." },
-  { title: "Discussion", description: "We discuss what is realistic, which markets or programmes may apply, and the likely next steps." },
-  { title: "Next steps, if relevant", description: "Where there is a fit, we propose how we can help. If there isn't, we tell you so." },
+  { title: "Tell us what you need", description: "Pick the form that fits and share what you have. Enquiring is free." },
+  { title: "We review it", description: "Our team reads your submission and asks for anything that is missing." },
+  { title: "We talk it through", description: "You hear what is realistic, which markets or programmes may apply, and what is likely to come next." },
+  { title: "You decide", description: "If there is a fit, we propose how we can help. If there isn't, we tell you." },
 ];
 
 /** The weight of each word grows as a credit becomes real. Meanings come from the project status list. */
@@ -81,9 +81,9 @@ const stages = [
 ];
 
 const marketFacts = [
-  { title: "India — compliance", text: "Greenhouse-gas emission intensity targets for notified obligated entities." },
-  { title: "India — offset mechanism", text: "Eligible non-obligated entities may register projects for potential issuance of Carbon Credit Certificates." },
-  { title: "International voluntary", text: "Independent standards with third-party validation and verification." },
+  { title: "India: compliance market", text: "Greenhouse-gas emission intensity targets for notified obligated entities." },
+  { title: "India: offset mechanism", text: "Eligible non-obligated entities may register projects for potential issuance of Carbon Credit Certificates." },
+  { title: "International voluntary markets", text: "Independent standards with third-party validation and verification." },
 ];
 
 const categories = [
@@ -108,11 +108,11 @@ export default function HomePage() {
         <Container className="grid gap-x-8 gap-y-stack lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8 lg:pr-16">
             <h2 className="text-heading">
-              Carbon markets can direct finance to real emission reductions — but they are complex, fast-changing and easy to misunderstand.
+              Carbon markets can fund real emission reductions. First you have to get through the rules.
             </h2>
             <div className="mt-stack grid gap-6 text-lead text-muted sm:grid-cols-2 sm:gap-12">
-              <p>Companies struggle to know what applies to them, project owners don&apos;t know whether their activity qualifies, and buyers find it hard to locate suitable supply.</p>
-              <p className="text-primary">Our mission is to help each of these groups understand their options clearly and act on genuine opportunities.</p>
+              <p>Companies struggle to tell what applies to them. Project owners don&apos;t know whether their activity qualifies. Buyers find it hard to locate suitable supply.</p>
+              <p className="text-primary">Our job is to show each of them what is possible, what isn&apos;t, and what to do next.</p>
             </div>
           </div>
           <div className="relative aspect-[3/2] lg:col-span-4 lg:aspect-[4/5]">
@@ -125,8 +125,8 @@ export default function HomePage() {
       <section className="bg-sage-soft py-section">
         <Container>
           <div className="split !gap-y-6 lg:items-end">
-            <h2 className="text-heading">Four journeys, one clear starting point</h2>
-            <p className="max-w-xl text-lead text-muted">Each group has a different problem, so each has its own page and its own enquiry form.</p>
+            <h2 className="text-heading">Start from where you are</h2>
+            <p className="max-w-xl text-lead text-muted">Choose the line that describes you. Each one has its own guide and its own enquiry form.</p>
           </div>
           <ul data-who className="mt-stack border-t border-primary/25">
             {audiences.map((a) => (
@@ -145,7 +145,7 @@ export default function HomePage() {
                     {a.title}
                     <ArrowUpRight aria-hidden className="size-5 shrink-0 text-secondary lg:hidden" />
                   </span>
-                  <span className="mt-2 max-w-md leading-7 text-muted lg:col-span-4 lg:mt-0">{a.text}</span>
+                  <span className="mt-2 max-w-md leading-7 text-muted lg:col-span-4 lg:mt-0 lg:text-lead">{a.text}</span>
                 </Link>
               </li>
             ))}
@@ -155,7 +155,7 @@ export default function HomePage() {
 
       {/* Services: one full-width photo stays in place and changes while white panels scroll over it. */}
       <Container className="pb-stack pt-section">
-        <h2 className="text-heading">Three areas of service</h2>
+        <h2 className="text-heading">Three ways we can help</h2>
       </Container>
       <PhotoSwap className="swap:grid">
         <div aria-hidden className="hidden swap:col-start-1 swap:row-start-1 swap:block">
@@ -199,13 +199,13 @@ export default function HomePage() {
             <GlobeBackdrop headingId="india-first" />
             <h2 id="india-first" className="text-title text-white">India first, with a global view</h2>
             <p className="mt-6 max-w-xl text-lead text-white/90">
-              India&apos;s Carbon Credit Trading Scheme is creating new compliance and offset opportunities. International voluntary markets add further options — each with its own rules, standards and eligibility requirements.
+              India&apos;s Carbon Credit Trading Scheme is creating new compliance and offset opportunities. International voluntary markets add more. Each has its own rules, and we help you see which ones matter to you.
             </p>
             <ButtonLink href="/carbon-markets" variant="secondary" size="lg" className="mt-8 self-start">Understand carbon markets</ButtonLink>
           </div>
           <div data-carbon="stages" className="px-edge py-16 lg:py-section lg:pl-16 lg:pr-bleed">
             <h3 className="font-sans text-item !font-normal !leading-normal !tracking-normal text-white">
-              Every stage is distinct. Potential, validated, registered, verified, issued and retired mean different things.
+              A potential credit is not an issued credit. Each of these six stages means something different.
             </h3>
             <ol className="mt-10">
               {stages.map((s) => (
@@ -232,7 +232,7 @@ export default function HomePage() {
       {/* How it works: the line draws down the left, a tall photo fills the right edge. */}
       <section className="grid lg:grid-cols-[7fr_5fr]">
         <div className="px-edge py-section lg:pl-bleed lg:pr-16">
-          <h2 className="text-heading">A simple, honest process</h2>
+          <h2 className="text-heading">From first message to clear answer</h2>
           <ProcessTimeline steps={steps} className="mt-stack" />
         </div>
         <div className="relative min-h-80 sm:min-h-[28rem] max-lg:order-first">
@@ -244,7 +244,7 @@ export default function HomePage() {
       <section className="bg-sage-soft py-section">
         <Container className="split">
           <div>
-            <h2 className="text-heading">Activities we are interested in evaluating</h2>
+            <h2 className="text-heading">Activities we want to hear about</h2>
             <div className="relative mt-8 aspect-[3/2]">
               <Photo photo={photos.mangroveCoast} sizes="(min-width: 64rem) 40vw, 100vw" />
             </div>
@@ -267,15 +267,15 @@ export default function HomePage() {
 
       <CtaBand
         image={photos.windDusk}
-        title="Ready to explore a carbon market opportunity?"
+        title="Let's find out what is possible"
         actions={
           <>
-            <ButtonLink href="/services/carbon-project-development" size="lg">Submit a project enquiry</ButtonLink>
-            <ButtonLink href="/buyers" variant="secondary" size="lg">Share your credit requirements</ButtonLink>
+            <ButtonLink href="/services/carbon-project-development#enquiry-form" size="lg">Submit your project</ButtonLink>
+            <ButtonLink href="/buyers#enquiry-form" variant="secondary" size="lg">Tell us the credits you need</ButtonLink>
           </>
         }
       >
-        Tell us where you are starting from. We will review your information and respond honestly about what may be possible.
+        Tell us where you are starting from. We will review what you send and give you an honest view of it.
       </CtaBand>
     </>
   );
