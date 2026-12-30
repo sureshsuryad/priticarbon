@@ -60,7 +60,7 @@ export async function isRateLimited(db: Database, ipHash: string | null) {
 /** Strip anti-spam and consent fields; keep everything else as submitted. */
 function submittedData(data: Record<string, unknown>) {
   const rest = { ...data };
-  for (const key of ["website", "startedAt", "consent"]) delete rest[key];
+  for (const key of ["website", "consent"]) delete rest[key];
   return rest;
 }
 
@@ -106,10 +106,11 @@ export async function submitEnquiry(
         .values({ name: orgName, nameKey: orgName.trim().toLowerCase(), country, industry, size })
         .onConflictDoUpdate({
           target: organisations.nameKey,
+          // Anyone can type a company's name, so a new enquiry fills blanks but never replaces what is known.
           set: {
-            country: sql`coalesce(excluded.country, ${organisations.country})`,
-            industry: sql`coalesce(excluded.industry, ${organisations.industry})`,
-            size: sql`coalesce(excluded.size, ${organisations.size})`,
+            country: sql`coalesce(${organisations.country}, excluded.country)`,
+            industry: sql`coalesce(${organisations.industry}, excluded.industry)`,
+            size: sql`coalesce(${organisations.size}, excluded.size)`,
             updatedAt: new Date(),
           },
         })
@@ -122,12 +123,8 @@ export async function submitEnquiry(
       .values({ name: data.name, email: data.email, phone: data.phone, organisationId })
       .onConflictDoUpdate({
         target: contacts.email,
-        set: {
-          name: data.name,
-          phone: sql`coalesce(excluded.phone, ${contacts.phone})`,
-          organisationId: sql`coalesce(excluded.organisation_id, ${contacts.organisationId})`,
-          updatedAt: new Date(),
-        },
+        // Nobody has proved this address is theirs, so the contact stays as it is. The lead keeps what was typed.
+        set: { updatedAt: new Date() },
       })
       .returning({ id: contacts.id });
 
@@ -242,20 +239,26 @@ function subjectFor(input: EnquiryInput): string {
   }
 }
 
+/** Emails the sender and the team. The enquiry is already saved, so a failure here is logged and never thrown. */
 async function notify(
   db: Database,
   lead: { leadId: string; reference: string; type: LeadType; name: string; email: string; organisation?: string },
   send: SendEmail,
 ) {
   const typeLabel = LEAD_TYPE_LABELS[lead.type];
+  const failed = (e: unknown) => console.error(`Enquiry ${lead.reference} was saved, but an email step failed`, e);
   const [setting] = await db
     .select({ value: settings.value })
     .from(settings)
-    .where(eq(settings.key, "notificationEmail"));
+    .where(eq(settings.key, "notificationEmail"))
+    .catch((e) => {
+      failed(e);
+      return [];
+    });
   const teamEmail = setting?.value || process.env.NOTIFICATION_EMAIL;
 
   const messages: { to: string; template: string; subject: string; text: string; replyTo?: string }[] = [
-    { to: lead.email, template: "enquiry_confirmation", ...confirmationEmail(lead.name, lead.reference, typeLabel) },
+    { to: lead.email, template: "enquiry_confirmation", ...confirmationEmail(lead.reference, typeLabel) },
   ];
   if (teamEmail) {
     messages.push({
@@ -274,15 +277,19 @@ async function notify(
   }
 
   for (const m of messages) {
-    const result = await send({ to: m.to, subject: m.subject, text: m.text, replyTo: m.replyTo });
-    await db.insert(emailLogs).values({
-      leadId: lead.leadId,
-      to: m.to,
-      subject: m.subject,
-      template: m.template,
-      status: result.status,
-      providerId: result.providerId,
-      error: result.error,
-    });
+    try {
+      const result = await send({ to: m.to, subject: m.subject, text: m.text, replyTo: m.replyTo });
+      await db.insert(emailLogs).values({
+        leadId: lead.leadId,
+        to: m.to,
+        subject: m.subject,
+        template: m.template,
+        status: result.status,
+        providerId: result.providerId,
+        error: result.error,
+      });
+    } catch (e) {
+      failed(e);
+    }
   }
 }

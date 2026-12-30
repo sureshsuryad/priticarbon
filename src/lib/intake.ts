@@ -6,7 +6,7 @@ import { RateLimitedError, submitEnquiry, type EnquiryInput } from "./leads";
 import { clientIp, hashIp } from "./security";
 import { putObject, storageMode } from "./storage";
 import { checkFiles, MAX_FILES, MAX_TOTAL_BYTES } from "./storage/files";
-import { MIN_FILL_SECONDS } from "./validation/enquiries";
+import { spamProblem } from "./validation/enquiries";
 
 /**
  * Shared POST handler for the public enquiry endpoints.
@@ -42,12 +42,8 @@ export async function handleEnquiry(
 
   const parsed = picked.schema.safeParse(body);
   if (!parsed.success) return validationError(parsed.error);
-  const data = parsed.data as { website?: string; startedAt: number };
-
-  // Bots: honeypot filled, or submitted faster than a person could type.
-  // Reply as if successful so they learn nothing, but store nothing.
-  const tooFast = Date.now() - data.startedAt < MIN_FILL_SECONDS * 1000;
-  if (data.website || tooFast) return json({ reference: "PC-RECEIVED" }, { status: 201 });
+  const spam = spamProblem(body);
+  if (spam) return error(422, spam);
 
   let files;
   if (rawFiles.length) {

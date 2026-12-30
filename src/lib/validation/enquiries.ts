@@ -22,9 +22,8 @@ const contactFields = {
   email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address")).pipe(z.string().max(200)),
   phone: optional(40),
   consent: z.literal(true, { error: "Please agree so we can respond to your enquiry" }),
-  // Spam protection: hidden field that must stay empty, and form start time.
-  website: z.string().max(0, "Invalid submission").optional().or(z.literal("")),
-  startedAt: z.coerce.number().int().nonnegative(),
+  // Hidden field that people never see. spamProblem() checks it on the server.
+  website: text(500).optional(),
 };
 
 export const generalEnquirySchema = z.object({
@@ -119,4 +118,15 @@ export type BuyerEnquiry = z.output<typeof buyerEnquirySchema>;
 export type SupplierEnquiry = z.output<typeof supplierEnquirySchema>;
 
 /** Seconds a human needs at minimum to fill in a form. */
-export const MIN_FILL_SECONDS = 3;
+const MIN_FILL_SECONDS = 3;
+
+/**
+ * Why a submission looks automated, or null when it looks fine. The time is measured on the visitor's own
+ * device, so a wrong clock can't matter. Always say it was not sent: real people get caught here too.
+ */
+export function spamProblem({ website, elapsedMs }: { website?: unknown; elapsedMs?: unknown }): string | null {
+  if (website) return "Your message was not sent, because a hidden spam check was filled in, often by a browser or password manager. Please turn off autofill and try again, or email us.";
+  if (typeof elapsedMs !== "number") return "Your message was not sent. Please reload the page and try again.";
+  if (elapsedMs < MIN_FILL_SECONDS * 1000) return "That was very quick, so our spam check stopped it. Please wait a few seconds, then send it again.";
+  return null;
+}

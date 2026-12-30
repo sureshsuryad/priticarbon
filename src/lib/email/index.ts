@@ -35,11 +35,12 @@ export async function sendEmail(msg: {
   }
 }
 
-export function confirmationEmail(name: string, reference: string, typeLabel: string) {
+/** Goes to whatever address was typed, so it never repeats the sender's own words: it could carry spam to strangers. */
+export function confirmationEmail(reference: string, typeLabel: string) {
   return {
     subject: `We received your enquiry (${reference})`,
     text: [
-      `Hello ${name},`,
+      "Hello,",
       "",
       `Thank you for contacting ${site.name}. We have received your ${typeLabel.toLowerCase()} and a member of our team will review it.`,
       "",

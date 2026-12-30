@@ -18,13 +18,15 @@ export function useEnquirySubmit<T extends FieldValues>(form: UseFormReturn<T, u
   const [reference, setReference] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
-  // Record when the visitor started; very fast submissions are treated as bots.
+  // When the form opened. Very fast submissions are treated as automated.
+  const opened = useRef(0);
   useEffect(() => {
-    form.setValue("startedAt" as Path<T>, Date.now() as T[Path<T>]);
-  }, [form]);
+    opened.current = performance.now();
+  }, []);
 
-  async function submit(values: unknown, files?: File[]) {
+  async function submit(input: object, files?: File[]) {
     setFormError(null);
+    const values = { ...input, elapsedMs: Math.round(performance.now() - opened.current) };
     let res: Response;
     try {
       if (files) {
@@ -124,7 +126,6 @@ export function FormFooter({
         <label htmlFor="website">Website</label>
         <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
-      <input type="hidden" {...register("startedAt")} />
 
       {disclaimer && <div className="border-l-2 border-secondary bg-offwhite px-4 py-3 text-sm leading-6 text-muted">{disclaimer}</div>}
 

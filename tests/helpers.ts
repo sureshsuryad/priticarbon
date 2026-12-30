@@ -7,4 +7,4 @@ export async function testDb(): Promise<{ db: Database; close: () => Promise<voi
   return { db, close };
 }
 
-export const contact = { name: "Asha Rao", email: "Asha@Example.com", phone: "", consent: true as const, website: "", startedAt: 0 };
+export const contact = { name: "Asha Rao", email: "Asha@Example.com", phone: "", consent: true as const, website: "" };

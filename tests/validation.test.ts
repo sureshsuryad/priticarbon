@@ -11,10 +11,6 @@ describe("enquiry validation", () => {
     expect(generalEnquirySchema.safeParse({ ...contact, consent: false, subject: "Hi", message: "x" }).success).toBe(false);
   });
 
-  it("rejects a filled honeypot", () => {
-    expect(generalEnquirySchema.safeParse({ ...contact, website: "spam.example", subject: "a", message: "b" }).success).toBe(false);
-  });
-
   it("coerces buyer volume and rejects zero", () => {
     const base = { ...contact, organisation: "Acme", country: "India", intendedUse: "net_zero_commitment" };
     expect(buyerEnquirySchema.parse({ ...base, requiredVolume: "5000" }).requiredVolume).toBe(5000);

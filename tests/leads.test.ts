@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Database } from "../src/lib/db/client";
 import { buyerRequirements, contacts, emailLogs, leads, organisations, projectDocuments, projects, settings, supplierSubmissions } from "../src/lib/db/schema";
+import { confirmationEmail } from "../src/lib/email";
 import { RATE_LIMIT, RateLimitedError, submitEnquiry } from "../src/lib/leads";
 import { buyerEnquirySchema, projectEnquirySchema, supplierEnquirySchema } from "../src/lib/validation/enquiries";
 import { contact, testDb } from "./helpers";
@@ -82,5 +83,36 @@ describe("submitEnquiry", () => {
     const { id } = await submitEnquiry(db, { type: "buyer", data }, { ipHash: "ip-e" });
     const logs = await db.select().from(emailLogs).where(eq(emailLogs.leadId, id));
     expect(logs.every((l) => l.status === "skipped")).toBe(true);
+  });
+});
+
+describe("submitEnquiry safeguards", () => {
+  const data = (over: object = {}) => buyerEnquirySchema.parse({ ...contact, email: "safe@example.com", organisation: "Safe Co", country: "India", intendedUse: "exploring", requiredVolume: 1, ...over });
+
+  it("returns the reference even when emails or their log fail after saving", async () => {
+    const broken = vi.fn(async () => { throw new Error("mail service down"); });
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { id, reference } = await submitEnquiry(db, { type: "buyer", data: data() }, { ipHash: "ip-f", send: broken });
+    expect(reference).toMatch(/^PC-/);
+    expect(await db.select().from(leads).where(eq(leads.id, id))).toHaveLength(1);
+    expect(broken).toHaveBeenCalledTimes(2); // the team email is still tried after the first one fails
+    expect(quiet).toHaveBeenCalled();
+    quiet.mockRestore();
+  });
+
+  it("does not let a repeat enquiry change what is known about a contact or organisation", async () => {
+    const { id } = await submitEnquiry(db, { type: "buyer", data: data({ name: "Someone Else", phone: "+91 11111 11111", country: "Elsewhere" }) }, { ipHash: "ip-g", send });
+    const [c] = await db.select().from(contacts).where(eq(contacts.email, "safe@example.com"));
+    expect([c!.name, c!.phone]).toEqual(["Asha Rao", null]);
+    const [o] = await db.select().from(organisations).where(eq(organisations.nameKey, "safe co"));
+    expect(o!.country).toBe("India");
+    const [lead] = await db.select().from(leads).where(eq(leads.id, id));
+    expect(lead!.submittedData).toMatchObject({ name: "Someone Else", phone: "+91 11111 11111", country: "Elsewhere" });
+  });
+
+  it("keeps the sender's own words out of the confirmation email", () => {
+    const { subject, text } = confirmationEmail("PC-2612-ABCDEF", "Buyer enquiry");
+    expect(subject + text).toContain("PC-2612-ABCDEF");
+    expect(text).toMatch(/^Hello,\n/);
   });
 });

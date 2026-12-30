@@ -28,6 +28,9 @@ export default async function LeadPage({ params }: PageProps<"/admin/enquiries/[
   const [lead, team] = await Promise.all([getLead(id), listTeam()]);
   if (!lead) notFound();
   const data = lead.submittedData as Record<string, unknown>;
+  // A repeat enquiry never changes the saved contact, so show what this person typed when it differs.
+  const typed = (field: "name" | "phone", saved: string | null) =>
+    data[field] && data[field] !== saved ? `${data[field]} (saved contact: ${saved ?? "none"})` : saved;
 
   let details: { label: string; value: React.ReactNode }[] = [];
   if (lead.type === "buyer" && lead.buyerRequirement) {
@@ -93,9 +96,9 @@ export default async function LeadPage({ params }: PageProps<"/admin/enquiries/[
           <Panel title="Contact and organisation">
             <DefinitionList
               items={[
-                { label: "Name", value: lead.contact.name },
+                { label: "Name", value: typed("name", lead.contact.name) },
                 { label: "Email", value: <a href={`mailto:${lead.contact.email}?subject=${encodeURIComponent(`Your enquiry ${lead.reference}`)}`} className="text-secondary hover:underline">{lead.contact.email}</a> },
-                { label: "Phone", value: lead.contact.phone },
+                { label: "Phone", value: typed("phone", lead.contact.phone) },
                 { label: "Organisation", value: lead.organisation?.name },
                 { label: "Country", value: lead.organisation?.country },
                 { label: "Industry", value: lead.organisation?.industry },

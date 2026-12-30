@@ -1,10 +1,17 @@
 import { createHash } from "node:crypto";
 
+/** The secret that keeps IP hashes from being guessed. scripts/migrate.ts checks it too, so a build without one fails. */
+export function ipSalt(): string {
+  const salt = process.env.IP_HASH_SALT || process.env.SESSION_SECRET;
+  if (salt) return salt;
+  if (process.env.DATABASE_URL) throw new Error("Set SESSION_SECRET (or IP_HASH_SALT) before using a real database.");
+  return "priticarbon-dev-salt"; // local test database only
+}
+
 /** Hash an IP so rate limiting works without storing raw addresses. */
 export function hashIp(ip: string | null | undefined): string | null {
   if (!ip) return null;
-  const salt = process.env.IP_HASH_SALT ?? process.env.SESSION_SECRET ?? "priticarbon-dev-salt";
-  return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 32);
+  return createHash("sha256").update(`${ipSalt()}:${ip}`).digest("hex").slice(0, 32);
 }
 
 export function clientIp(headers: Headers): string | null {
