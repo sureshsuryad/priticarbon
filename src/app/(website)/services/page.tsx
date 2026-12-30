@@ -7,8 +7,8 @@ import { Section } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description: "Corporate carbon consulting, carbon project development support, and buyer and supplier connections.",
+  title: "Carbon Market Services",
+  description: "Corporate carbon consulting, help with carbon project development, and connections between credit buyers and suppliers, starting in India.",
 };
 
 export default function ServicesPage() {

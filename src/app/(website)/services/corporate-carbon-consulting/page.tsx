@@ -5,16 +5,21 @@ import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { Accordion } from "@/components/ui/accordion";
+import { JsonLd } from "@/components/ui/json-ld";
+import { service } from "@/lib/structured-data";
 import { ButtonLink } from "@/components/ui/button";
+
+const description = "Organisational emissions assessment, Scope 1, 2 and 3, carbon reduction opportunities and carbon market strategy.";
 
 export const metadata: Metadata = {
   title: "Corporate Carbon Consulting",
-  description: "Organisational emissions assessment, Scope 1, 2 and 3, carbon reduction opportunities and carbon market strategy.",
+  description,
 };
 
 export default function CorporatePage() {
   return (
     <>
+      <JsonLd data={service("Corporate carbon consulting", description, "/services/corporate-carbon-consulting")} />
       <PageHero
         image={photos.greenFactory}
         title="Know your emissions. Choose your next move."

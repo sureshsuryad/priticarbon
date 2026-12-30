@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ReactMarkdown from "react-markdown";
@@ -6,16 +6,27 @@ import { Container } from "@/components/layout/container";
 import { Notice } from "@/components/sections/cards";
 import { SourceList } from "@/components/sections/sources";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { JsonLd } from "@/components/ui/json-ld";
 import { getPublishedArticle } from "@/lib/articles";
 import { site } from "@/lib/site";
+import { article as articleData } from "@/lib/structured-data";
 
-export async function generateMetadata({ params }: PageProps<"/knowledge/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/knowledge/[slug]">, parent: ResolvingMetadata): Promise<Metadata> {
   const article = await getPublishedArticle((await params).slug);
   if (!article) return { title: "Article not found" };
   return {
     title: article.title,
     description: article.summary,
-    openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: article.publishedAt?.toISOString() },
+    openGraph: {
+      type: "article",
+      siteName: site.name,
+      locale: "en_IN",
+      url: "./",
+      title: article.title,
+      description: article.summary,
+      publishedTime: article.publishedAt?.toISOString(),
+      images: (await parent).openGraph?.images, // The site's own share picture.
+    },
   };
 }
 
@@ -33,6 +44,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <article>
+      <JsonLd data={articleData(article)} />
       <header className="bg-sage-soft">
         <Container className="pb-20 pt-8 lg:pb-24">
           <Breadcrumbs items={[{ label: "Knowledge Centre", href: "/knowledge" }, { label: article.title }]} />

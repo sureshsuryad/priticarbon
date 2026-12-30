@@ -7,7 +7,7 @@ import { Section } from "@/components/sections/section";
 import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Industries",
+  title: "Carbon Markets by Industry",
   description: "Carbon market questions by sector: heavy industry, energy, textiles, agriculture, waste, transport and real estate, and where Priti Carbon can help.",
 };
 

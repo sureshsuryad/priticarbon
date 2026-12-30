@@ -7,11 +7,15 @@ import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { StatusLadder } from "@/components/sections/status-ladder";
 import { WorkedExample } from "@/components/sections/worked-example";
+import { JsonLd } from "@/components/ui/json-ld";
+import { service } from "@/lib/structured-data";
 import { ButtonLink } from "@/components/ui/button";
+
+const description = "Find out whether your activity could become a carbon project. Feasibility review, documentation requirements and development stages.";
 
 export const metadata: Metadata = {
   title: "Carbon Project Development",
-  description: "Find out whether your activity could become a carbon project. Feasibility review, documentation requirements and development stages.",
+  description,
 };
 
 const types = [
@@ -28,6 +32,7 @@ const types = [
 export default function ProjectDevelopmentPage() {
   return (
     <>
+      <JsonLd data={service("Carbon project development", description, "/services/carbon-project-development")} />
       <PageHero
         image={photos.mangroveRiver}
         title="Could your activity become a carbon project?"

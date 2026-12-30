@@ -5,16 +5,21 @@ import { CheckList, Notice } from "@/components/sections/cards";
 import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
 import { Section, SectionHeading } from "@/components/sections/section";
+import { JsonLd } from "@/components/ui/json-ld";
+import { service } from "@/lib/structured-data";
 import { ButtonLink } from "@/components/ui/button";
+
+const description = "Submit your carbon project or issued credits to Priti Carbon for a private review. Nothing is shown publicly without your written permission.";
 
 export const metadata: Metadata = {
   title: "For Carbon Credit Suppliers",
-  description: "Submit your carbon project or issued credits to Priti Carbon for a private review. Nothing is shown publicly without your written permission.",
+  description,
 };
 
 export default function SuppliersPage() {
   return (
     <>
+      <JsonLd data={service("Carbon credit supply review", description, "/suppliers")} />
       <PageHero
         image={photos.solarFarm}
         title="Your project or credits, reviewed in private"

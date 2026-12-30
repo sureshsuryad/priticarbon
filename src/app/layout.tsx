@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN", url: "./" },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 

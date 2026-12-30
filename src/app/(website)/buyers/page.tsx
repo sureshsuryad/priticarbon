@@ -5,16 +5,21 @@ import { PageHero } from "@/components/sections/page-hero";
 import { photos } from "@/content/photos";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { Section, SectionHeading } from "@/components/sections/section";
+import { JsonLd } from "@/components/ui/json-ld";
+import { service } from "@/lib/structured-data";
 import { ButtonLink } from "@/components/ui/button";
+
+const description = "Share the standard, project type, vintage and volume of carbon credits you need. We look for potential supply and tell you honestly if there is no good match.";
 
 export const metadata: Metadata = {
   title: "For Carbon Credit Buyers",
-  description: "Share the standard, project type, vintage and volume of carbon credits you need. We look for potential supply and tell you honestly if there is no good match.",
+  description,
 };
 
 export default function BuyersPage() {
   return (
     <>
+      <JsonLd data={service("Carbon credit sourcing for buyers", description, "/buyers")} />
       <PageHero
         image={photos.windClouds}
         title="Tell us the credits you need. We'll look for a match."
