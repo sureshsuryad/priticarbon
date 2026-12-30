@@ -81,7 +81,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="hidden lg:block">
-          <ButtonLink href="/contact" size="md">Contact us</ButtonLink>
+          <ButtonLink href="/contact" size="md">Talk to our team</ButtonLink>
         </div>
         <button
           className="-mr-2 inline-flex size-11 items-center justify-center text-primary lg:hidden"
@@ -127,7 +127,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/contact" size="lg" className="mt-auto w-full">Contact us</ButtonLink>
+            <ButtonLink href="/contact" size="lg" className="mt-auto w-full">Talk to our team</ButtonLink>
           </Container>
         </nav>
       )}

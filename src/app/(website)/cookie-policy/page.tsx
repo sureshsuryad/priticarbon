@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "This website uses no advertising or tracking cookies. See exactly what it stores on your device, why, and how to clear it.",
 };
 
-// Lists everything the site stores: cookie-notice.tsx and src/lib/auth/sessions.ts. Update it if that changes.
+// Lists everything the site stores: src/components/layout/floating.tsx and src/lib/auth/sessions.ts. Update it if that changes.
 export default function CookiePage() {
   return (
     <LegalPage title="Cookie policy">

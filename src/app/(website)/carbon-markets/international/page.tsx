@@ -53,7 +53,7 @@ export default function InternationalPage() {
           </div>
         </div>
       </Section>
-      <CtaBand title="Looking for credits that meet a specific standard?" actions={<ButtonLink href="/buyers#enquiry-form" size="lg">Share your requirements</ButtonLink>} />
+      <CtaBand title="Looking for credits that meet a specific standard?" actions={<><ButtonLink href="/contact" size="lg">Talk to our team</ButtonLink><ButtonLink href="/buyers#enquiry-form" variant="secondary" size="lg">Share your requirements</ButtonLink></>} />
     </>
   );
 }

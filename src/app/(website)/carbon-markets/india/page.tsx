@@ -61,7 +61,12 @@ export default function IndiaPage() {
       </Section>
       <CtaBand
         title="Exploring a project under the offset mechanism?"
-        actions={<ButtonLink href="/services/carbon-project-development#enquiry-form" size="lg">Submit your project</ButtonLink>}
+        actions={
+          <>
+            <ButtonLink href="/contact" size="lg">Talk to our team</ButtonLink>
+            <ButtonLink href="/services/carbon-project-development#enquiry-form" variant="secondary" size="lg">Submit your project</ButtonLink>
+          </>
+        }
       >
         Share what you know and we will give you an honest preliminary view.
       </CtaBand>

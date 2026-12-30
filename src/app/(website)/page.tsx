@@ -270,8 +270,8 @@ export default function HomePage() {
         title="Let's find out what is possible"
         actions={
           <>
-            <ButtonLink href="/services/carbon-project-development#enquiry-form" size="lg">Submit your project</ButtonLink>
-            <ButtonLink href="/buyers#enquiry-form" variant="secondary" size="lg">Tell us the credits you need</ButtonLink>
+            <ButtonLink href="/contact" size="lg">Talk to our team</ButtonLink>
+            <ButtonLink href="/services/carbon-project-development#enquiry-form" variant="secondary" size="lg">Submit your project</ButtonLink>
           </>
         }
       >

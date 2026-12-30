@@ -25,6 +25,11 @@ export default function PrivacyPage() {
         <li><strong>Documents:</strong> any files you attach to a project or supplier submission.</li>
       </ul>
       <p>Please leave out sensitive information we don&apos;t need, such as identity documents, bank details or passwords.</p>
+      {site.whatsapp && (
+        <p>
+          If you tap a WhatsApp button, WhatsApp opens on your device. Nothing is sent until you send the message, and what you write there is also covered by WhatsApp&apos;s own privacy policy.
+        </p>
+      )}
       <h2>What we record automatically</h2>
       <p>When you send an enquiry, we also record:</p>
       <ul>

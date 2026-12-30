@@ -1,3 +1,5 @@
+import { whatsappDigits } from "./phone";
+
 // Company details shown across the website. Replace the placeholders, or set
 // the environment variables, before launch. Do not publish placeholder details.
 
@@ -30,7 +32,7 @@ const sample =
 export const site = {
   name: "Priti Carbon",
   copyrightYear: 2027,
-  tagline: "Carbon markets. Clearer opportunities.",
+  tagline: "Carbon projects and credits, explained clearly",
   description:
     "Priti Carbon helps companies, project developers and credit buyers find real carbon market opportunities, starting in India. Straight answers from the first enquiry.",
   // On Vercel the live address is known without any setup, so search engines and link previews never get "localhost".
@@ -40,6 +42,8 @@ export const site = {
   legalName: process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME ?? sample?.legalName ?? "[Company legal name]",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? sample?.email ?? "hello@priticarbon.example",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? sample?.phone ?? "",
+  /** Digits for wa.me links. Empty, so every WhatsApp button hides, until a real number is set. */
+  whatsapp: whatsappDigits(process.env.NEXT_PUBLIC_CONTACT_PHONE),
   address: process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? sample?.address ?? "[Registered office address], India",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? sample?.linkedin ?? "",
   /** True while dummy details are showing. */

@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="mt-6 text-lead text-muted">The page you are looking for doesn&apos;t exist or has moved.</p>
       <div className="mt-8 flex justify-center gap-4">
         <ButtonLink href="/">Go to homepage</ButtonLink>
-        <ButtonLink href="/contact" variant="secondary">Contact us</ButtonLink>
+        <ButtonLink href="/contact" variant="secondary">Talk to our team</ButtonLink>
       </div>
     </Container>
   );

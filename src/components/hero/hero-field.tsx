@@ -25,13 +25,13 @@ export function HeroField() {
       </div>
 
       <Container className="flex flex-1 flex-col justify-end pt-10 sm:pt-32 lg:pt-10">
-        <h1 className="font-display text-[11vw] font-semibold uppercase !leading-none text-white sm:text-[9vw] lg:text-[min(8.2vw,13svh,7.25rem)]">
-          Carbon <br className="sm:hidden" />
-          markets.
+        <h1 className="font-display text-[8.9vw] font-semibold uppercase !leading-none text-white sm:text-[7.8vw] lg:text-[min(6.9vw,13svh,6.5rem)]">
+          Carbon projects
           <br />
-          Clearer
+          and credits,
           <br />
-          opportunities.
+          explained <br className="sm:hidden" />
+          clearly.
         </h1>
         <div className="mt-8 grid border border-primary/20 bg-white lg:grid-cols-[5fr_7fr]">
           <div className="flex flex-col items-start justify-between gap-5 p-6 sm:p-8">

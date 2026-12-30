@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { GeneralEnquiryForm } from "@/components/forms/general-form";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/section";
 import { site } from "@/lib/site";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -42,6 +43,7 @@ export default function ContactPage() {
               <h2 className="text-item">Contact details</h2>
               <p className="flex min-h-11 items-center gap-3"><Mail aria-hidden className="size-5 text-secondary" /><a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center hover:underline">{site.email}</a></p>
               {site.phone && <p className="flex min-h-11 items-center gap-3"><Phone aria-hidden className="size-5 text-secondary" /><a href={`tel:${site.phone.replaceAll(" ", "")}`} className="inline-flex min-h-11 items-center hover:underline">{site.phone}</a></p>}
+              {site.whatsapp && <p className="flex min-h-11 items-center gap-3"><MessageCircle aria-hidden className="size-5 text-secondary" /><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:underline">Message us on WhatsApp</a></p>}
               <p className="flex gap-3"><MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-secondary" />{site.address}</p>
             </div>
           </div>

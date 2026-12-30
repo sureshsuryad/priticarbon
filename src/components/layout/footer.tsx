@@ -43,7 +43,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-primary text-white in-[.site:has([data-cookie-notice])]:pb-20">
+    <footer className="on-dark bg-primary text-white in-[.site:has([data-floating])]:pb-16">
       <Container className="grid gap-x-8 gap-y-16 py-20 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-5">
           <p className="max-w-md font-display text-row font-medium text-white">Straight answers on carbon markets, starting in India.</p>
